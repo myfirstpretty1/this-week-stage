@@ -843,7 +843,7 @@ def fetch_kopis(service_key: str, today: str | None = None, *, max_details: int 
             relates = [r for r in relates if r["url"]]
             relates.append({
                 "name": "KOPIS 공연 정보",
-                "url": f"https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword={urllib.parse.quote(rec['name'])}",
+                "url": f"https://www.kopis.or.kr/por/db/pblprfr/pblprfr.do?menuId=MNU_00020&searchKeyword={urllib.parse.quote(rec['name'])}",
             })
             price_text = _xml_text(db, "pcseguidance")
             rec.update({
@@ -882,7 +882,7 @@ def fetch_kopis(service_key: str, today: str | None = None, *, max_details: int 
                 rec["venue_id"] = vid
             rec["relates"] = [{
                 "name": "KOPIS 공연 정보",
-                "url": f"https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword={urllib.parse.quote(rec['name'])}",
+                "url": f"https://www.kopis.or.kr/por/db/pblprfr/pblprfr.do?menuId=MNU_00020&searchKeyword={urllib.parse.quote(rec['name'])}",
             }]
         performances.append(rec)
 

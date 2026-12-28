@@ -343,7 +343,7 @@ BOOKING = {
     "interpark": ("인터파크 티켓", "https://tickets.interpark.com/search?keyword={q}"),
     "yes24": ("YES24 티켓", "https://ticket.yes24.com/Search?domain=1&query={q}"),
     "nol": ("NOL 티켓", "https://nol.yanolja.com/ticket/search?keyword={q}"),
-    "kopis": ("KOPIS 공연 검색", "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword={q}"),
+    "kopis": ("KOPIS 공연 검색", "https://www.kopis.or.kr/por/db/pblprfr/pblprfr.do?menuId=MNU_00020&searchKeyword={q}"),
 }
 
 

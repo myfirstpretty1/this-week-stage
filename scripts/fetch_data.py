@@ -636,7 +636,10 @@ def fetch_kopis(service_key: str, today: str | None = None, *, max_details: int 
     from lib.naming import build_alias_index, match_kind  # noqa: E402
 
     site = json.loads((DATA / "site.json").read_text(encoding="utf-8"))
-    today = today or site.get("today") or date.today().isoformat()
+    if today is None:
+        sys.path.insert(0, str(ROOT / "src"))
+        from lib.kst import kst_today_str  # noqa: E402
+        today = kst_today_str()
     window = site.get("date_window") or [today]
     win_first, win_last = min(window), max(window)
     d0 = date.fromisoformat(today)

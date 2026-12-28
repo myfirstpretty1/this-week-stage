@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="hero" style="padding-bottom:18px">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="위치">
+      <ol class="breadcrumb" style="margin:0 0 14px">
+        <li><a href="/">이번 주 무대</a></li>
+        <li><span>AI 헛추천 성적표</span></li>
+        <li><span>{{ sc.date_label }}</span></li>
+      </ol>
+    </nav>
+    <p class="eyebrow">GenRank.com {{ s.week }}주 × KOPIS · 날짜를 바꾸면 점수가 다시 계산됩니다</p>
+    <h1 class="page-title" style="font-size:clamp(1.9rem,4.6vw,3.3rem)">AI가 추천한 공연은<br>{{ sc.date_label }}, 정말 무대 위에 있나.</h1>
+    <p class="lead">
+      공연 목록이 아니라 <strong>AI {{ sc.totals.models }}곳을 채점하는 화면</strong>입니다.
+      이번 주 GenRank.com 질문 {{ s.questions|length }}개 top10에서 각 AI 답변에 이름을 올린 작품을 중복 없이 세고,
+      그 날({{ sc.date_label }}{% if sc.is_holiday %} · 공휴일 <code>HOL</code> 회차 적용{% endif %}) KOPIS 일정으로
+      <strong>관람 가능 · 휴연(헛추천) · 공연 예정 · 종료 · KOPIS 일정 미확인</strong>을 나눴습니다.
+    </p>
+  </div>
+</header>
+
+{{ scorecard_panel(sc, s, score_dates, false) }}
+
+<section class="wrap section" id="by-question" aria-labelledby="by-question-title">
+  <div class="section-head">
+    <div>
+      <p class="section-kicker">질문 6개 × AI 6곳 · ‘관람 가능 / 일정 확인’</p>
+      <h2 class="section-title" id="by-question-title">어느 질문에서 AI가 더 정확했나</h2>
+    </div>
+    <div class="result-meta">{{ sc.date_label }} 기준 · KOPIS {{ '데모' if s.kopis_demo else '실측' }}</div>
+  </div>
+  <div class="matrix-wrap">
+    <table class="matrix sc-matrix">
+      <thead>
+        <tr>
+          <th>GenRank.com 질문</th>
+          {% for m in s.models %}<th>{{ m.name }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for qm in sc.question_matrix %}
+        <tr>
+          <td><a href="{{ qm.url }}">{{ qm.text }}</a></td>
+          {% for c in qm.cells %}
+          <td class="{% if c.verified == 0 %}zero{% endif %} {% if c.score is not none and c.score >= 100 %}is-full{% elif c.score is not none and c.score < 60 %}is-low{% endif %}">
+            {% if c.rec == 0 %}<span class="dash">—</span>{% elif c.verified == 0 %}미확인 {{ c.rec }}{% else %}<b>{{ c.ok }}/{{ c.verified }}</b><small>{{ '%.0f'|format(c.score) }}%</small>{% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="section-note" style="margin-top:10px">칸은 ‘그 질문에서 그 AI가 이름을 올린 공연 중 관람 가능 편수 / 일정 확인 편수’입니다. ‘—’는 top10에 이름을 올리지 않은 경우, ‘미확인 n’은 일정을 찾지 못한 경우입니다. 일정 미확인은 분모에서 뺐습니다.</p>
+</section>
+
+{% if sc.off_examples %}
+<section class="wrap section" id="off-list" aria-labelledby="off-title">
+  <div class="section-head">
+    <div>
+      <p class="section-kicker">{{ sc.date_label }} · 헛추천(휴연)과 공연 예정·종료</p>
+      <h2 class="section-title" id="off-title">그 날 무대에 없는데 AI가 부른 이름</h2>
+    </div>
+    <div class="result-meta">KOPIS 일정 기준 · AI별 추천 이름에서만</div>
+  </div>
+  <ul class="off-list">
+    {% for ex in sc.off_examples %}
+    <li class="off-row">
+      <span class="off-model">{{ ex.model }}</span>
+      <span class="off-names">
+        {% for n in ex.names %}{{ n.name }} {{ state_stamp(n.state) }}{% if not loop.last %} · {% endif %}{% endfor %}
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="section-note" style="margin-top:10px">‘휴연’은 공연 기간 안이지만 KOPIS 공연시간표(dtguidance)에 그 날 회차가 없는 경우(그 날은 휴연), ‘공연 예정·종료’는 그 날짜가 공연 기간 밖인 경우입니다. ‘KOPIS 일정 미확인’은 관람 불가로 세지 않았습니다.</p>
+</section>
+{% endif %}
+
+<section class="wrap section" id="sc-notes" aria-labelledby="sc-notes-title">
+  <div class="section-head">
+    <div>
+      <p class="section-kicker">계산식 · 출처 · 한계</p>
+      <h2 class="section-title" id="sc-notes-title" style="font-size:1.45rem">성적표를 읽는 법</h2>
+    </div>
+    <div class="result-meta"><a href="/how/">전체 계산식 보기 →</a></div>
+  </div>
+  <ol class="findings">
+    <li class="finding">
+      <span class="finding-no">01</span>
+      <div>
+        <p class="finding-title">분모는 ‘일정을 확인한 추천’입니다.</p>
+        <p class="finding-note">각 AI가 이번 주 GenRank.com 질문 {{ s.questions|length }}개 top10 중 답변에 이름을 올린 작품(질문 간 중복 제거)을 모읍니다. 이 중 KOPIS에서 공연 일정을 찾은 작품만 <strong>관람 가능 + 휴연 + 공연 예정 + 종료</strong>로 세고, <strong>KOPIS 일정 미확인</strong>은 관람 불가로 계산하지 않고 분모에서 뺍니다(표에는 따로 표시).</p>
+        <span class="formula">총점 = 관람 가능 ÷ (관람 가능 + 휴연 + 예정 + 종료) × 100 · 동점은 관람 가능 편수 → 검증 편수 순</span>
+      </div>
+    </li>
+    <li class="finding">
+      <span class="finding-no">02</span>
+      <div>
+        <p class="finding-title">날짜를 바꾸면 KOPIS 회차로 다시 채점합니다.</p>
+        <p class="finding-note">같은 주라도 화요일·금요일·주말에 무대에 오르는 공연이 다릅니다. 공휴일({{ f.holiday_dates|join(', ') if f.holiday_dates else '없음' }})은 KOPIS <code>HOL(...)</code> 회차를 적용합니다. {{ sc.date_label }} 기준 AI {{ sc.totals.models }}곳 합계: 관람 가능 {{ sc.totals.ok }} / 일정 확인 {{ sc.totals.verified }} = <strong>{{ '%.1f'|format(sc.totals.score) if sc.totals.score is not none else '—' }}점</strong>.</p>
+        <span class="formula">날짜별 성적표: {% for d in score_dates %}<a href="{{ d.href }}">{{ d.month_day }}({{ d.weekday }})</a>{% if not loop.last %} · {% endif %}{% endfor %}</span>
+      </div>
+    </li>
+    <li class="finding">
+      <span class="finding-no">03</span>
+      <div>
+        <p class="finding-title">출처와 한계를 그대로 밝힙니다.</p>
+        <p class="finding-note">추천 이름·순위·AI별 답변은 GenRank.com {{ s.week }}주({{ s.measured_at }} 측정, 방법론 v{{ s.methodology }}) 실측이고, 공연 일정·상태는 공연예술통합전산망(KOPIS) OpenAPI 기준입니다. KOPIS 일정 미확인 {{ sc.totals.unknown }}건은 지자체 축제·비등록 공연·이름 표기 차이가 포함되어 ‘없는 공연’이 아닙니다. 많이 부른 횟수·일정 정합성이지 공연 품질 순위가 아닙니다.</p>
+        <span class="formula">집계 코드: src/lib/findings.py compute_scorecard · 데이터: data/genrank/live.json · data/kopis/live.json · <a href="/date/{{ sc.day }}/all/all/">이 날 전국 무대 보기 →</a> · <a href="/">오늘의 무대 →</a></span>
+      </div>
+    </li>
+  </ol>
+</section>
+{% endblock %}

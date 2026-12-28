@@ -20,6 +20,9 @@
       </div>
       <h1 class="show-title">{{ perf.name }}</h1>
       <p class="show-sub"><b>{{ perf.venue_name }}</b> · {{ perf.start }} ~ {{ perf.end }}{% if perf.age %} · {{ perf.age }}{% endif %}{% if perf.runtime_min %} · {{ perf.runtime_min }}분{% endif %}</p>
+      {% if perf_is_cumulative_only %}
+      <p class="notice-line"><span class="stamp stamp-muted">최근 4주 누적 순위 전용</span> 이 공연은 GenRank.com 최근 4주 질문 순위에는 올랐지만, 이번 주({{ s.week }}주) AI 답변에서는 0곳이 이름을 올렸습니다. <strong>이번 주 AI 추천 목록에는 넣지 않습니다.</strong></p>
+      {% endif %}
     </div>
   </header>
 
@@ -31,7 +34,7 @@
         <dl class="facts">
           <dt>공연장</dt><dd><a href="{{ perf.venue_url }}">{{ perf.venue_name }}</a><span class="sub">{{ venue.address }}</span></dd>
           <dt>기간</dt><dd>{{ perf.start }} ~ {{ perf.end }}{% if perf.note %}<span class="sub">{{ perf.note }}</span>{% endif %}</dd>
-          <dt>공연시간</dt><dd>{{ perf.times or '예매처에서 확인' }}</dd>
+          <dt>공연시간</dt><dd>{{ perf.times or '예매처에서 확인' }}{% if holiday_times %}<span class="sub">공휴일(대한민국 공휴일 · KOPIS <code>HOL</code>) 회차: {{ holiday_times }}{% if is_holiday_today %} · 오늘({{ today_label }})은 공휴일이라 이 회차를 적용합니다{% endif %}</span>{% endif %}</dd>
           <dt>런타임</dt><dd>{% if perf.runtime_min %}{{ perf.runtime_min }}분{% else %}공연시간 안내 참고{% endif %}</dd>
           <dt>관람연령</dt><dd>{{ perf.age or '예매처에서 확인' }}{% if perf.kids %} <span class="stamp stamp-muted">아이와 함께</span>{% endif %}</dd>
           <dt>티켓 가격</dt><dd><span class="price">{{ perf.price_text or s.price_label(perf) }}</span></dd>
@@ -64,12 +67,15 @@
       <aside class="ai-panel" aria-labelledby="ai-title">
         <h2 class="col-title" id="ai-title">왜 AI가 이 공연을 불렀나</h2>
         <p class="col-sub">출처: GenRank.com · {{ s.week }}주 ({{ s.measured_at }} 측정) · 방법론 v{{ s.methodology }}{% if s.genrank_demo %} · 공개 스냅샷{% endif %}</p>
+        {% if perf_is_cumulative_only %}
+        <p class="ai-empty" style="border-top-width:1px;padding-top:10px">이 공연은 최근 4주 질문 순위(top10)에는 있지만 이번 주 AI {{ s.models|length }}곳 답변에서는 <b>0곳</b>이 이름을 올렸습니다. 이번 주 AI 추천·관람 가능 집계에서는 제외합니다.</p>
+        {% endif %}
         {% for eb in entity_blocks %}
           {% for l in eb.links %}
           <div class="ai-block">
             <p class="ai-q-label">{% if loop.first %}이 작품을 부른 질문 · GenRank.com 질문 순위 {{ l.rank }}위{% else %}또 다른 질문 · 질문 순위 {{ l.rank }}위{% endif %}</p>
             <p class="ai-q"><a href="{{ l.question_url }}">“{{ l.question_text }}”</a></p>
-            <p class="ai-num">AI <span class="hot">{{ l.ai_answered }}곳 중 {{ l.ai_mentioned }}곳</span>이 이번 주 답변에 이름을 올림 · 최근 4주 <b>{{ l.of }}편 중 {{ l.mentions }}편</b></p>
+            <p class="ai-num">AI <span class="hot">{{ l.ai_answered }}곳 중 {{ l.ai_mentioned }}곳</span>이 이번 주 답변에 이름을 올림 · 최근 4주 <b>{{ l.of }}편 중 {{ l.mentions }}편</b> · 질문 순위 {{ l.rank }}위</p>
             {{ model_marks(l) }}
             {% if l.first_by %}<p class="ai-first">가장 먼저 꼽은 AI: <b>{% for m in l.first_by %}{{ m.name }}{% if not loop.last %}, {% endif %}{% endfor %}</b></p>{% endif %}
             {% if l.excerpt %}<figure class="excerpt"><figcaption>AI 답변 원문 발췌{% if l.excerpt_model %} · {{ l.excerpt_model }}{% endif %}</figcaption>{{ l.excerpt }}</figure>{% endif %}

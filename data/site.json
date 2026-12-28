@@ -2,7 +2,6 @@
   "name": "이번 주 무대",
   "tagline": "AI가 추천한 공연, 이번 주말 진짜 무대에 올라 있나?",
   "base_url": "https://this-week-stage.vercel.app",
-  "today": "2026-12-28",
   "date_window": [
     "2026-12-28",
     "2026-12-29",

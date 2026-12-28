@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.description }}">
+{% if page.noindex %}<meta name="robots" content="noindex,follow">{% endif %}
 <link rel="canonical" href="{{ page.canonical }}">
 <meta property="og:type" content="{{ page.og_type|default('website') }}">
 <meta property="og:site_name" content="이번 주 무대">
@@ -38,13 +39,15 @@
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="/" {% if nav_current == 'today' %}aria-current="page"{% endif %}>오늘의 무대</a>
+      <a href="/scorecard/" {% if nav_current == 'scorecard' %}aria-current="page"{% endif %}>AI 성적표</a>
       <a href="/#questions" {% if nav_current == 'questions' %}aria-current="page"{% endif %}>질문 {{ s.questions|length }}</a>
       <a href="/how/" {% if nav_current == 'how' %}aria-current="page"{% endif %}>세는 법</a>
       <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com {{ icon('external', 12) }}</a>
     </nav>
   </div>
   <div class="wrap edition-bar">
-    <span>측정 주 <b>{{ s.week }}주</b> · {{ s.measured_at }} 측정 · 방법론 v{{ s.methodology }}</span>
+    <span>기준일 <b>{{ today_label }}</b> KST(오늘) · 측정 주 <b>{{ s.week }}주</b> · {{ s.measured_at }} 측정 · 방법론 v{{ s.methodology }}</span>
+    {% if s.today_clamped %}<span class="stamp stamp-muted">스냅샷 주간 밖 · 창 안 날짜로 표시</span>{% endif %}
     {% if s.genrank_demo %}
     <span class="stamp stamp-muted">GenRank.com 공개 스냅샷</span>
     {% else %}
@@ -75,6 +78,7 @@
     </div>
     <nav class="footer-links" aria-label="바닥글 링크">
       <a href="/how/">숫자 세는 법</a>
+      <a href="/scorecard/">AI 헛추천 성적표</a>
       <a href="/#questions">이번 주 질문</a>
       <a href="/category/events-entertainment/">엔터테인먼트 이벤트 순위</a>
       <a href="/category/events-cultural/">문화 이벤트 순위</a>

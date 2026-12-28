@@ -23,11 +23,22 @@ DIST = ROOT / "dist"
 PORT = 4174
 WIDTHS = [320, 360, 390, 430, 1280]
 
+
+# 기준일은 빌드 결과(reports/build_report.json)에서 읽는다(고정 날짜 없음).
+def _today() -> str:
+    rep = ROOT / "reports" / "build_report.json"
+    if rep.exists():
+        return json.loads(rep.read_text(encoding="utf-8")).get("today", "2026-12-29")
+    return "2026-12-29"
+
+
+TODAY = _today()
 PAGE_CHECKS = {
     "home": "/",
-    "date_seoul_musical": "/date/2026-12-28/seoul/musical/",
+    "date_seoul_musical": f"/date/{TODAY}/seoul/musical/",
     "question": "/q/entertainment-best-general-5/",
     "how": "/how/",
+    "scorecard": "/scorecard/",
     "region_seoul": "/region/seoul/",
     "genre_play": "/genre/play/",
     "category": "/category/events-entertainment/",
@@ -124,7 +135,8 @@ def main() -> None:
     srv.shutdown()
 
     # ---------- static checks ----------
-    site = {"pages_total": 0, "missing_title": [], "missing_desc": [], "missing_canonical": [], "missing_og": [], "short_desc": [], "noindex": [], "broken_internal": [], "h1_not_one": []}
+    site = {"pages_total": 0, "missing_title": [], "missing_desc": [], "missing_canonical": [], "missing_og": [], "short_desc": [],
+            "noindex_expected": 0, "noindex_unexpected": [], "sitemap_has_noindex": [], "broken_internal": [], "h1_not_one": []}
     html_files = sorted(DIST.rglob("*.html"))
     site["pages_total"] = len(html_files)
     link_re = re.compile(r'(?:href|src)="(/[^"#?]*)')
@@ -142,8 +154,12 @@ def main() -> None:
             site["missing_canonical"].append(rel)
         if 'property="og:image"' not in txt:
             site["missing_og"].append(rel)
-        if re.search(r'name="robots" content="[^"]*noindex', txt):
-            site["noindex"].append(rel)
+        if re.search(r'<meta name="robots" content="[^"]*noindex', txt):
+            # 빈 결과 날짜 조합 페이지(/date/...)만 의도적 noindex,follow
+            if rel.startswith("/date/") and '<meta name="robots" content="noindex,follow">' in txt:
+                site["noindex_expected"] += 1
+            else:
+                site["noindex_unexpected"].append(rel)
         # 대표적인 페이지만 링크 검사(전체는 시간 절약을 위해 표본)
         if rel.count("/") <= 3:
             for href in set(link_re.findall(txt)):
@@ -156,6 +172,17 @@ def main() -> None:
     site["broken_internal"] = site["broken_internal"][:40]
     site["robots"] = (DIST / "robots.txt").read_text(encoding="utf-8") if (DIST / "robots.txt").exists() else ""
     site["sitemap_urls"] = (DIST / "sitemap.xml").read_text(encoding="utf-8").count("<loc>") if (DIST / "sitemap.xml").exists() else 0
+    # noindex 페이지가 sitemap에 들어가 있으면 안 된다
+    sm_locs = set(re.findall(r"<loc>([^<]+)</loc>", (DIST / "sitemap.xml").read_text(encoding="utf-8"))) if (DIST / "sitemap.xml").exists() else set()
+    for f in html_files:
+        txt = f.read_text(encoding="utf-8")
+        if '<meta name="robots" content="noindex,follow">' not in txt:
+            continue
+        rel = "/" + str(f.relative_to(DIST)).replace("index.html", "")
+        for loc in sm_locs:
+            if loc.endswith(rel):
+                site["sitemap_has_noindex"].append(rel)
+                break
 
     # 비밀값 패턴(수집 키는 저장소 어디에도 없어야 함) — 값 자체는 읽지 않고 패턴만 검사
     leak = []
@@ -181,7 +208,9 @@ def main() -> None:
     ok_layout = all(not v["overflow_x"] for pg in layout.values() for v in pg.values())
     print("layout overflow-free:", ok_layout, "| pages:", site["pages_total"], "| missing title:", len(site["missing_title"]),
           "desc:", len(site["missing_desc"]), "og:", len(site["missing_og"]), "canonical:", len(site["missing_canonical"]),
-          "| broken links:", len(site["broken_internal"]), "| secret hits:", len(site["secret_pattern_hits"]), "| sitemap:", site["sitemap_urls"])
+          "| broken links:", len(site["broken_internal"]), "| secret hits:", len(site["secret_pattern_hits"]), "| sitemap:", site["sitemap_urls"],
+          "| noindex(expected date-empty):", site["noindex_expected"], "unexpected:", len(site["noindex_unexpected"]),
+          "in sitemap:", len(site["sitemap_has_noindex"]))
     for pg, byw in layout.items():
         for w, v in byw.items():
             if v["overflow_x"]:

@@ -1,14 +1,16 @@
 {
-  "pages_total": 1819,
+  "pages_total": 1826,
   "missing_title": [],
   "missing_desc": [],
   "missing_canonical": [],
   "missing_og": [],
   "short_desc": [],
-  "noindex": [],
+  "noindex_expected": 806,
+  "noindex_unexpected": [],
+  "sitemap_has_noindex": [],
   "broken_internal": [],
   "h1_not_one": [],
   "robots": "User-agent: *\nAllow: /\n\nSitemap: https://this-week-stage.vercel.app/sitemap.xml\n",
-  "sitemap_urls": 1818,
+  "sitemap_urls": 1019,
   "secret_pattern_hits": []
 }

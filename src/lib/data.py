@@ -12,23 +12,28 @@ import re
 from datetime import date as _date, timedelta
 from pathlib import Path
 
+from .kst import is_kr_holiday, resolve_today
 from .naming import build_alias_index, match_kind, norm
 from .textclean import clean_excerpt
 
 WEEKDAY_KO = ["월", "화", "수", "목", "금", "토", "일"]
+# 상태 값: 공연중 / 휴연 / 예정 / 종료 / 시간표 미확인 / KOPIS 일정 미확인
+STATE_KEYS = ["공연중", "휴연", "예정", "종료", "시간표 미확인", "미등록"]
 
 
 def parse_schedule(times: str) -> dict | None:
-    """KOPIS dtguidance에서 요일별 회차를 뽑는다.
+    """KOPIS dtguidance에서 요일별 회차와 공휴일(HOL) 회차를 뽑는다.
 
     예: '화요일 ~ 금요일(19:30), 토요일 ~ 일요일(14:00,17:00), HOL(14:00,17:00)'
-    → {'월': [], '화': ['19:30'], ...}. '요일' 표기가 없는 문자열(예: HOL만)은 None(기간 전체로 간주).
+    → {'월': [], '화': ['19:30'], ..., 'HOL': ['14:00', '17:00']}.
+    회차 표기가 전혀 없으면 None(= 시간표 미확인).
     """
-    if not times or "요일" not in times:
+    if not times:
         return None
     t = re.sub(r"\s+", "", times)
     t = t.replace("（", "(").replace("）", ")")
     slots: dict[str, list[str]] = {w: [] for w in WEEKDAY_KO}
+    slots["HOL"] = []
     found = False
     rng_pat = r"([월화수목금토일])요일~([월화수목금토일])요일\(([^)]*)\)"
     for a, b, spec in re.findall(rng_pat, t):
@@ -50,7 +55,12 @@ def parse_schedule(times: str) -> dict | None:
         if m:
             vals = [x.strip() for x in m.group(1).split(",") if x.strip()]
             slots = {w: list(vals) for w in WEEKDAY_KO}
+            slots["HOL"] = list(vals)
             found = True
+    m = re.search(r"HOL\(([^)]*)\)", t)
+    if m:
+        found = True
+        slots["HOL"] = [x.strip() for x in m.group(1).split(",") if x.strip()]
     return slots if found else None
 
 
@@ -104,7 +114,9 @@ class Snapshot:
         self.genrank_path, self.genrank = _latest_json(self.data_dir / "genrank")
         self.kopis_path, self.kopis = _latest_json(self.data_dir / "kopis")
 
-        self.today = os.environ.get("SITE_TODAY") or self.site.get("today") or self.kopis.get("today")
+        # 기준일: 빌드 순간의 KST 오늘(고정 날짜 없음). 주간 창 밖이면 창 안으로 보정하고 표시한다.
+        self.date_window: list[str] = list(self.site["date_window"])
+        self.today, self.today_clamped = resolve_today(self.date_window, os.environ.get("SITE_TODAY"))
         self.week = self.genrank["week"]
         self.week_start = self.genrank["week_start"]
         self.measured_at = self.genrank["measured_at"]
@@ -124,7 +136,6 @@ class Snapshot:
         self.region_map["all"] = {"slug": "all", "name": "전국"}
         self.genres = [{"slug": g["slug"], "name": g["name"]} for g in self.site["genres"]]
         self.genre_map = {g["slug"]: g for g in self.genres}
-        self.date_window: list[str] = list(self.site["date_window"])
 
         # ---- models ----
         self.models = list(self.genrank["models"])
@@ -267,23 +278,41 @@ class Snapshot:
                     perf["best_mentions"] = max(perf["best_mentions"], link0["mentions"])
                     perf["best_rank"] = min(perf["best_rank"], link0["rank"])
 
-        # entity links sorted (rank asc) and state helpers
+        # ---- 정렬 · 이번 주 언급과 최근 4주 누적 순위 분리 ----
         for ent in self.entities.values():
-            ent["links"].sort(key=lambda l: (l["rank"], -l["mentions"]))
+            # 이번 주 AI 답변에 이름을 올린 질문(link)을 먼저, 그다음 순위·언급 순.
+            ent["links"].sort(key=lambda l: (0 if l["ai_mentioned"] > 0 else 1, l["rank"], -l["mentions"]))
             ent["primary"] = ent["links"][0]
-            ent["state_today"] = self.entity_state_on(ent, self.today)
+            ent["ai_mentioned_max"] = max(l["ai_mentioned"] for l in ent["links"])
+            ent["ai_answered_max"] = max(l["ai_answered"] for l in ent["links"])
+            # 이번 주 AI 6곳 답변에서 한 곳 이상 이름을 올렸는가(최근 4주 누적 순위만 있는 0/6 과 구분)
+            ent["is_this_week"] = ent["ai_mentioned_max"] > 0
 
         for perf in self.perfs:
-            perf["is_ai"] = bool(perf["entities"])
-            perf["primary_entity"] = self.entities[perf["entities"][0]["slug"]] if perf["entities"] else None
+            perf["week_entities"] = [pe for pe in perf["entities"] if self.entities[pe["slug"]].get("is_this_week")]
+            perf["is_ai"] = bool(perf["week_entities"])  # 이번 주 AI 추천 공연(0/6 누적 전용은 절대 포함하지 않음)
+            perf["is_cumulative_only"] = bool(perf["entities"]) and not perf["is_ai"]
+            if perf["week_entities"]:
+                e0 = self.entities[perf["week_entities"][0]["slug"]]
+                perf["primary_entity"] = e0
+                perf["best_rank"] = e0["primary"]["rank"]
+                perf["best_mentions"] = e0["primary"]["mentions"]
+            elif perf["entities"]:
+                perf["primary_entity"] = self.entities[perf["entities"][0]["slug"]]
+                perf["best_rank"] = perf["primary_entity"]["primary"]["rank"]
+                perf["best_mentions"] = perf["primary_entity"]["primary"]["mentions"]
+            else:
+                perf["primary_entity"] = None
 
-        # ---- 요일별 공연 시간(dtguidance)으로 '오늘 실제 공연이 있나'를 판정 ----
+        # ---- 요일별·공휴일별 공연 시간(dtguidance)으로 '오늘 실제 공연이 있나'를 판정 ----
         self._schedules = {p["id"]: parse_schedule(p.get("times", "")) for p in self.perfs}
         for perf in self.perfs:
+            perf["time_known"] = self._schedules.get(perf["id"]) is not None
             perf["state_today"] = self.state_on(perf, self.today)
             perf["state_today_label"] = self.day_state_label(perf, self.today)
         for ent in self.entities.values():
             ent["state_today"] = self.entity_state_on(ent, self.today)
+            ent["state_today_label"] = self.entity_state_label(ent["state_today"])
 
         # ---- category rankings ----
         self.categories = []
@@ -303,54 +332,68 @@ class Snapshot:
         return "02"
 
     def runs_on(self, perf: dict, day: str) -> bool:
-        """그 날짜에 실제 회차가 있는가: 공연 기간 안 + dtguidance 요일에 회차가 있는가."""
+        """그 날짜에 실제 회차가 있는가: 기간 안 + 그 날(공휴일이면 HOL) 회차가 있는가."""
         if not (perf["start"] <= day <= perf["end"]):
             return False
+        return bool(self.slots_on(perf, day))
+
+    def slots_on(self, perf: dict, day: str) -> list[str]:
+        """그 날짜의 회차 목록. 시간표를 해석할 수 없으면 빈 목록."""
         sched = getattr(self, "_schedules", {}).get(perf["id"])
         if sched is None:
-            return True
+            return []
+        if is_kr_holiday(day) and sched.get("HOL"):
+            return list(sched["HOL"])
         wd = WEEKDAY_KO[parse_date(day).weekday()]
-        return bool(sched.get(wd))
+        return list(sched.get(wd, []))
 
     def state_on(self, perf: dict, day: str) -> str:
-        """02 공연중 · 00 휴연(기간 안, 그 요일 회차 없음) · 01 예정 · 03 종료"""
-        if self.runs_on(perf, day):
-            return "02"
+        """02 공연중 · 00 휴연(기간 안, 그 날 회차 없음) · 01 예정 · 03 종료 · 04 시간표 미확인"""
         if day < perf["start"]:
             return "01"
         if day > perf["end"]:
             return "03"
-        return "00"
+        if not self._schedules.get(perf["id"]):
+            return "04"
+        return "02" if self.runs_on(perf, day) else "00"
 
     def time_on(self, perf: dict, day: str) -> str:
         """그 날짜의 회차 시간(예: '19:30' 또는 '14:00, 19:00'). 파싱할 수 없으면 ''."""
-        sched = getattr(self, "_schedules", {}).get(perf["id"])
-        if not sched:
-            return ""
-        wd = WEEKDAY_KO[parse_date(day).weekday()]
-        return ", ".join(sched.get(wd, []))
+        return ", ".join(self.slots_on(perf, day))
 
     def state_label(self, state: str) -> str:
-        return {"02": "공연중", "00": "휴연", "01": "공연 예정", "03": "종료"}[state]
+        return {"02": "공연중", "00": "휴연", "01": "공연 예정", "03": "종료", "04": "시간표 미확인"}[state]
 
     def day_state_label(self, perf: dict, day: str) -> str:
-        if self.runs_on(perf, day):
-            return "공연중"
         if day < perf["start"]:
             return "공연 예정"
         if day > perf["end"]:
             return "종료"
+        if not self._schedules.get(perf["id"]):
+            return "시간표 미확인"
+        if self.runs_on(perf, day):
+            return "공연중"
         return "휴연"
 
+    @staticmethod
+    def entity_state_label(state: str) -> str:
+        return {
+            "공연중": "공연중", "휴연": "휴연", "예정": "공연 예정", "종료": "종료",
+            "시간표 미확인": "시간표 미확인", "미등록": "KOPIS 일정 미확인",
+        }.get(state, state)
+
     def entity_state_on(self, ent: dict, day: str) -> str:
-        """공연중(그 날 회차 있음) / 휴연(기간 안이지만 그 날 회차 없음) / 예정 / 종료 / 미등록"""
+        """공연중(그 날 회차 있음) / 휴연(기간 안이지만 그 날 회차 없음) / 예정 / 종료 / 시간표 미확인 / 미등록"""
         if not ent["perf_ids"]:
             return "미등록"
         perfs = [self.perf_map[pid] for pid in ent["perf_ids"]]
         if any(self.runs_on(p, day) for p in perfs):
             return "공연중"
-        if any(p["start"] <= day <= p["end"] for p in perfs):
-            return "휴연"
+        in_period = [p for p in perfs if p["start"] <= day <= p["end"]]
+        if in_period:
+            if any(self._schedules.get(p["id"]) for p in in_period):
+                return "휴연"
+            return "시간표 미확인"
         if any(day < p["start"] for p in perfs):
             return "예정"
         return "종료"
@@ -402,7 +445,7 @@ class Snapshot:
         """질문별 · 오늘 기준 top10 상태 집계."""
         out = {}
         for q in self.questions:
-            states = {"공연중": 0, "휴연": 0, "예정": 0, "종료": 0, "미등록": 0}
+            states = {k: 0 for k in STATE_KEYS}
             for e in q["top"]:
                 ent = self.entities[e["slug"]]
                 states[self.entity_state_on(ent, day)] += 1
@@ -410,13 +453,43 @@ class Snapshot:
         return out
 
     def missed_perfs(self, day: str, region: str = "all", genre: str = "all") -> list[dict]:
-        """KOPIS에는 공연 중이지만 이번 주 GenRank 질문 top10 어디에도 없는 공연."""
-        return [p for p in self.filter_perfs(day, region, genre) if not p["is_ai"]]
+        """KOPIS에는 공연 중이지만 이번 주 GenRank 질문 top10 어디에도 없는 공연(누적 순위 전용 0/6은 제외)."""
+        return [p for p in self.filter_perfs(day, region, genre) if not p["entities"]]
+
+    def cumulative_perfs(self, day: str, region: str = "all", genre: str = "all") -> list[dict]:
+        """KOPIS에는 공연 중이고 최근 4주 GenRank 순위(top10)에는 있지만 이번 주 AI 답변에는 0곳인 공연."""
+        return [p for p in self.filter_perfs(day, region, genre) if p["is_cumulative_only"]]
+
+    def unknown_time_perfs(self, day: str, region: str = "all", genre: str = "all") -> list[dict]:
+        """기간 안이지만 KOPIS 공연시간표(dtguidance)가 없어 그 날 회차를 확인할 수 없는 공연."""
+        out = []
+        for p in self.perfs:
+            if p["time_known"]:
+                continue
+            if not (p["start"] <= day <= p["end"]):
+                continue
+            if region != "all" and p["region"] != region:
+                continue
+            if genre != "all" and p["genre"] != genre:
+                continue
+            out.append(p)
+        return out
 
     def matched_entity_count(self) -> tuple[int, int]:
         total = len(self.entities)
         matched = sum(1 for e in self.entities.values() if e["perf_ids"])
         return matched, total
+
+    def day_short(self, day: str) -> str:
+        """회차 표시용 날짜 말머리: 오늘이면 ‘오늘’, 아니면 ‘12.30’."""
+        if day == self.today:
+            return "오늘"
+        d = parse_date(day)
+        return f"{d.month}.{d.day}"
+
+    @staticmethod
+    def is_holiday(day: str) -> bool:
+        return is_kr_holiday(day)
 
     def week_label(self) -> str:
         return f"{self.week}주 ({self.measured_at} 측정)"
@@ -431,10 +504,14 @@ class Snapshot:
             delta = (dd - parse_date(self.today)).days
             if d == self.today:
                 tag = "오늘"
+            elif delta == -1:
+                tag = "어제"
             elif dd.weekday() == 5 and 0 < delta <= 6:
                 tag = "이번 토요일"
             elif dd.weekday() == 6 and 0 < delta <= 6:
                 tag = "이번 일요일"
+            if is_kr_holiday(d):
+                tag = f"{tag}·공휴일" if tag else "공휴일"
             out.append({
                 "date": d,
                 "month_day": f"{dd.month}.{dd.day}",

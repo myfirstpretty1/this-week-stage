@@ -18,10 +18,14 @@
     {% endif %}
     <p class="lead">
       GenRank.com <strong>{{ s.week }}주</strong>({{ s.measured_at }} 측정) ·
-      AI {{ s.models|length }}곳이 이름을 올린 공연·축제 <strong>{{ f.unique_entities }}편</strong> 중,
-      {{ filter.date_label }} {{ filter.region_label }}에서 실제 무대에 올라 있는 곳은
+      AI {{ s.models|length }}곳이 이번 주 답변에서 이름을 올린 공연·축제는 <strong>{{ f.week_entities }}편</strong>(최근 4주 질문 순위 top10 {{ f.unique_entities }}편 중 0/6곳 {{ f.cumulative_only_entities }}편 제외).
+      {{ filter.date_label }} {{ filter.region_label }}에서 실제 회차가 확인된 곳은
       <span class="big-num">{{ ai_perfs|length }}편</span>입니다.
       {% if filter.genre != 'all' %}장르는 {{ filter.genre_label }}만 셌습니다.{% endif %}
+    </p>
+    <p class="lead-sub">
+      오늘 날짜는 <strong>{{ today_label }}</strong> KST 기준으로 빌드할 때마다 자동 계산합니다 ·
+      KOPIS 일정 미확인 {{ f.unmatched_entities }}편은 따로 안내합니다{% if filter.is_home %} · 전국 오늘 {{ f.ai_onstage_today_all }}편{% endif %}.
     </p>
     <div class="hero-foot">
       <span>출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a> · {{ s.week }}주 ({{ s.measured_at }} 측정) · 방법론 v{{ s.methodology }}</span>
@@ -37,33 +41,45 @@
   </div>
 </section>
 
+{% if filter.is_home %}
+{{ scorecard_panel(f.scorecard, s, score_dates, true) }}
+{% endif %}
+
 <section class="filters" aria-label="날짜·지역·장르 고르기">
   <div class="wrap">
     <div class="filter-row">
       <span class="filter-label" id="fl-date">날짜</span>
       <div class="chips" role="navigation" aria-labelledby="fl-date">
-        {% for d in date_tabs %}
-        <a class="chip" href="/date/{{ d.date }}/{{ filter.region }}/{{ filter.genre }}/" {% if d.date == filter.date %}aria-current="true"{% endif %}>
-          {{ d.month_day }} <span class="wd">{{ d.weekday }}</span>
-          {% if d.tag %}<span class="tag">{{ d.tag }}</span>{% endif %}
-        </a>
+        {% for c in chips.dates %}
+        {% if c.zero %}
+        <span class="chip chip-zero" aria-disabled="true" title="이 조건에는 이번 주 AI 추천 공연이 0편입니다">{{ c.month_day }} <span class="wd">{{ c.weekday }}</span>{% if c.tag %}<span class="tag">{{ c.tag }}</span>{% endif %} <span class="n">0편</span></span>
+        {% else %}
+        <a class="chip" href="{{ c.href }}" {% if c.active %}aria-current="true"{% endif %}>{{ c.month_day }} <span class="wd">{{ c.weekday }}</span>{% if c.tag %}<span class="tag">{{ c.tag }}</span>{% endif %} <span class="n">{{ c.count }}편</span></a>
+        {% endif %}
         {% endfor %}
       </div>
     </div>
     <div class="filter-row">
       <span class="filter-label" id="fl-region">지역</span>
       <div class="chips" role="navigation" aria-labelledby="fl-region">
-        <a class="chip" href="/date/{{ filter.date }}/all/{{ filter.genre }}/" {% if filter.region == 'all' %}aria-current="true"{% endif %}>전국</a>
-        {% for r in s.regions %}
-        <a class="chip" href="/date/{{ filter.date }}/{{ r.slug }}/{{ filter.genre }}/" {% if filter.region == r.slug %}aria-current="true"{% endif %}>{{ r.name }}</a>
+        {% for c in chips.regions %}
+        {% if c.zero %}
+        <span class="chip chip-zero" aria-disabled="true" title="이 조건에는 이번 주 AI 추천 공연이 0편입니다">{{ c.name }} <span class="n">0편</span></span>
+        {% else %}
+        <a class="chip" href="{{ c.href }}" {% if c.active %}aria-current="true"{% endif %}>{{ c.name }} <span class="n">{{ c.count }}편</span></a>
+        {% endif %}
         {% endfor %}
       </div>
     </div>
     <div class="filter-row">
       <span class="filter-label" id="fl-genre">장르</span>
       <div class="chips" role="navigation" aria-labelledby="fl-genre">
-        {% for g in s.genres %}
-        <a class="chip" href="/date/{{ filter.date }}/{{ filter.region }}/{{ g.slug }}/" {% if filter.genre == g.slug %}aria-current="true"{% endif %}>{{ g.name }}</a>
+        {% for c in chips.genres %}
+        {% if c.zero %}
+        <span class="chip chip-zero" aria-disabled="true" title="이 조건에는 이번 주 AI 추천 공연이 0편입니다">{{ c.name }} <span class="n">0편</span></span>
+        {% else %}
+        <a class="chip" href="{{ c.href }}" {% if c.active %}aria-current="true"{% endif %}>{{ c.name }} <span class="n">{{ c.count }}편</span></a>
+        {% endif %}
         {% endfor %}
       </div>
     </div>
@@ -73,27 +89,28 @@
 <section class="wrap" aria-labelledby="result-title">
   <div class="result-head">
     <h2 class="result-title" id="result-title">
-      {% if filter.genre != 'all' %}{{ filter.genre_label }}{% else %}AI가 부른 이 날의 무대{% endif %}
+      {% if filter.genre != 'all' %}{{ filter.genre_label }}{% else %}이번 주 AI가 부른 이 날의 무대{% endif %}
       <span class="muted" style="font-weight:400">· {{ filter.date_label }} {{ filter.region_label }}</span>
     </h2>
     <div class="result-meta">
-      <span>AI가 부른 공연 <b>{{ ai_perfs|length }}편</b></span>
+      <span>이번 주 AI 추천 <b>{{ ai_perfs|length }}편</b></span>
       <span>·</span>
       <span>KOPIS {{ '데모 ' if s.kopis_demo else '' }}일정 전체 {{ all_count }}편 중</span>
       {% if s.kopis_demo %}<span class="stamp stamp-muted">일정 데모</span>{% endif %}
+      {% if s.is_holiday(filter.date) %}<span class="stamp stamp-ink">공휴일 HOL 회차 적용</span>{% endif %}
     </div>
   </div>
 
   {% if ai_perfs %}
-  <div class="tickets">
+  <div class="tickets" id="tickets">
     {% for perf in ai_perfs %}
     {{ ticket(perf, s, filter.date) }}
     {% endfor %}
   </div>
   {% else %}
   <div class="panel" role="status">
-    <h3 class="panel-title">이 날짜·지역·장르에는 AI가 부른 공연이 없습니다.</h3>
-    <p class="muted">{{ filter.date_label }} {{ filter.region_label }} {{ filter.genre_label }} 조건에서 이번 주 GenRank.com 질문 {{ s.questions|length }}개 top10에 이름이 오르고 무대에 올라 있는 공연을 찾지 못했습니다.</p>
+    <h3 class="panel-title">이 날짜·지역·장르에는 이번 주 AI가 이름을 올린 공연이 없습니다.</h3>
+    <p class="muted">{{ filter.date_label }} {{ filter.region_label }} {{ filter.genre_label }} 조건에서 이번 주 GenRank.com 질문 {{ s.questions|length }}개 top10에 오르고 <strong>이번 주 AI 답변에 이름을 올린</strong> 공연 가운데 무대에 올라 있는 곳을 찾지 못했습니다.</p>
     {% if nearest %}
     <p style="margin-top:12px"><strong>가까운 날짜로 보기</strong></p>
     <ul class="alt-dates">
@@ -102,12 +119,63 @@
       {% endfor %}
     </ul>
     {% else %}
-    <p style="margin-top:12px">이 지역·장르에는 이번 주 안에 AI가 부른 공연이 없습니다. <a href="/date/{{ filter.date }}/all/all/">전국·전체 장르로 보기 →</a></p>
+    <p style="margin-top:12px">이 지역·장르에는 이번 주 안에 이번 주 AI가 이름을 올린 공연이 없습니다. <a href="/date/{{ filter.date }}/all/all/">전국·전체 장르로 보기 →</a></p>
     {% endif %}
     {% if ai_perfs_all_window %}
     <p class="muted" style="margin-top:16px">이번 주({{ s.date_window[0] }}~{{ s.date_window[-1] }}) {{ filter.region_label }} {{ filter.genre_label }} 전체 일정: {{ ai_perfs_all_window|join(', ') }}</p>
     {% endif %}
   </div>
+  {% endif %}
+
+  {% if cum_perfs %}
+  <section class="section cum-section" id="cumulative" aria-labelledby="cum-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">최근 4주 누적 순위에는 있지만 · 이번 주 AI 답변에는 0곳</p>
+        <h2 class="section-title" id="cum-title">이번 주 AI 추천에서 뺀 무대 <span class="muted" style="font-weight:400;font-size:.75em">{{ cum_perfs|length }}편</span></h2>
+      </div>
+      <div class="result-meta">이번 주 AI 추천 목록과 분리 · <a href="/how/#terms">기준 보기</a></div>
+    </div>
+    <p class="section-note">GenRank.com 질문 순위 top10은 최근 4주 언급 분포로 정해집니다. 아래 공연은 최근 4주 순위에는 올랐지만 <strong>이번 주 AI {{ s.models|length }}곳 답변에서는 한 곳도 이름을 올리지 않아(0/6곳)</strong> 이번 주 AI 추천으로 세지 않습니다.</p>
+    <ul class="plain-list">
+      {% for perf in cum_perfs %}
+      {% set ent = perf.primary_entity %}{% set l = ent.primary %}
+      <li class="plain-row cum-row">
+        <div>
+          <p class="t"><a href="{{ perf.url }}">{{ perf.name }}</a> <span class="stamp stamp-muted">이번 주 AI 0/{{ l.ai_answered }}곳</span></p>
+          <p class="m">{{ perf.genre_name }} · {{ perf.venue_name }} · {{ perf.region_name }}{% if perf.age %} · {{ perf.age }}{% endif %} · {{ s.price_label(perf) }}{% if s.time_on(perf, filter.date) %} · {{ s.day_short(filter.date) }} {{ s.time_on(perf, filter.date) }}{% endif %}</p>
+          <p class="m">최근 4주 질문 순위 {{ l.rank }}위({{ l.of }}편 중 {{ l.mentions }}편) · “{{ l.question_text }}”</p>
+        </div>
+        <span class="r">{{ state_stamp(s.day_state_label(perf, filter.date)) }}<br><a href="{{ perf.url }}">무대 보기 →</a></span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if unknown_perfs %}
+  <section class="section" id="time-unknown" aria-labelledby="unknown-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">KOPIS에 등록돼 있지만 공연시간표(dtguidance)가 없음</p>
+        <h2 class="section-title" id="unknown-title" style="font-size:1.35rem">시간표 미확인 <span class="muted" style="font-weight:400">{{ unknown_perfs|length }}편</span></h2>
+      </div>
+      <div class="result-meta">‘공연중’으로 세지 않음 · {{ filter.date_label }}</div>
+    </div>
+    <p class="section-note">공연 기간은 걸치지만 KOPIS에 회차 시간표가 없어 그 날 실제 공연 여부를 확인할 수 없는 공연입니다. 공연중·휴연 어느 쪽으로도 세지 않고 보류합니다.</p>
+    <ul class="plain-list">
+      {% for perf in unknown_perfs[:12] %}
+      <li class="plain-row">
+        <div>
+          <p class="t"><a href="{{ perf.url }}">{{ perf.name }}</a></p>
+          <p class="m">{{ perf.genre_name }} · {{ perf.venue_name }} · {{ perf.region_name }} · {{ perf.start }}~{{ perf.end }}</p>
+        </div>
+        <span class="r">{{ state_stamp('시간표 미확인') }}<br><a href="{{ perf.url }}">무대 보기 →</a></span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% if unknown_perfs|length > 12 %}<p class="section-note" style="margin-top:8px">같은 조건에서 시간표 미확인 공연은 모두 {{ unknown_perfs|length }}편입니다.</p>{% endif %}
+  </section>
   {% endif %}
 
   {% if other_perfs %}
@@ -131,6 +199,30 @@
 </section>
 
 {% if filter.is_home %}
+<section class="wrap section" id="unmatched" aria-labelledby="unmatched-title">
+  <div class="section-head">
+    <div>
+      <p class="section-kicker">이름은 AI가 불렀지만 KOPIS 수집 범위에서 일정을 찾지 못함</p>
+      <h2 class="section-title" id="unmatched-title">KOPIS 일정 미확인 <span class="num-em">{{ f.unmatched_entities }}편</span></h2>
+    </div>
+    <div class="result-meta">이번 주 AI 언급 <b>{{ f.unmatched_week_entities }}편</b> · 최근 4주 순위 전용 {{ f.unmatched_entities - f.unmatched_week_entities }}편 · <a href="/how/#terms">기준 보기</a></div>
+  </div>
+  <p class="section-note">GenRank.com 이름과 같은 공연을 이번 KOPIS 수집 범위에서 찾지 못했다는 뜻입니다. 지자체 축제·비등록 공연·이름 표기 차이가 포함되어 있어 ‘없는 공연’을 뜻하지 않습니다. KOPIS·네이버 공식 검색으로 직접 확인하세요.</p>
+  <ul class="unmatched-list">
+    {% for u in unmatched_rows %}
+    <li class="unmatched-row{% if not u.is_this_week %} is-cum{% endif %}">
+      <div class="u-head">
+        <span class="u-name">{{ u.name }}</span>
+        {% if not u.is_this_week %}<span class="stamp stamp-muted">이번 주 AI 0/{{ u.ai_answered }}곳</span>{% endif %}
+        <span class="u-kind">{{ u.kind }}</span>
+      </div>
+      <p class="u-meta">“{{ u.question_text }}” 질문 순위 {{ u.rank }}위 · 이번 주 AI {{ u.ai_mentioned }}/{{ u.ai_answered }}곳 · 최근 4주 {{ u.mentions }}/{{ u.of }}편 · <a href="{{ u.question_url }}">질문 보기</a> · <a href="{{ u.genrank_url }}" target="_blank" rel="noopener">GenRank.com</a></p>
+      <p class="u-links"><a href="{{ u.kopis_search }}" target="_blank" rel="noopener">KOPIS에서 검색 {{ icon('external', 12) }}</a><a href="{{ u.naver_search }}" target="_blank" rel="noopener">네이버에서 검색 {{ icon('external', 12) }}</a></p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
 <section class="wrap section" id="findings" aria-labelledby="findings-title">
   <div class="section-head">
     <div>
@@ -143,17 +235,17 @@
     <li class="finding">
       <span class="finding-no">01</span>
       <div>
-        <p class="finding-title">AI {{ s.models|length }}곳이 이름을 올린 공연·축제는 모두 <em>{{ f.unique_entities }}편</em>, 그중 <em>{{ f.matched_entities }}편</em>을 공연 일정에서 이름으로 찾았습니다.</p>
-        <p class="finding-note">질문 {{ f.question_count }}개의 top10에 오른 이름을 중복 없이 세면 {{ f.unique_entities }}편. 이름이 정확히 같거나 사람이 승인한 별칭표로 이어진 {{ f.matched_entities }}편만 무대 일정과 연결하고, 나머지 {{ f.unmatched_entities }}편은 ‘KOPIS 미등록’으로 남깁니다.</p>
-        <span class="formula">계산: 질문 {{ f.question_count }}개 × top10 = 60행 → 고유 {{ f.unique_entities }}편 · 연결 규칙 src/lib/naming.py · 집계 src/lib/findings.py · {% if s.kopis_demo %}일정은 KOPIS 데모 데이터{% else %}KOPIS API{% endif %}</span>
+        <p class="finding-title">최근 4주 질문 순위 top10의 <em>{{ f.unique_entities }}편</em> 중, 이번 주 AI {{ s.models|length }}곳 답변에 이름을 올린 곳은 <em>{{ f.week_entities }}편</em>, 그중 <em>{{ f.matched_week_entities }}편</em>을 KOPIS 일정에서 찾았습니다.</p>
+        <p class="finding-note">질문 {{ f.question_count }}개의 top10에 오른 이름을 중복 없이 세면 {{ f.unique_entities }}편. 그중 {{ f.cumulative_only_entities }}편은 최근 4주 누적 순위에만 있고 이번 주 AI 답변에는 0곳이어서 이번 주 AI 추천에서 뺐습니다. 이번 주 AI 추천 {{ f.week_entities }}편 중 {{ f.matched_week_entities }}편만 무대 일정과 연결했고, 나머지 {{ f.unmatched_week_entities }}편은 ‘KOPIS 일정 미확인’으로 안내합니다(0/6 포함 총 {{ f.unmatched_entities }}편).</p>
+        <span class="formula">계산: 질문 {{ f.question_count }}개 × top10 = 60행 → 고유 {{ f.unique_entities }}편 → 이번 주 AI 답변 1곳 이상 {{ f.week_entities }}편 · 연결 규칙 src/lib/naming.py · 집계 src/lib/findings.py · {% if s.kopis_demo %}일정은 KOPIS 데모 데이터{% else %}KOPIS API{% endif %}</span>
       </div>
     </li>
     <li class="finding">
       <span class="finding-no">02</span>
       <div>
-        <p class="finding-title">오늘 서울에서 공연 중인 AI 추천 공연은 <em>{{ f.ai_onstage_today_seoul }}편</em>, AI가 한 번도 부르지 않은 공연은 <em>{{ f.missed_today_seoul }}편</em>입니다.</p>
-        <p class="finding-note">같은 날 같은 도시에서 고르는 두 목록: AI 답변에 오르고 오늘 실제로 공연 중인 곳, 그리고 무대에는 있지만 이번 주 AI 답변 {{ f.question_count }}개 top10에는 없던 곳.</p>
-        <span class="formula">계산: today={{ f.today }} · region=seoul · prfstart≤today≤prfend · {% if s.kopis_demo %}KOPIS 데모 일정 기준{% else %}KOPIS 기준{% endif %} · <a href="/date/{{ f.today }}/seoul/all/#missed">놓친 무대 보기</a></span>
+        <p class="finding-title">오늘({{ f.today }}) 서울에서 실제 회차가 확인된 이번 주 AI 추천 공연은 <em>{{ f.ai_onstage_today_seoul }}편</em>, 이번 주 AI가 한 번도 부르지 않은 공연은 <em>{{ f.missed_today_seoul }}편</em>입니다.</p>
+        <p class="finding-note">같은 날 같은 도시에서 고르는 두 목록: 이번 주 AI 답변에 오르고 오늘 실제로 회차가 있는 곳 {{ f.ai_onstage_today_seoul }}편(전국 {{ f.ai_onstage_today_all }}편), 그리고 무대에는 있지만 이번 주 AI 답변 {{ f.question_count }}개 top10에는 없던 곳 {{ f.missed_today_seoul }}편. 최근 4주 순위 전용(이번 주 0/6) 공연 {{ f.cum_only_today_seoul }}편은 어느 쪽에도 세지 않았습니다.</p>
+        <span class="formula">계산: today={{ f.today }} · region=seoul · prfstart≤today≤prfend · 공휴일은 HOL 회차 · {% if s.kopis_demo %}KOPIS 데모 일정 기준{% else %}KOPIS 기준{% endif %} · <a href="/date/{{ f.today }}/seoul/all/#missed">놓친 무대 보기</a></span>
       </div>
     </li>
     <li class="finding">
@@ -168,14 +260,14 @@
       <span class="finding-no">04</span>
       <div>
         <p class="finding-title">‘{{ f.winter.question_text }}’에서 가장 많이 불린 ‘{{ f.winter.entity.name }}’ — 오늘 KOPIS 공연 일정에서는 <em>{{ f.winter.state_label }}</em>입니다.</p>
-        <p class="finding-note">최근 4주 {{ f.winter.entity.of }}편 중 {{ f.winter.entity.mentions }}편이 이름을 올렸지만, 오늘 날짜가 축제 기간에 들어가는지는 KOPIS {{ '데모 ' if s.kopis_demo else '' }}일정이 정합니다. 지자체 겨울 축제는 KOPIS 공연 등록 목록에 없어 ‘미등록’으로 표시됩니다.{% if s.kopis_demo %} 지금은 KOPIS 연동 전 데모 일정 기준입니다.{% endif %}</p>
+        <p class="finding-note">최근 4주 {{ f.winter.entity.of }}편 중 {{ f.winter.entity.mentions }}편이 이름을 올렸지만, 오늘 날짜가 축제 기간에 들어가는지는 KOPIS {{ '데모 ' if s.kopis_demo else '' }}일정으로 확인합니다. 지자체 겨울 축제는 KOPIS 공연 등록 목록에 없어 이름을 찾지 못하며, 이 화면에서는 ‘KOPIS 일정 미확인’으로 표시하고 공식 검색 링크를 붙입니다.{% if s.kopis_demo %} 지금은 KOPIS 연동 전 데모 일정 기준입니다.{% endif %}</p>
         <span class="formula">계산: entity_state_on(today={{ f.today }}) · <a href="/q/{{ f.winter.question_slug }}/">겨울 축제 질문 →</a> · <a href="{{ f.winter.entity.genrank_url }}" target="_blank" rel="noopener">GenRank.com {{ f.winter.entity.name }}</a></span>
       </div>
     </li>
     <li class="finding">
       <span class="finding-no">05</span>
       <div>
-        <p class="finding-title">오늘 공연 중인 AI 추천 공연 {{ f.price_count }}편의 평균 시작가는 <em>{{ '{:,}'.format(f.price_avg) }}원</em>, 가장 비싼 시작가는 <em>{{ '{:,}'.format(f.price_max) }}원</em>{% if f.price_max_name %}({{ f.price_max_name }}){% endif %}입니다.</p>
+        <p class="finding-title">오늘 실제 회차가 확인된 이번 주 AI 추천 공연 {{ f.price_count }}편의 평균 시작가는 <em>{{ '{:,}'.format(f.price_avg) }}원</em>, 가장 비싼 시작가는 <em>{{ '{:,}'.format(f.price_max) }}원</em>{% if f.price_max_name %}({{ f.price_max_name }}){% endif %}입니다.</p>
         <p class="finding-note">{{ f.price_free }}편은 무료, {{ f.price_unknown }}편은 가격 정보를 받지 못했습니다. 공연마다 가장 낮은 좌석 가격을 ‘시작가’로 잡았고, 가격이 있는 {{ f.price_count }}편만 평균에 넣었습니다. {% if s.kopis_demo %}가격은 KOPIS 연동 전 데모 데이터 기준입니다.{% else %}가격 출처: 공연예술통합전산망(KOPIS) pcseguidance.{% endif %}</p>
         <span class="formula">계산: mean(price_from) over ai_onstage(today={{ f.today }}, region=all) where price_from&gt;0 · {% if s.kopis_demo %}가격 출처: KOPIS 데모 일정{% else %}가격 출처: KOPIS{% endif %}</span>
       </div>
@@ -189,18 +281,18 @@
       <p class="section-kicker">이번 주말 미리 보기</p>
       <h2 class="section-title">토요일과 일요일, 무대에 남는 공연</h2>
     </div>
-    <div class="result-meta">KOPIS {{ '데모 ' if s.kopis_demo else '' }}일정 기준</div>
+    <div class="result-meta">이번 주 AI 추천 · KOPIS {{ '데모 ' if s.kopis_demo else '' }}일정 기준</div>
   </div>
   <div class="count-grid">
     {% for d in weekend_cards %}
     <div class="count-cell">
-      <span class="d mono" style="font-family:var(--mono);font-size:11px;color:var(--ink-2)">{{ d.date_label }}</span>
+      <span class="d mono" style="font-family:var(--mono);font-size:11px;color:var(--ink-2)">{{ d.date_label }}{% if s.is_holiday(d.date) %} · 공휴일{% endif %}</span>
       <span class="n {% if d.is_weekend %}red{% endif %}">{{ d.ai_count }}</span>
-      <span class="l">AI가 부른 공연 ({{ d.region_label }}) · 전체 {{ d.total }}편<br><a href="/date/{{ d.date }}/{{ filter.region }}/{{ filter.genre }}/">이 날 보기 →</a></span>
+      <span class="l">이번 주 AI가 부른 공연 ({{ d.region_label }}) · 전체 {{ d.total }}편<br><a href="/date/{{ d.date }}/{{ filter.region }}/{{ filter.genre }}/">이 날 보기 →</a></span>
     </div>
     {% endfor %}
   </div>
-  <p class="section-note" style="margin-top:10px">주말은 토요일 {{ f.weekend_dates[0] if f.weekend_dates else '' }}·일요일 {{ f.weekend_dates[-1] if f.weekend_dates else '' }}. 날짜 칸을 누르면 그 날의 무대만 남깁니다.</p>
+  <p class="section-note" style="margin-top:10px">주말은 토요일 {{ f.weekend_dates[0] if f.weekend_dates else '' }}·일요일 {{ f.weekend_dates[-1] if f.weekend_dates else '' }}{% if f.holiday_dates %}, 공휴일은 {{ f.holiday_dates|join(', ') }}(KOPIS HOL 회차 적용){% endif %}. 날짜 칸을 누르면 그 날의 무대만 남깁니다.</p>
 </section>
 {% endif %}
 
@@ -221,7 +313,7 @@
       <div>
         <p class="qrow-title"><a href="{{ q.url }}">{{ q.text }}</a></p>
         <p class="qrow-meta">
-          GenRank.com 질문 순위 1~3: {{ q.top[0].name }} · {{ q.top[1].name }} · {{ q.top[2].name }}
+          최근 4주 질문 순위 1~3: {{ q.top[0].name }} · {{ q.top[1].name }} · {{ q.top[2].name }}
           · AI {{ q.models_ok }}곳 · 최근 4주 {{ q.top[0].of }}편
           · 출처: <a href="{{ q.genrank_url }}" target="_blank" rel="noopener">GenRank.com 질문 페이지</a>
         </p>

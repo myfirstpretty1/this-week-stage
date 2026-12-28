@@ -29,24 +29,25 @@
       <div class="section-head">
         <div>
           <p class="section-kicker">오늘의 질문 하나로 보는 사실</p>
-          <h2 class="section-title" id="q-finding" style="font-size:clamp(1.25rem,2.2vw,1.6rem)">
-            이 질문의 AI 추천 상위 10편 중, 오늘({{ today_label }}) 실제 회차가 있는 곳은 <em class="mono" style="color:var(--red);font-style:normal">{{ qf.states['공연중'] }}편</em>입니다.
+          <h2 class="section-title" id="q-finding" style="font-size:clamp(1.2rem,2.2vw,1.55rem)">
+            최근 4주 질문 순위 상위 10편 중 오늘({{ today_label }}) 실제 회차가 있는 곳은 <em class="mono" style="color:var(--red);font-style:normal">{{ qf.states['공연중'] }}편</em>.
+            이 중 <strong>이번 주 AI {{ q.models_ok }}곳 답변에 이름을 올린 {{ qf.week_rows }}편</strong>에서는 <em class="mono" style="color:var(--red);font-style:normal">{{ qf.week_onstage_today }}편</em>입니다.
           </h2>
         </div>
         <div class="result-meta">{% if s.kopis_demo %}<span class="stamp stamp-muted">KOPIS 데모 일정</span>{% else %}<span class="stamp stamp-ink">KOPIS 실측</span>{% endif %}</div>
       </div>
       <div class="count-grid">
-        <div class="count-cell"><span class="n red">{{ qf.states['공연중'] }}</span><span class="l">오늘 공연 중</span></div>
+        <div class="count-cell"><span class="n red">{{ qf.states['공연중'] }}</span><span class="l">오늘 공연 중 (top10 10편 중)</span></div>
         <div class="count-cell"><span class="n">{{ qf.states['휴연'] }}</span><span class="l">오늘 휴연 (기간 중·회차 없음)</span></div>
         <div class="count-cell"><span class="n">{{ qf.states['예정'] }}</span><span class="l">공연 예정</span></div>
         <div class="count-cell"><span class="n">{{ qf.states['종료'] }}</span><span class="l">종료</span></div>
-        <div class="count-cell"><span class="n">{{ qf.states['미등록'] }}</span><span class="l">KOPIS 미등록</span></div>
+        <div class="count-cell"><span class="n">{{ qf.states['미등록'] }}</span><span class="l">KOPIS 일정 미확인</span></div>
         <div class="count-cell"><span class="n">{{ qf.weekend_count }}</span><span class="l">이번 주말(토·일)에 볼 수 있는 편수</span></div>
       </div>
       <p class="section-note" style="margin-top:10px">
-        기준: {{ s.today }} · 공연 정보 출처: 공연예술통합전산망(KOPIS){% if s.kopis_demo %} <b>(지금은 KOPIS 연동 전 데모 일정입니다)</b>{% endif %} ·
-        ‘휴연’은 공연 기간 안이지만 KOPIS 공연시간(dtguidance)에 그 요일 회차가 없는 날입니다(예: 월요일 쉬는 극장). ·
-        ‘미등록’은 GenRank.com 이름과 정확히 이어지는 공연을 이번 수집 범위에서 찾지 못했다는 뜻입니다(소극장·지자체 축제는 KOPIS 공연 등록 대상이 아닐 수 있습니다).
+        기준일 {{ s.today }} (KST 오늘) · 공연 정보 출처: 공연예술통합전산망(KOPIS){% if s.kopis_demo %} <b>(지금은 KOPIS 연동 전 데모 일정입니다)</b>{% endif %} · 공휴일은 KOPIS <code>HOL(...)</code> 회차를 적용합니다.
+        ‘휴연’은 공연 기간 안이지만 KOPIS 공연시간(dtguidance)에 그 날 회차가 없는 날입니다(예: 월요일 쉬는 극장).
+        ‘KOPIS 일정 미확인’은 GenRank.com 이름과 이어지는 공연을 이번 수집 범위에서 찾지 못했다는 뜻이며, ‘없는 공연’이 아닙니다(지자체 축제·비등록 공연·명칭 차이). 표의 ‘이번 주 AI 0/6곳’ 작품은 최근 4주 누적 순위에만 있고 이번 주 AI 추천은 아닙니다.
       </p>
     </section>
 
@@ -54,23 +55,26 @@
       <div class="section-head">
         <div>
           <p class="section-kicker">GenRank.com 질문 순위 · {{ s.week }}주 ({{ s.measured_at }} 측정)</p>
-          <h2 class="section-title" id="q-top">AI가 많이 부른 이름 10편</h2>
+          <h2 class="section-title" id="q-top">최근 4주 AI가 많이 부른 이름 10편</h2>
         </div>
         <div class="result-meta">출처: <a href="{{ q.genrank_url }}" target="_blank" rel="noopener">GenRank.com</a> · {{ s.week }}주 ({{ s.measured_at }} 측정){% if q.top[0].score %} · 점수 {{ q.top[0].score }}{% endif %}</div>
       </div>
-      <p class="section-note">‘최근 4주’는 4주 답변 {{ q.top[0].of }}편 중 이름이 나온 편수(GenRank.com cells), ‘이번 주 AI’는 이번 주 실제 답변 {{ q.models_ok }}곳 중 이름을 올린 AI 수입니다. 많이 부른 횟수이며 품질 순위가 아닙니다.</p>
+      <p class="section-note">‘최근 4주’는 4주 답변 {{ q.top[0].of }}편 중 이름이 나온 편수(GenRank.com cells), ‘이번 주 AI’는 이번 주 실제 답변 {{ q.models_ok }}곳 중 이름을 올린 AI 수입니다. <strong>이번 주 AI 추천은 ‘이번 주 AI’가 1곳 이상인 작품만</strong> 뜻하며, 0곳인 작품은 최근 4주 누적 순위로만 표시합니다. 많이 부른 횟수이며 품질 순위가 아닙니다.</p>
       <table class="rank-table">
         <thead>
           <tr><th>순위</th><th>작품</th><th>최근 4주 언급</th><th>이번 주 AI</th><th>4주 추이</th><th>오늘 무대 (KOPIS {{ '데모' if s.kopis_demo else '기준' }})</th></tr>
         </thead>
         <tbody>
           {% for r in qf.rows %}
-          <tr>
+          <tr class="{% if not r.is_this_week %}row-cum{% endif %}">
             <td class="c-rank">{{ '%02d'|format(r.rank) }}</td>
             <td class="c-name">
               <span class="nm">{{ r.name }}</span>
+              {% if not r.is_this_week %}<span class="stamp stamp-muted">이번 주 AI 0/{{ r.ai_answered }}곳 · 누적 순위</span>{% endif %}
               <div class="links">
-                {% if r.perf_ids %}<a href="/show/{{ r.perf_ids[0] }}/">이 공연의 무대 보기 →</a>{% endif %}
+                {% if r.perf_ids %}<a href="/show/{{ r.perf_ids[0] }}/">이 공연의 무대 보기 →</a>
+                {% else %}<a href="{{ r.kopis_search }}" target="_blank" rel="noopener">KOPIS에서 검색 {{ icon('external', 11) }}</a>
+                <a href="{{ r.naver_search }}" target="_blank" rel="noopener">네이버에서 검색 {{ icon('external', 11) }}</a>{% endif %}
                 <a href="{{ r.genrank_url }}" target="_blank" rel="noopener">GenRank.com ‘{{ r.name }}’ {{ icon('external', 11) }}</a>
               </div>
             </td>

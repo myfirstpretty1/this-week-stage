@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import shutil
 import sys
 from datetime import date
@@ -26,8 +27,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from jinja2 import Environment, FileSystemLoader, select_autoescape  # noqa: E402
 
 from lib.data import Snapshot, fmt_date_ko, fmt_date_short, parse_date, WEEKDAY_KO  # noqa: E402
-from lib.findings import compute_findings, question_findings  # noqa: E402
+from lib.findings import compute_findings, compute_scorecard, question_findings  # noqa: E402
 from lib.ics import build_ics  # noqa: E402
+from lib.kst import is_kr_holiday, kst_today_str  # noqa: E402
+from lib.links import kopis_search_url as kopis_search_fn, naver_search_url as naver_search_fn  # noqa: E402
 from lib.og import OgRenderer  # noqa: E402
 
 SRC = ROOT / "src"
@@ -52,6 +55,20 @@ def weekday(d: str) -> str:
 def main() -> None:
     s = Snapshot(ROOT)
     f = compute_findings(s)
+    print(f"[build] today={s.today} (KST {kst_today_str()}{' · 창 밖 보정' if s.today_clamped else ''}) week={s.week}")
+
+    # 필터 조합(7일 × 18지역 × 7장르 = 882) 결과를 한 번만 계산해 칩 개수·페이지가 함께 쓴다.
+    _perf_cache: dict[tuple[str, str, str], list[dict]] = {}
+
+    def perfs_for(day: str, region: str, genre: str) -> list[dict]:
+        key = (day, region, genre)
+        if key not in _perf_cache:
+            _perf_cache[key] = s.filter_perfs(day, region, genre)
+        return _perf_cache[key]
+
+    def ai_count(day: str, region: str, genre: str) -> int:
+        return sum(1 for p in perfs_for(day, region, genre) if p["is_ai"])
+
 
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -63,6 +80,8 @@ def main() -> None:
         trim_blocks=True,
         lstrip_blocks=True,
     )
+    env.filters["kopis_search"] = kopis_search_fn
+    env.filters["naver_search"] = naver_search_fn
     macros = env.get_template("_macros.html").module
     env.globals.update({
         "icon": macros.icon,
@@ -72,6 +91,8 @@ def main() -> None:
         "ticket": macros.ticket,
         "plain_row": macros.plain_row,
         "ext": macros.ext,
+        "search_links": macros.search_links,
+        "scorecard_panel": macros.scorecard_panel,
     })
 
     og = OgRenderer(SRC, DIST / "og")
@@ -110,6 +131,7 @@ def main() -> None:
         priority: float = 0.5,
         changefreq: str = "daily",
         sitemap_add: bool = True,
+        noindex: bool = False,
     ) -> None:
         og_rel = og.render(
             key=og_key, kicker=og_kicker, title=og_title, meta=og_meta,
@@ -123,10 +145,12 @@ def main() -> None:
             "og_title": og_title,
             "og_type": og_type,
             "jsonld": jsonld,
+            "noindex": noindex,
         }
         ctx = {
             "s": s, "page": page, "nav_current": nav, "body_class": body_class,
             "show_curtain": show_curtain, "today_label": date_label(s.today),
+            "kst_today": kst_today_str(),
         }
         ctx.update(context)
         html = env.get_template(template).render(**ctx)
@@ -169,10 +193,11 @@ def main() -> None:
         }
 
     def partition(day: str, region: str, genre: str):
-        perfs = s.sort_perfs(s.filter_perfs(day, region, genre))
-        ai = [p for p in perfs if p["is_ai"]]
-        other = [p for p in perfs if not p["is_ai"]]
-        return perfs, ai, other
+        perfs = s.sort_perfs(perfs_for(day, region, genre))
+        ai = [p for p in perfs if p["is_ai"]]  # 이번 주 AI 답변에 이름을 올린 공연만
+        cum = [p for p in perfs if p["is_cumulative_only"]]  # 최근 4주 누적 순위 전용(0/6) — AI 추천 목록과 분리
+        other = [p for p in perfs if not p["entities"]]
+        return perfs, ai, cum, other
 
     def weekend_cards(day: str, region: str, genre: str) -> list[dict]:
         cards = []
@@ -180,7 +205,7 @@ def main() -> None:
             dt = parse_date(d)
             if dt.weekday() < 5:
                 continue
-            perfs = s.filter_perfs(d, region, genre)
+            perfs = perfs_for(d, region, genre)
             ai = [p for p in perfs if p["is_ai"]]
             cards.append({
                 "date": d, "date_label": date_label(d), "ai_count": len(ai), "total": len(perfs),
@@ -188,40 +213,90 @@ def main() -> None:
             })
         return cards
 
+    def chip_links(day: str, region: str, genre: str) -> dict:
+        """필터 칩: 실제 편수(N편) 표시 · 0편 칩은 비활성(--aria-disabled)으로 빈 페이지 진입 차단."""
+        dates = []
+        for t in s.date_tabs():
+            n = ai_count(t["date"], region, genre)
+            dates.append({
+                **t,
+                "count": n,
+                "href": f"/date/{t['date']}/{region}/{genre}/",
+                "active": t["date"] == day,
+                "zero": n == 0 and t["date"] != day,
+            })
+        regions = []
+        for r in region_options:
+            n = ai_count(day, r["slug"], genre)
+            regions.append({
+                "slug": r["slug"], "name": r["name"], "count": n,
+                "href": f"/date/{day}/{r['slug']}/{genre}/",
+                "active": r["slug"] == region,
+                "zero": n == 0 and r["slug"] != region,
+            })
+        genres = []
+        for g in genre_options:
+            n = ai_count(day, region, g["slug"])
+            genres.append({
+                "slug": g["slug"], "name": g["name"], "count": n,
+                "href": f"/date/{day}/{region}/{g['slug']}/",
+                "active": g["slug"] == genre,
+                "zero": n == 0 and g["slug"] != genre,
+            })
+        return {"dates": dates, "regions": regions, "genres": genres}
+
+    def score_date_links(day: str) -> list[dict]:
+        out = []
+        for t in s.date_tabs():
+            out.append({
+                "date": t["date"], "month_day": t["month_day"], "weekday": t["weekday"], "tag": t["tag"],
+                "active": t["date"] == day,
+                "href": "/scorecard/" if t["date"] == s.today else f"/scorecard/{t['date']}/",
+            })
+        return out
+
     # ------------------------------------------------------------------ home
     def build_index_page(day: str, region: str, genre: str, *, is_home: bool) -> None:
         route = "/" if is_home else f"/date/{day}/{region}/{genre}/"
-        perfs, ai, other = partition(day, region, genre)
+        perfs, ai, cum, other = partition(day, region, genre)
         nearest = [
             {"date": n["date"], "date_label": date_label(n["date"]), "count": n["count"]}
             for n in s.nearest_dates(day, region, genre)
         ]
         all_window = [f"{date_label(d['date'])} {d['count']}편" for d in s.dates_with_counts(region, genre, ai_only=True) if d["count"]]
         flt = filter_obj(day, region, genre, is_home=is_home)
+        # 빈 결과(이번 주 AI 추천 0편) 조합 페이지: noindex,follow + sitemap 제외
+        is_empty = (not is_home) and len(ai) == 0
         context = {
             "filter": flt,
             "ai_perfs": ai,
+            "cum_perfs": cum,
             "other_perfs": other,
+            "unknown_perfs": s.unknown_time_perfs(day, region, genre),
             "other_shown": 8 if is_home else 12,
             "all_count": len(perfs),
             "nearest": nearest,
             "ai_perfs_all_window": all_window,
             "f": f,
             "date_tabs": s.date_tabs(),
+            "chips": chip_links(day, region, genre),
             "weekend_cards": weekend_cards(day, region, genre) if is_home else [],
+            "scorecard": f["scorecard"] if is_home else None,
+            "score_dates": score_date_links(s.today) if is_home else [],
+            "unmatched_rows": f["unmatched_rows"] if is_home else [],
+            "is_empty": is_empty,
         }
         if is_home:
             title = f"이번 주 무대 — AI가 추천한 공연, 이번 주말 진짜 무대에 올라 있나? ({s.week}주)"
             desc = (
-                f"GenRank.com {s.week}주({s.measured_at} 측정) AI {len(s.models)}곳이 이름을 올린 공연·축제 "
-                f"{f['unique_entities']}편 중 오늘 서울에서 공연 중인 곳은 {f['ai_onstage_today_seoul']}편. "
-                f"날짜·지역·장르를 고르면 지금 실제 무대에 올라 있는 공연만 남습니다. "
-                f"출처: GenRank.com · 공연 정보: 공연예술통합전산망(KOPIS)."
+                f"{date_label(s.today)} 기준 서울. GenRank.com {s.week}주({s.measured_at} 측정) AI {len(s.models)}곳이 "
+                f"이번 주 답변에서 이름을 올린 공연·축제 {f['week_entities']}편 중 오늘 서울에서 실제 회차가 확인된 곳은 {f['ai_onstage_today_seoul']}편(전국 {f['ai_onstage_today_all']}편). "
+                f"AI별 헛추천 성적표·KOPIS 일정 미확인 {f['unmatched_entities']}편 안내 포함. 출처: GenRank.com · 공연 정보: 공연예술통합전산망(KOPIS)."
             )
-            og_key = "home"
-            og_kicker = f"이번 주 무대 · {s.week}주 · {s.measured_at} 측정"
+            og_key = f"home-{s.today}"
+            og_kicker = f"이번 주 무대 · {s.week}주 · {s.measured_at} 측정 · {date_label(s.today)} 기준"
             og_title = "AI가 추천한 공연, 이번 주말 진짜 무대에 올라 있나."
-            og_meta = f"GenRank.com AI {len(s.models)}곳이 부른 {f['unique_entities']}편 중 오늘 서울에서 공연 중 {f['ai_onstage_today_seoul']}편 · 출처: GenRank.com"
+            og_meta = f"AI {len(s.models)}곳 이번 주 추천 {f['week_entities']}편 중 오늘(서울) 실제 회차 {f['ai_onstage_today_seoul']}편 · 일정 미확인 {f['unmatched_entities']}편 · 출처: GenRank.com"
             jsonld = {
                 "@context": "https://schema.org",
                 "@type": "WebSite",
@@ -237,13 +312,13 @@ def main() -> None:
         else:
             title = f"{date_label(day)} {flt['region_label']} {flt['genre_label']} — 이번 주 무대 ({s.week}주)"
             desc = (
-                f"{date_label(day)} {flt['region_label']}{' ' + flt['genre_label'] if genre != 'all' else ''}에서 AI가 이름을 올리고 실제로 공연 중인 곳은 "
+                f"{date_label(day)} {flt['region_label']}{' ' + flt['genre_label'] if genre != 'all' else ''}에서 이번 주 AI가 이름을 올리고 실제로 공연 중인 곳은 "
                 f"{len(ai)}편. GenRank.com {s.week}주({s.measured_at} 측정) 기준 · 공연 정보: 공연예술통합전산망(KOPIS)."
             )
             og_key = f"date-{day}"
-            og_kicker = f"이번 주 무대 · {s.week}주 · {s.measured_at} 측정"
+            og_kicker = f"이번 주 무대 · {s.week}주 · {s.measured_at} 측정 · {date_label(s.today)} 기준"
             og_title = f"{date_label(day)} · 이번 주 무대"
-            og_meta = f"{s.week}주 ({s.measured_at} 측정) · GenRank.com AI {len(s.models)}곳이 부른 이름 × KOPIS 공연 일정"
+            og_meta = f"{s.week}주 ({s.measured_at} 측정) · 이번 주 AI 추천 × KOPIS 공연 일정"
             jsonld = {
                 "@context": "https://schema.org",
                 "@type": "CollectionPage",
@@ -256,9 +331,10 @@ def main() -> None:
         render(
             "index.html", route, context=context, title=title, description=desc,
             og_key=og_key, og_kicker=og_kicker, og_title=og_title, og_meta=og_meta,
-            og_stamp="공연중" if ai else "이번 주",
+            og_stamp="공연중" if ai else "0편",
             og_stamp_red=bool(ai),
             nav=nav, show_curtain=bool(ai), jsonld=jsonld, priority=priority,
+            sitemap_add=not is_empty, noindex=is_empty,
         )
 
     build_index_page(s.today, "seoul", "all", is_home=True)
@@ -314,17 +390,20 @@ def main() -> None:
                 "month_day": dshort(d),
                 "weekday": weekday(d),
                 "on": on,
-                "state_short": {"공연중": "공연중", "공연 예정": "예정", "종료": "종료", "휴연": "휴연"}[s.day_state_label(perf, d)],
+                "state_short": {"공연중": "공연중", "공연 예정": "예정", "종료": "종료", "휴연": "휴연", "시간표 미확인": "시간표 미확인"}[s.day_state_label(perf, d)],
             })
         same_venue = [p for p in s.perfs if p["venue_id"] == perf["venue_id"] and p["id"] != perf["id"]]
-        same_venue.sort(key=lambda p: ({"02": 0, "00": 1, "01": 2, "03": 3}[p["state_today"]], p["start"]))
+        same_venue.sort(key=lambda p: ({"02": 0, "00": 1, "04": 2, "01": 3, "03": 4}[p["state_today"]], p["start"]))
         same_venue = same_venue[:6]
 
         state_label = s.day_state_label(perf, s.today)
         ent_line = ""
         if entity_blocks:
             l0 = entity_blocks[0]["links"][0]
-            ent_line = f"AI {len(s.models)}곳 중 {l0['ai_mentioned']}곳이 이번 주 답변에 이름을 올림 · 최근 4주 {l0['of']}편 중 {l0['mentions']}편"
+            if l0["ai_mentioned"] > 0:
+                ent_line = f"AI {l0['ai_answered']}곳 중 {l0['ai_mentioned']}곳이 이번 주 답변에 이름을 올림 · 최근 4주 {l0['of']}편 중 {l0['mentions']}편"
+            else:
+                ent_line = f"이번 주 AI 답변 0곳(최근 4주 {l0['of']}편 중 {l0['mentions']}편 · 질문 순위 {l0['rank']}위)"
             title = f"{perf['name']} — {perf['venue_name']} ({state_label}) | 이번 주 무대"
             desc = (
                 f"{perf['name']} · {perf['venue_name']} · {perf['start']}~{perf['end']} · {perf['age'] or '관람연령 확인'} · "
@@ -335,7 +414,7 @@ def main() -> None:
             title = f"{perf['name']} — {perf['venue_name']} ({state_label}) | 이번 주 무대"
             desc = (
                 f"{perf['name']} · {perf['venue_name']} · {perf['start']}~{perf['end']} · {s.price_label(perf)}. "
-                f"이번 주 GenRank.com 질문 top10에는 없는 KOPIS 등록 공연입니다. 공연 정보: 공연예술통합전산망(KOPIS)."
+                f"이번 주 GenRank.com 질문 6개 top10에 없는 KOPIS 등록 공연입니다. 공연 정보: 공연예술통합전산망(KOPIS)."
             )
         show_og_title = perf["name"]
         show_og_kicker = f"이번 주 무대 · {perf['genre_name']} · {perf['region_name']}"
@@ -381,6 +460,10 @@ def main() -> None:
             "primary_booking": primary_booking, "kopis_search_url": kopis_search_url,
             "ics_default": ics_default, "show_dates": show_dates, "same_venue": same_venue,
             "canonical_show_url": abs_url(perf["url"]),
+            "holiday_times": (re.search(r"HOL\(([^)]*)\)", perf.get("times") or "") or [None, ""])[1] if "HOL(" in (perf.get("times") or "") else "",
+            "is_holiday_today": is_kr_holiday(s.today),
+            "perf_is_this_week": perf["is_ai"],
+            "perf_is_cumulative_only": perf["is_cumulative_only"],
         }
         render(
             "show.html", perf["url"], context=context, title=title, description=desc,
@@ -400,7 +483,7 @@ def main() -> None:
         venues_by_id.setdefault(p["venue_id"], []).append(p)
     for vid, perfs_here in venues_by_id.items():
         venue = s.venues.get(vid, {"id": vid, "name": perfs_here[0]["venue_name"], "region": perfs_here[0]["region"], "address": "", "seats": "", "suyu": "", "parking": ""})
-        perfs_here = sorted(perfs_here, key=lambda p: ({"02": 0, "00": 1, "01": 2, "03": 3}[p["state_today"]], p["start"], p["name"]))
+        perfs_here = sorted(perfs_here, key=lambda p: ({"02": 0, "00": 1, "04": 2, "01": 3, "03": 4}[p["state_today"]], p["start"], p["name"]))
         rows = []
         for p in perfs_here:
             rows.append({"perf": p, "ai_names": [s.entities[e["slug"]]["name"] for e in p["entities"] if e["slug"] in s.entities]})
@@ -435,10 +518,11 @@ def main() -> None:
     for q in s.questions:
         qf = question_findings(s, q)
         cname = cat_name.get(q["category_key"], q["category_key"])
+        today_ko = date_label(s.today)
         desc = (
             f"GenRank.com {s.week}주({s.measured_at} 측정) ‘{q['text']}’ AI {q['models_ok']}곳 답변. "
-            f"질문 순위 상위 10편 중 오늘 공연 중 {qf['onstage_today']}편, 예정 {qf['states']['예정']}편, 종료 {qf['states']['종료']}편, KOPIS 미등록 {qf['states']['미등록']}편. "
-            f"출처: GenRank.com."
+            f"최근 4주 순위 상위 10편 중 오늘({today_ko}) 공연 중 {qf['onstage_today']}편, 예정 {qf['states']['예정']}편, 종료 {qf['states']['종료']}편, KOPIS 일정 미확인 {qf['states']['미등록']}편. "
+            f"이 중 이번 주 AI 답변에 이름을 올린 곳은 {qf['week_rows']}편(오늘 공연 중 {qf['week_onstage_today']}편). 출처: GenRank.com."
         )
         jsonld = {
             "@context": "https://schema.org",
@@ -457,7 +541,7 @@ def main() -> None:
             description=desc,
             og_key=f"question-{q['slug']}", og_kicker=f"GenRank.com 질문 · {cname} · {s.week}주",
             og_title=q["text"],
-            og_meta=f"AI {q['models_ok']}곳 · 최근 4주 {q['top'][0]['of']}편 · 오늘 공연 중 {qf['onstage_today']}편 / 상위 10편 · 출처: GenRank.com",
+            og_meta=f"AI {q['models_ok']}곳 · 최근 4주 {q['top'][0]['of']}편 · 오늘 공연 중 {qf['onstage_today']}편 / 상위 10편 · 이번 주 AI {qf['week_rows']}편 · 출처: GenRank.com",
             og_stamp="질문", og_stamp_red=False,
             og_footer="출처: GenRank.com · 공연 정보: 공연예술통합전산망(KOPIS)",
             nav="questions", priority=0.9, jsonld=jsonld,
@@ -494,12 +578,52 @@ def main() -> None:
             priority=0.7, jsonld=jsonld,
         )
 
+    # ------------------------------------------------------------------ scorecard (AI 헛추천 성적표)
+    def build_scorecard_page(day: str, *, is_today: bool) -> None:
+        sc = compute_scorecard(s, day)
+        route = "/scorecard/" if is_today else f"/scorecard/{day}/"
+        tot = sc["totals"]
+        desc = (
+            f"{sc['date_label']} 기준 「AI 헛추천 성적표」. GenRank.com {s.week}주 AI {len(s.models)}곳이 이번 주 답변에서 추천한 공연 중 "
+            f"그 날 실제 관람 가능 {tot['ok']}건 / 일정 확인 {tot['verified']}건 = 정확도 {tot['score']}점. "
+            f"AI별 휴연(헛추천)·공연 예정·종료·KOPIS 일정 미확인을 한눈에 비교합니다. 출처: GenRank.com · 공연 정보: KOPIS."
+        )
+        jsonld = {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": f"AI 헛추천 성적표 — {sc['date_label']}",
+            "url": abs_url(route),
+            "itemListElement": [
+                {"@type": "ListItem", "position": r["rank"], "name": r["name"],
+                 "description": f"정확도 {r['score']}점 · 관람 가능 {r['ok']} / 검증 {r['verified']}편"}
+                for r in sc["rows"]
+            ],
+        }
+        render(
+            "scorecard.html", route, context={"sc": sc, "score_dates": score_date_links(day), "f": f},
+            title=f"AI 헛추천 성적표 — {sc['date_label']} AI {len(s.models)}곳 관람 가능 순위 | 이번 주 무대",
+            description=desc,
+            og_key=f"scorecard-{day}",
+            og_kicker=f"AI 헛추천 성적표 · {s.week}주 · {sc['date_label']}",
+            og_title="AI가 추천한 공연, 그 날 진짜 무대에 있나",
+            og_meta=f"관람 가능 {tot['ok']} / 일정 확인 {tot['verified']} = {tot['score']}점 · 1위 {sc['rows'][0]['name']} · 출처: GenRank.com",
+            og_stamp="성적표", og_stamp_red=False,
+            og_footer="출처: GenRank.com · 공연 정보: 공연예술통합전산망(KOPIS)",
+            nav="scorecard", priority=0.9 if is_today else 0.6, jsonld=jsonld, show_curtain=False,
+        )
+
+    build_scorecard_page(s.today, is_today=True)
+    for d in s.date_window:
+        if d != s.today:
+            build_scorecard_page(d, is_today=False)
+    print("[build] scorecard pages done")
+
     # ------------------------------------------------------------------ genres
     for g in s.genres:
         if g["slug"] == "all":
             continue
         slug = g["slug"]
-        perfs_today, ai_today, other_today = partition(s.today, "all", slug)
+        perfs_today, ai_today, cum_today, other_today = partition(s.today, "all", slug)
         dcounts = []
         for d in s.date_window:
             ps = s.filter_perfs(d, "all", slug)
@@ -514,7 +638,7 @@ def main() -> None:
         render(
             "genre.html", f"/genre/{slug}/",
             context={
-                "genre": g, "ai_perfs": ai_today, "other_perfs": other_today,
+                "genre": g, "ai_perfs": ai_today, "cum_perfs": cum_today, "other_perfs": other_today,
                 "other_shown": 12, "date_counts": dcounts, "questions": qs,
             },
             title=f"{g['name']} — 이번 주 무대에 올라 있는 {g['name']} | 이번 주 무대",
@@ -529,7 +653,7 @@ def main() -> None:
     # ------------------------------------------------------------------ regions
     for r in s.regions:
         slug = r["slug"]
-        perfs_today, ai_today, other_today = partition(s.today, slug, "all")
+        perfs_today, ai_today, cum_today, other_today = partition(s.today, slug, "all")
         dcounts = []
         for d in s.date_window:
             ps = s.filter_perfs(d, slug, "all")
@@ -614,7 +738,7 @@ def main() -> None:
     )
 
     # ------------------------------------------------------------------ 404
-    _, ai404, _ = partition(s.today, "seoul", "all")
+    _, ai404, _, _ = partition(s.today, "seoul", "all")
     render(
         "404.html", "/404.html",
         context={"top_perfs": ai404[:5]},
@@ -648,24 +772,42 @@ def main() -> None:
     (DIST / "sitemap.xml").write_text("\n".join(parts) + "\n", encoding="utf-8")
 
     # ------------------------------------------------------------------ report
+    all_pages = list(DIST.rglob("*.html"))
+    noindex_pages = [
+        "/" + str(p.relative_to(DIST)).replace("index.html", "")
+        for p in all_pages if 'content="noindex,follow"' in p.read_text(encoding="utf-8")
+    ]
     report = {
         "built_at": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
         "base_url": s.base_url,
         "today": s.today,
+        "today_clamped": s.today_clamped,
         "week": s.week,
         "mode": {"genrank": s.genrank_mode, "kopis": s.kopis_mode},
-        "pages": len(list(DIST.rglob("*.html"))),
+        "pages": len(all_pages),
+        "noindex_pages": len(noindex_pages),
         "sitemap_urls": len(seen),
         "ics_files": len(list((DIST / "ics").glob("*.ics"))) if (DIST / "ics").exists() else 0,
         "og_images": len(list((DIST / "og").glob("*.png"))) if (DIST / "og").exists() else 0,
         "perfs": len(s.perfs),
         "venues": len(venues_by_id),
         "findings": {k: f[k] for k in (
-            "unique_entities", "matched_entities", "unmatched_entities", "state_totals",
-            "ai_onstage_today_all", "ai_onstage_today_seoul", "missed_today_all", "missed_today_seoul",
-            "weekend_ai_all", "weekend_ai_seoul", "price_avg", "price_min", "price_max", "price_count",
-            "price_free", "price_unknown",
+            "unique_entities", "week_entities", "cumulative_only_entities", "matched_entities",
+            "matched_week_entities", "unmatched_entities", "unmatched_week_entities", "state_totals",
+            "week_state_totals", "ai_onstage_today_all", "ai_onstage_today_seoul",
+            "cum_only_today_all", "missed_today_all", "missed_today_seoul",
+            "unknown_time_today_all", "weekend_ai_all", "weekend_ai_seoul", "price_avg", "price_min",
+            "price_max", "price_count", "price_free", "price_unknown",
         )},
+        "scorecard": {
+            "day": f["scorecard"]["day"],
+            "totals": f["scorecard"]["totals"],
+            "ranking": [
+                {"rank": r["rank"], "name": r["name"], "recommended": r["recommended"], "ok": r["ok"], "off": r["off"],
+                 "upcoming": r["upcoming"], "ended": r["ended"], "unknown": r["unknown"], "verified": r["verified"], "score": r["score"]}
+                for r in f["scorecard"]["rows"]
+            ],
+        },
     }
     (ROOT / "reports").mkdir(exist_ok=True)
     (ROOT / "reports" / "build_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

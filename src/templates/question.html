@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="qpage">
+  <header class="show-head">
+    <div class="wrap">
+      <nav aria-label="위치">
+        <ol class="breadcrumb">
+          <li><a href="/">이번 주 무대</a></li>
+          <li><span>질문</span></li>
+          <li><span>{{ q.text }}</span></li>
+        </ol>
+      </nav>
+      <div class="show-kicker">
+        <span>GenRank.com 질문 · {{ category_name }}</span>
+        <span>·</span>
+        <span>{{ s.week }}주 · {{ s.measured_at }} 측정 · 방법론 v{{ q.methodology_version or s.methodology }}</span>
+        <span class="stamp {% if s.genrank_demo %}stamp-muted{% else %}stamp-ink{% endif %}">{% if s.genrank_demo %}공개 스냅샷{% else %}GenRank.com API 실측{% endif %}</span>
+      </div>
+      <h1 class="show-title" style="font-size:clamp(1.85rem,4.4vw,3.35rem)">{{ q.text }}</h1>
+      <p class="show-sub">
+        AI {{ q.models_ok }}곳{% if q.models_empty %}({{ q.models_empty|length }}곳은 답변 없음){% endif %} · 최근 4주 {{ q.top[0].of }}편{% if q.top[0].score %} · 질문 순위 점수 {{ q.top[0].score }}{% endif %}
+        · <a href="{{ q.genrank_url }}" target="_blank" rel="noopener">GenRank.com 질문 페이지 {{ icon('external', 13) }}</a>
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section aria-labelledby="q-finding" style="padding-top:26px">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">오늘의 질문 하나로 보는 사실</p>
+          <h2 class="section-title" id="q-finding" style="font-size:clamp(1.25rem,2.2vw,1.6rem)">
+            이 질문의 AI 추천 상위 10편 중, 오늘({{ today_label }}) 실제 회차가 있는 곳은 <em class="mono" style="color:var(--red);font-style:normal">{{ qf.states['공연중'] }}편</em>입니다.
+          </h2>
+        </div>
+        <div class="result-meta">{% if s.kopis_demo %}<span class="stamp stamp-muted">KOPIS 데모 일정</span>{% else %}<span class="stamp stamp-ink">KOPIS 실측</span>{% endif %}</div>
+      </div>
+      <div class="count-grid">
+        <div class="count-cell"><span class="n red">{{ qf.states['공연중'] }}</span><span class="l">오늘 공연 중</span></div>
+        <div class="count-cell"><span class="n">{{ qf.states['휴연'] }}</span><span class="l">오늘 휴연 (기간 중·회차 없음)</span></div>
+        <div class="count-cell"><span class="n">{{ qf.states['예정'] }}</span><span class="l">공연 예정</span></div>
+        <div class="count-cell"><span class="n">{{ qf.states['종료'] }}</span><span class="l">종료</span></div>
+        <div class="count-cell"><span class="n">{{ qf.states['미등록'] }}</span><span class="l">KOPIS 미등록</span></div>
+        <div class="count-cell"><span class="n">{{ qf.weekend_count }}</span><span class="l">이번 주말(토·일)에 볼 수 있는 편수</span></div>
+      </div>
+      <p class="section-note" style="margin-top:10px">
+        기준: {{ s.today }} · 공연 정보 출처: 공연예술통합전산망(KOPIS){% if s.kopis_demo %} <b>(지금은 KOPIS 연동 전 데모 일정입니다)</b>{% endif %} ·
+        ‘휴연’은 공연 기간 안이지만 KOPIS 공연시간(dtguidance)에 그 요일 회차가 없는 날입니다(예: 월요일 쉬는 극장). ·
+        ‘미등록’은 GenRank.com 이름과 정확히 이어지는 공연을 이번 수집 범위에서 찾지 못했다는 뜻입니다(소극장·지자체 축제는 KOPIS 공연 등록 대상이 아닐 수 있습니다).
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="q-top">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">GenRank.com 질문 순위 · {{ s.week }}주 ({{ s.measured_at }} 측정)</p>
+          <h2 class="section-title" id="q-top">AI가 많이 부른 이름 10편</h2>
+        </div>
+        <div class="result-meta">출처: <a href="{{ q.genrank_url }}" target="_blank" rel="noopener">GenRank.com</a> · {{ s.week }}주 ({{ s.measured_at }} 측정){% if q.top[0].score %} · 점수 {{ q.top[0].score }}{% endif %}</div>
+      </div>
+      <p class="section-note">‘최근 4주’는 4주 답변 {{ q.top[0].of }}편 중 이름이 나온 편수(GenRank.com cells), ‘이번 주 AI’는 이번 주 실제 답변 {{ q.models_ok }}곳 중 이름을 올린 AI 수입니다. 많이 부른 횟수이며 품질 순위가 아닙니다.</p>
+      <table class="rank-table">
+        <thead>
+          <tr><th>순위</th><th>작품</th><th>최근 4주 언급</th><th>이번 주 AI</th><th>4주 추이</th><th>오늘 무대 (KOPIS {{ '데모' if s.kopis_demo else '기준' }})</th></tr>
+        </thead>
+        <tbody>
+          {% for r in qf.rows %}
+          <tr>
+            <td class="c-rank">{{ '%02d'|format(r.rank) }}</td>
+            <td class="c-name">
+              <span class="nm">{{ r.name }}</span>
+              <div class="links">
+                {% if r.perf_ids %}<a href="/show/{{ r.perf_ids[0] }}/">이 공연의 무대 보기 →</a>{% endif %}
+                <a href="{{ r.genrank_url }}" target="_blank" rel="noopener">GenRank.com ‘{{ r.name }}’ {{ icon('external', 11) }}</a>
+              </div>
+            </td>
+            <td class="c-num"><b>{{ r.mentions }}/{{ r.of }}편</b></td>
+            <td class="c-num"><b>{{ r.ai_mentioned }}/{{ r.ai_answered }}곳</b></td>
+            <td class="c-trend">
+              {{ sparkline(r.trend) }}
+              <span class="trend-cap">{{ r.trend|join('·') }}</span>
+            </td>
+            <td class="c-state">
+              {{ state_stamp(r.state) }}
+              {% if r.perfs_today %}<br><a class="state-link" href="/show/{{ r.perfs_today[0].id }}/">오늘 공연 보기 →</a>
+              {% elif r.state in ('예정', '휴연') and r.perf_ids %}<br><a class="state-link" href="/show/{{ r.perf_ids[0] }}/">공연 보기 →</a>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <div class="split section" style="margin-top:48px">
+      <section aria-labelledby="q-first">
+        <p class="section-kicker">AI별로 가장 먼저 꼽은 작품</p>
+        <h2 class="section-title" id="q-first" style="font-size:1.4rem;margin-bottom:12px">{{ q.models_ok }}곳이 먼저 부른 이름은 {{ q.first_choice_distinct }}편</h2>
+        <ul class="first-list">
+          {% for m in q.models %}
+          <li class="first-row">
+            <span class="who">{{ m.name }}{% if m.status != 'ok' %} · 답변 없음{% endif %}</span>
+            <span class="what">{% if m.names %}{{ m.names[0] }}{% else %}—{% endif %}</span>
+            <span class="w">{{ '%.0f'|format((m.weight or 0) * 100) }}%</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section class="split-rule" aria-labelledby="q-models">
+        <p class="section-kicker">이번 주 AI {{ q.models_ok }}곳의 답변</p>
+        <h2 class="section-title" id="q-models" style="font-size:1.4rem;margin-bottom:12px">AI마다 이름이 나온 답변</h2>
+        <ul class="plain-list">
+          {% for m in q.models %}
+          <li class="plain-row">
+            <div>
+              <p class="t" style="font-size:1rem">{{ m.name }}</p>
+              <p class="m">{% if m.status != 'ok' %}이번 주에는 답변을 내지 않았습니다{% elif m.names %}{{ m.names[:4]|join(' · ') }}{% if m.names|length > 4 %} 외 {{ m.names|length - 4 }}개{% endif %}{% else %}이름 없음{% endif %}</p>
+            </div>
+            <span class="r">{{ m.names|length }}개 이름</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+
+    <section class="section" style="margin-top:44px">
+      <p class="section-kicker">다른 질문</p>
+      <ul class="qlist">
+        {% for oq in s.questions if oq.slug != q.slug %}
+        <li class="qrow">
+          <span class="qrow-no">{{ '%02d'|format(loop.index) }}</span>
+          <div>
+            <p class="qrow-title"><a href="{{ oq.url }}">{{ oq.text }}</a></p>
+            <p class="qrow-meta">{{ oq.top[0].name }} · {{ oq.top[1].name }} · {{ oq.top[2].name }} · AI {{ oq.models_ok }}곳</p>
+          </div>
+          <a class="qrow-go" href="{{ oq.url }}">질문 보기 {{ icon('arrow-right', 14) }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,681 @@
+{
+  "home": {
+    "320": {
+      "overflow_x": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "이번 주 무대 — AI가 추천한 공연, 이번 주말 진짜 무대에 올라 있나? (2026-53주)",
+        "desc": "GenRank.com 2026-53주(2026-12-27 측정) AI 6곳이 이름을 올린 공연·축제 54편 중 오늘 서울에서 공연 중인 곳은 8편. 날짜·지역·장르를 고르면 지금 실제 무대에 올라 있는 공연만 남습니다. 출처: GenRank.com · 공연 정보: 공연예술통합전산망(KOPIS).",
+        "og": "https://this-week-stage.vercel.app/og/home-aa62a8ce.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 6661
+      },
+      "tap": null
+    },
+    "360": {
+      "overflow_x": false,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "이번 주 무대 — AI가 추천한 공연, 이번 주말 진짜 무대에 올라 있나? (2026-53주)",
+        "desc": "GenRank.com 2026-53주(2026-12-27 측정) AI 6곳이 이름을 올린 공연·축제 54편 중 오늘 서울에서 공연 중인 곳은 8편. 날짜·지역·장르를 고르면 지금 실제 무대에 올라 있는 공연만 남습니다. 출처: GenRank.com · 공연 정보: 공연예술통합전산망(KOPIS).",
+        "og": "https://this-week-stage.vercel.app/og/home-aa62a8ce.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 6661
+      },
+      "tap": null
+    },
+    "390": {
+      "overflow_x": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "이번 주 무대 — AI가 추천한 공연, 이번 주말 진짜 무대에 올라 있나? (2026-53주)",
+        "desc": "GenRank.com 2026-53주(2026-12-27 측정) AI 6곳이 이름을 올린 공연·축제 54편 중 오늘 서울에서 공연 중인 곳은 8편. 날짜·지역·장르를 고르면 지금 실제 무대에 올라 있는 공연만 남습니다. 출처: GenRank.com · 공연 정보: 공연예술통합전산망(KOPIS).",
+        "og": "https://this-week-stage.vercel.app/og/home-aa62a8ce.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 6661
+      },
+      "tap": {
+        "count": 0,
+        "total": 107,
+        "samples": [],
+        "inlineLinks": 36
+      }
+    },
+    "430": {
+      "overflow_x": false,
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "이번 주 무대 — AI가 추천한 공연, 이번 주말 진짜 무대에 올라 있나? (2026-53주)",
+        "desc": "GenRank.com 2026-53주(2026-12-27 측정) AI 6곳이 이름을 올린 공연·축제 54편 중 오늘 서울에서 공연 중인 곳은 8편. 날짜·지역·장르를 고르면 지금 실제 무대에 올라 있는 공연만 남습니다. 출처: GenRank.com · 공연 정보: 공연예술통합전산망(KOPIS).",
+        "og": "https://this-week-stage.vercel.app/og/home-aa62a8ce.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 6661
+      },
+      "tap": null
+    },
+    "1280": {
+      "overflow_x": false,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 17,
+        "h1": 1,
+        "title": "이번 주 무대 — AI가 추천한 공연, 이번 주말 진짜 무대에 올라 있나? (2026-53주)",
+        "desc": "GenRank.com 2026-53주(2026-12-27 측정) AI 6곳이 이름을 올린 공연·축제 54편 중 오늘 서울에서 공연 중인 곳은 8편. 날짜·지역·장르를 고르면 지금 실제 무대에 올라 있는 공연만 남습니다. 출처: GenRank.com · 공연 정보: 공연예술통합전산망(KOPIS).",
+        "og": "https://this-week-stage.vercel.app/og/home-aa62a8ce.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 6750
+      },
+      "tap": {
+        "count": 0,
+        "total": 107,
+        "samples": [],
+        "inlineLinks": 36
+      }
+    }
+  },
+  "date_seoul_musical": {
+    "320": {
+      "overflow_x": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "12월 28일(월) 서울 뮤지컬 — 이번 주 무대 (2026-53주)",
+        "desc": "12월 28일(월) 서울 뮤지컬에서 AI가 이름을 올리고 실제로 공연 중인 곳은 0편. GenRank.com 2026-53주(2026-12-27 측정) 기준 · 공연 정보: 공연예술통합전산망(KOPIS).",
+        "og": "https://this-week-stage.vercel.app/og/date-2026-12-28-c99f7324.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 3743
+      },
+      "tap": null
+    },
+    "360": {
+      "overflow_x": false,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "12월 28일(월) 서울 뮤지컬 — 이번 주 무대 (2026-53주)",
+        "desc": "12월 28일(월) 서울 뮤지컬에서 AI가 이름을 올리고 실제로 공연 중인 곳은 0편. GenRank.com 2026-53주(2026-12-27 측정) 기준 · 공연 정보: 공연예술통합전산망(KOPIS).",
+        "og": "https://this-week-stage.vercel.app/og/date-2026-12-28-c99f7324.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 3743
+      },
+      "tap": null
+    },
+    "390": {
+      "overflow_x": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "12월 28일(월) 서울 뮤지컬 — 이번 주 무대 (2026-53주)",
+        "desc": "12월 28일(월) 서울 뮤지컬에서 AI가 이름을 올리고 실제로 공연 중인 곳은 0편. GenRank.com 2026-53주(2026-12-27 측정) 기준 · 공연 정보: 공연예술통합전산망(KOPIS).",
+        "og": "https://this-week-stage.vercel.app/og/date-2026-12-28-c99f7324.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 3743
+      },
+      "tap": {
+        "count": 0,
+        "total": 102,
+        "samples": [],
+        "inlineLinks": 14
+      }
+    },
+    "430": {
+      "overflow_x": false,
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "12월 28일(월) 서울 뮤지컬 — 이번 주 무대 (2026-53주)",
+        "desc": "12월 28일(월) 서울 뮤지컬에서 AI가 이름을 올리고 실제로 공연 중인 곳은 0편. GenRank.com 2026-53주(2026-12-27 측정) 기준 · 공연 정보: 공연예술통합전산망(KOPIS).",
+        "og": "https://this-week-stage.vercel.app/og/date-2026-12-28-c99f7324.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 3743
+      },
+      "tap": null
+    },
+    "1280": {
+      "overflow_x": false,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 17,
+        "h1": 1,
+        "title": "12월 28일(월) 서울 뮤지컬 — 이번 주 무대 (2026-53주)",
+        "desc": "12월 28일(월) 서울 뮤지컬에서 AI가 이름을 올리고 실제로 공연 중인 곳은 0편. GenRank.com 2026-53주(2026-12-27 측정) 기준 · 공연 정보: 공연예술통합전산망(KOPIS).",
+        "og": "https://this-week-stage.vercel.app/og/date-2026-12-28-c99f7324.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 3832
+      },
+      "tap": {
+        "count": 0,
+        "total": 102,
+        "samples": [],
+        "inlineLinks": 14
+      }
+    }
+  },
+  "question": {
+    "320": {
+      "overflow_x": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "요즘 볼 만한 뮤지컬 추천해 줘 — AI 6곳 추천 vs 오늘 무대 | 이번 주 무대",
+        "desc": "GenRank.com 2026-53주(2026-12-27 측정) ‘요즘 볼 만한 뮤지컬 추천해 줘’ AI 6곳 답변. 질문 순위 상위 10편 중 오늘 공연 중 0편, 예정 0편, 종료 0편, KOPIS 미등록 2편. 출처: GenRank.com.",
+        "og": "https://this-week-stage.vercel.app/og/question-entertainment-best-general-5-4887ee45.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 3168
+      },
+      "tap": null
+    },
+    "360": {
+      "overflow_x": false,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "요즘 볼 만한 뮤지컬 추천해 줘 — AI 6곳 추천 vs 오늘 무대 | 이번 주 무대",
+        "desc": "GenRank.com 2026-53주(2026-12-27 측정) ‘요즘 볼 만한 뮤지컬 추천해 줘’ AI 6곳 답변. 질문 순위 상위 10편 중 오늘 공연 중 0편, 예정 0편, 종료 0편, KOPIS 미등록 2편. 출처: GenRank.com.",
+        "og": "https://this-week-stage.vercel.app/og/question-entertainment-best-general-5-4887ee45.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 3168
+      },
+      "tap": null
+    },
+    "390": {
+      "overflow_x": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "요즘 볼 만한 뮤지컬 추천해 줘 — AI 6곳 추천 vs 오늘 무대 | 이번 주 무대",
+        "desc": "GenRank.com 2026-53주(2026-12-27 측정) ‘요즘 볼 만한 뮤지컬 추천해 줘’ AI 6곳 답변. 질문 순위 상위 10편 중 오늘 공연 중 0편, 예정 0편, 종료 0편, KOPIS 미등록 2편. 출처: GenRank.com.",
+        "og": "https://this-week-stage.vercel.app/og/question-entertainment-best-general-5-4887ee45.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 3168
+      },
+      "tap": {
+        "count": 0,
+        "total": 25,
+        "samples": [],
+        "inlineLinks": 31
+      }
+    },
+    "430": {
+      "overflow_x": false,
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "요즘 볼 만한 뮤지컬 추천해 줘 — AI 6곳 추천 vs 오늘 무대 | 이번 주 무대",
+        "desc": "GenRank.com 2026-53주(2026-12-27 측정) ‘요즘 볼 만한 뮤지컬 추천해 줘’ AI 6곳 답변. 질문 순위 상위 10편 중 오늘 공연 중 0편, 예정 0편, 종료 0편, KOPIS 미등록 2편. 출처: GenRank.com.",
+        "og": "https://this-week-stage.vercel.app/og/question-entertainment-best-general-5-4887ee45.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 3168
+      },
+      "tap": null
+    },
+    "1280": {
+      "overflow_x": false,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 17,
+        "h1": 1,
+        "title": "요즘 볼 만한 뮤지컬 추천해 줘 — AI 6곳 추천 vs 오늘 무대 | 이번 주 무대",
+        "desc": "GenRank.com 2026-53주(2026-12-27 측정) ‘요즘 볼 만한 뮤지컬 추천해 줘’ AI 6곳 답변. 질문 순위 상위 10편 중 오늘 공연 중 0편, 예정 0편, 종료 0편, KOPIS 미등록 2편. 출처: GenRank.com.",
+        "og": "https://this-week-stage.vercel.app/og/question-entertainment-best-general-5-4887ee45.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 3231
+      },
+      "tap": {
+        "count": 0,
+        "total": 25,
+        "samples": [],
+        "inlineLinks": 31
+      }
+    }
+  },
+  "how": {
+    "320": {
+      "overflow_x": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "이렇게 셉니다 — 데이터·출처·한계 | 이번 주 무대",
+        "desc": "이번 주 무대의 모든 숫자를 세는 방법, GenRank.com API v2와 KOPIS OpenAPI 경로, 이름 잇기 규칙, 오류 처리, 출처와 한계를 공개합니다.",
+        "og": "https://this-week-stage.vercel.app/og/how-c1206cd2.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 5022
+      },
+      "tap": null
+    },
+    "360": {
+      "overflow_x": false,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "이렇게 셉니다 — 데이터·출처·한계 | 이번 주 무대",
+        "desc": "이번 주 무대의 모든 숫자를 세는 방법, GenRank.com API v2와 KOPIS OpenAPI 경로, 이름 잇기 규칙, 오류 처리, 출처와 한계를 공개합니다.",
+        "og": "https://this-week-stage.vercel.app/og/how-c1206cd2.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 5022
+      },
+      "tap": null
+    },
+    "390": {
+      "overflow_x": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "이렇게 셉니다 — 데이터·출처·한계 | 이번 주 무대",
+        "desc": "이번 주 무대의 모든 숫자를 세는 방법, GenRank.com API v2와 KOPIS OpenAPI 경로, 이름 잇기 규칙, 오류 처리, 출처와 한계를 공개합니다.",
+        "og": "https://this-week-stage.vercel.app/og/how-c1206cd2.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 5022
+      },
+      "tap": {
+        "count": 0,
+        "total": 14,
+        "samples": [],
+        "inlineLinks": 3
+      }
+    },
+    "430": {
+      "overflow_x": false,
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "이렇게 셉니다 — 데이터·출처·한계 | 이번 주 무대",
+        "desc": "이번 주 무대의 모든 숫자를 세는 방법, GenRank.com API v2와 KOPIS OpenAPI 경로, 이름 잇기 규칙, 오류 처리, 출처와 한계를 공개합니다.",
+        "og": "https://this-week-stage.vercel.app/og/how-c1206cd2.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 5022
+      },
+      "tap": null
+    },
+    "1280": {
+      "overflow_x": false,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 17,
+        "h1": 1,
+        "title": "이렇게 셉니다 — 데이터·출처·한계 | 이번 주 무대",
+        "desc": "이번 주 무대의 모든 숫자를 세는 방법, GenRank.com API v2와 KOPIS OpenAPI 경로, 이름 잇기 규칙, 오류 처리, 출처와 한계를 공개합니다.",
+        "og": "https://this-week-stage.vercel.app/og/how-c1206cd2.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 5029
+      },
+      "tap": {
+        "count": 0,
+        "total": 14,
+        "samples": [],
+        "inlineLinks": 3
+      }
+    }
+  },
+  "region_seoul": {
+    "320": {
+      "overflow_x": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "서울 이번 주 공연 — AI가 부른 공연과 오늘 무대 | 이번 주 무대",
+        "desc": "서울 — 오늘 AI가 이름을 올린 공연 8편, KOPIS 등록 66편. GenRank.com 2026-53주 기준 · 공연 정보: KOPIS.",
+        "og": "https://this-week-stage.vercel.app/og/region-seoul-12ae46f6.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 4663
+      },
+      "tap": null
+    },
+    "360": {
+      "overflow_x": false,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "서울 이번 주 공연 — AI가 부른 공연과 오늘 무대 | 이번 주 무대",
+        "desc": "서울 — 오늘 AI가 이름을 올린 공연 8편, KOPIS 등록 66편. GenRank.com 2026-53주 기준 · 공연 정보: KOPIS.",
+        "og": "https://this-week-stage.vercel.app/og/region-seoul-12ae46f6.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 4663
+      },
+      "tap": null
+    },
+    "390": {
+      "overflow_x": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "서울 이번 주 공연 — AI가 부른 공연과 오늘 무대 | 이번 주 무대",
+        "desc": "서울 — 오늘 AI가 이름을 올린 공연 8편, KOPIS 등록 66편. GenRank.com 2026-53주 기준 · 공연 정보: KOPIS.",
+        "og": "https://this-week-stage.vercel.app/og/region-seoul-12ae46f6.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 4663
+      },
+      "tap": {
+        "count": 0,
+        "total": 93,
+        "samples": [],
+        "inlineLinks": 19
+      }
+    },
+    "430": {
+      "overflow_x": false,
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "서울 이번 주 공연 — AI가 부른 공연과 오늘 무대 | 이번 주 무대",
+        "desc": "서울 — 오늘 AI가 이름을 올린 공연 8편, KOPIS 등록 66편. GenRank.com 2026-53주 기준 · 공연 정보: KOPIS.",
+        "og": "https://this-week-stage.vercel.app/og/region-seoul-12ae46f6.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 4663
+      },
+      "tap": null
+    },
+    "1280": {
+      "overflow_x": false,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 17,
+        "h1": 1,
+        "title": "서울 이번 주 공연 — AI가 부른 공연과 오늘 무대 | 이번 주 무대",
+        "desc": "서울 — 오늘 AI가 이름을 올린 공연 8편, KOPIS 등록 66편. GenRank.com 2026-53주 기준 · 공연 정보: KOPIS.",
+        "og": "https://this-week-stage.vercel.app/og/region-seoul-12ae46f6.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 4670
+      },
+      "tap": {
+        "count": 0,
+        "total": 93,
+        "samples": [],
+        "inlineLinks": 19
+      }
+    }
+  },
+  "genre_play": {
+    "320": {
+      "overflow_x": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "연극 — 이번 주 무대에 올라 있는 연극 | 이번 주 무대",
+        "desc": "연극 장르 — 오늘(12월 28일(월)) 전국에서 AI가 이름을 올린 공연 8편, KOPIS 등록 45편. GenRank.com 2026-53주 기준 · 공연 정보: KOPIS.",
+        "og": "https://this-week-stage.vercel.app/og/genre-play-e7d11c79.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 3796
+      },
+      "tap": null
+    },
+    "360": {
+      "overflow_x": false,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "연극 — 이번 주 무대에 올라 있는 연극 | 이번 주 무대",
+        "desc": "연극 장르 — 오늘(12월 28일(월)) 전국에서 AI가 이름을 올린 공연 8편, KOPIS 등록 45편. GenRank.com 2026-53주 기준 · 공연 정보: KOPIS.",
+        "og": "https://this-week-stage.vercel.app/og/genre-play-e7d11c79.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 3796
+      },
+      "tap": null
+    },
+    "390": {
+      "overflow_x": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "연극 — 이번 주 무대에 올라 있는 연극 | 이번 주 무대",
+        "desc": "연극 장르 — 오늘(12월 28일(월)) 전국에서 AI가 이름을 올린 공연 8편, KOPIS 등록 45편. GenRank.com 2026-53주 기준 · 공연 정보: KOPIS.",
+        "og": "https://this-week-stage.vercel.app/og/genre-play-e7d11c79.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 3796
+      },
+      "tap": {
+        "count": 0,
+        "total": 65,
+        "samples": [],
+        "inlineLinks": 19
+      }
+    },
+    "430": {
+      "overflow_x": false,
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "연극 — 이번 주 무대에 올라 있는 연극 | 이번 주 무대",
+        "desc": "연극 장르 — 오늘(12월 28일(월)) 전국에서 AI가 이름을 올린 공연 8편, KOPIS 등록 45편. GenRank.com 2026-53주 기준 · 공연 정보: KOPIS.",
+        "og": "https://this-week-stage.vercel.app/og/genre-play-e7d11c79.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 3796
+      },
+      "tap": null
+    },
+    "1280": {
+      "overflow_x": false,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 17,
+        "h1": 1,
+        "title": "연극 — 이번 주 무대에 올라 있는 연극 | 이번 주 무대",
+        "desc": "연극 장르 — 오늘(12월 28일(월)) 전국에서 AI가 이름을 올린 공연 8편, KOPIS 등록 45편. GenRank.com 2026-53주 기준 · 공연 정보: KOPIS.",
+        "og": "https://this-week-stage.vercel.app/og/genre-play-e7d11c79.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 3803
+      },
+      "tap": {
+        "count": 0,
+        "total": 65,
+        "samples": [],
+        "inlineLinks": 19
+      }
+    }
+  },
+  "category": {
+    "320": {
+      "overflow_x": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "엔터테인먼트 이벤트 순위 — GenRank.com 2026-53주 | 이번 주 무대",
+        "desc": "GenRank.com 엔터테인먼트 이벤트 카테고리 2026-53주(2026-12-27 측정) 순위 상위 10개와 AI별 언급 횟수. 질문 6개 · 출처: GenRank.com.",
+        "og": "https://this-week-stage.vercel.app/og/category-events-entertainment-4eca0622.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 1959
+      },
+      "tap": null
+    },
+    "360": {
+      "overflow_x": false,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "엔터테인먼트 이벤트 순위 — GenRank.com 2026-53주 | 이번 주 무대",
+        "desc": "GenRank.com 엔터테인먼트 이벤트 카테고리 2026-53주(2026-12-27 측정) 순위 상위 10개와 AI별 언급 횟수. 질문 6개 · 출처: GenRank.com.",
+        "og": "https://this-week-stage.vercel.app/og/category-events-entertainment-4eca0622.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 1959
+      },
+      "tap": null
+    },
+    "390": {
+      "overflow_x": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "엔터테인먼트 이벤트 순위 — GenRank.com 2026-53주 | 이번 주 무대",
+        "desc": "GenRank.com 엔터테인먼트 이벤트 카테고리 2026-53주(2026-12-27 측정) 순위 상위 10개와 AI별 언급 횟수. 질문 6개 · 출처: GenRank.com.",
+        "og": "https://this-week-stage.vercel.app/og/category-events-entertainment-4eca0622.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 1959
+      },
+      "tap": {
+        "count": 0,
+        "total": 23,
+        "samples": [],
+        "inlineLinks": 30
+      }
+    },
+    "430": {
+      "overflow_x": false,
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 16,
+        "h1": 1,
+        "title": "엔터테인먼트 이벤트 순위 — GenRank.com 2026-53주 | 이번 주 무대",
+        "desc": "GenRank.com 엔터테인먼트 이벤트 카테고리 2026-53주(2026-12-27 측정) 순위 상위 10개와 AI별 언급 횟수. 질문 6개 · 출처: GenRank.com.",
+        "og": "https://this-week-stage.vercel.app/og/category-events-entertainment-4eca0622.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 1959
+      },
+      "tap": null
+    },
+    "1280": {
+      "overflow_x": false,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow_els": [],
+      "metrics": {
+        "bodyFont": 17,
+        "h1": 1,
+        "title": "엔터테인먼트 이벤트 순위 — GenRank.com 2026-53주 | 이번 주 무대",
+        "desc": "GenRank.com 엔터테인먼트 이벤트 카테고리 2026-53주(2026-12-27 측정) 순위 상위 10개와 AI별 언급 횟수. 질문 6개 · 출처: GenRank.com.",
+        "og": "https://this-week-stage.vercel.app/og/category-events-entertainment-4eca0622.png",
+        "noindex": "",
+        "fonts": "loaded",
+        "textLen": 1995
+      },
+      "tap": {
+        "count": 0,
+        "total": 23,
+        "samples": [],
+        "inlineLinks": 30
+      }
+    }
+  }
+}

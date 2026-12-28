@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">404 · 페이지를 찾지 못했습니다</p>
+    <h1 class="page-title">이 주소의 무대는<br>없습니다.</h1>
+    <p class="lead">주소가 바뀌었거나, 아직 이번 주 수집 범위에 없는 공연일 수 있습니다. 오늘 공연 중인 AI 추천 공연으로 돌아가세요.</p>
+    <div class="cta-row" style="margin-top:18px">
+      <a class="btn btn-primary" href="/">오늘의 무대 보기 {{ icon('arrow-right', 18) }}</a>
+      <a class="btn btn-secondary" href="/how/">숫자 세는 법</a>
+    </div>
+  </div>
+</section>
+{% if top_perfs %}
+<section class="wrap" style="padding-bottom:20px">
+  <div class="result-head"><h2 class="result-title">오늘 서울에서 공연 중인 AI 추천 공연</h2></div>
+  <div class="tickets">
+    {% for perf in top_perfs %}{{ ticket(perf, s, s.today) }}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

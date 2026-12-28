@@ -1,0 +1,15 @@
+{
+  "fetched_at": "2026-12-28T22:31:55+09:00",
+  "week_start": "2026-12-27",
+  "week": "2026-53",
+  "methodology_version": "7.3",
+  "questions": [
+    "entertainment-best-general-5",
+    "entertainment-best-general-7",
+    "entertainment-best-general-9",
+    "entertainment-best-general-4",
+    "cultural-best-general-5",
+    "cultural-best-general"
+  ],
+  "source": "GenRank.com API v2"
+}

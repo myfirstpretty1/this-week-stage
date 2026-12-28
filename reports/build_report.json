@@ -1,0 +1,40 @@
+{
+  "built_at": "2026-12-29T02:07:14",
+  "base_url": "https://this-week-stage.vercel.app",
+  "today": "2026-12-28",
+  "week": "2026-53",
+  "mode": {
+    "genrank": "live",
+    "kopis": "live"
+  },
+  "pages": 1819,
+  "sitemap_urls": 1818,
+  "ics_files": 1547,
+  "og_images": 951,
+  "perfs": 534,
+  "venues": 369,
+  "findings": {
+    "unique_entities": 54,
+    "matched_entities": 26,
+    "unmatched_entities": 28,
+    "state_totals": {
+      "공연중": 8,
+      "휴연": 15,
+      "예정": 1,
+      "종료": 3,
+      "미등록": 33
+    },
+    "ai_onstage_today_all": 8,
+    "ai_onstage_today_seoul": 8,
+    "missed_today_all": 77,
+    "missed_today_seoul": 58,
+    "weekend_ai_all": 22,
+    "weekend_ai_seoul": 18,
+    "price_avg": 53750,
+    "price_min": 50000,
+    "price_max": 60000,
+    "price_count": 8,
+    "price_free": 0,
+    "price_unknown": 0
+  }
+}

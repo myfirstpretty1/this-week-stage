@@ -1,0 +1,122 @@
+{
+  "name": "이번 주 무대",
+  "tagline": "AI가 추천한 공연, 이번 주말 진짜 무대에 올라 있나?",
+  "base_url": "https://this-week-stage.vercel.app",
+  "today": "2026-12-28",
+  "date_window": [
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-03"
+  ],
+  "regions": [
+    {
+      "slug": "seoul",
+      "name": "서울"
+    },
+    {
+      "slug": "gyeonggi",
+      "name": "경기"
+    },
+    {
+      "slug": "incheon",
+      "name": "인천"
+    },
+    {
+      "slug": "busan",
+      "name": "부산"
+    },
+    {
+      "slug": "daegu",
+      "name": "대구"
+    },
+    {
+      "slug": "daejeon",
+      "name": "대전"
+    },
+    {
+      "slug": "honam",
+      "name": "광주·전남"
+    },
+    {
+      "slug": "gangwon",
+      "name": "강원"
+    },
+    {
+      "slug": "chungbuk",
+      "name": "충북"
+    },
+    {
+      "slug": "chungnam",
+      "name": "충남"
+    },
+    {
+      "slug": "jeonbuk",
+      "name": "전북"
+    },
+    {
+      "slug": "gyeongbuk",
+      "name": "경북"
+    },
+    {
+      "slug": "gyeongnam",
+      "name": "경남"
+    },
+    {
+      "slug": "ulsan",
+      "name": "울산"
+    },
+    {
+      "slug": "jeju",
+      "name": "제주"
+    },
+    {
+      "slug": "sejong",
+      "name": "세종"
+    },
+    {
+      "slug": "etc",
+      "name": "기타 지역"
+    }
+  ],
+  "genres": [
+    {
+      "slug": "all",
+      "name": "전체",
+      "kopis_code": ""
+    },
+    {
+      "slug": "musical",
+      "name": "뮤지컬",
+      "kopis_code": "GGGA"
+    },
+    {
+      "slug": "play",
+      "name": "연극",
+      "kopis_code": "AAAA"
+    },
+    {
+      "slug": "concert",
+      "name": "대중음악",
+      "kopis_code": "CCCD"
+    },
+    {
+      "slug": "classic",
+      "name": "클래식",
+      "kopis_code": "CCCA"
+    },
+    {
+      "slug": "festival",
+      "name": "축제",
+      "kopis_code": "EEEE"
+    },
+    {
+      "slug": "etc",
+      "name": "기타",
+      "kopis_code": "ETC"
+    }
+  ]
+}

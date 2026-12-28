@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block main %}
+<div id="stage-sheet">
+<article class="show">
+  <header class="show-head">
+    <div class="wrap">
+      <nav aria-label="위치">
+        <ol class="breadcrumb">
+          <li><a href="/">이번 주 무대</a></li>
+          <li><a href="/date/{{ s.today }}/{{ perf.region }}/all/">{{ perf.region_name }}</a></li>
+          <li><a href="/genre/{{ perf.genre }}/">{{ perf.genre_name }}</a></li>
+          <li><span>{{ perf.name }}</span></li>
+        </ol>
+      </nav>
+      <div class="show-kicker">
+        <span>티켓 No. {{ s.week }}-{{ perf.id }}</span>
+        {{ state_stamp(s.day_state_label(perf, s.today), true) }}
+        <span>{{ perf.genre_name }}</span><span>·</span><span>{{ perf.region_name }}{% if perf.district %} {{ perf.district }}{% endif %}</span>
+        {% if s.kopis_demo %}<span class="stamp stamp-muted">KOPIS 데모 일정 · 연동 대기</span>{% else %}<span class="stamp stamp-ink">KOPIS</span>{% endif %}
+      </div>
+      <h1 class="show-title">{{ perf.name }}</h1>
+      <p class="show-sub"><b>{{ perf.venue_name }}</b> · {{ perf.start }} ~ {{ perf.end }}{% if perf.age %} · {{ perf.age }}{% endif %}{% if perf.runtime_min %} · {{ perf.runtime_min }}분{% endif %}</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="show-grid">
+      <section aria-labelledby="facts-title">
+        <h2 class="col-title" id="facts-title">무대 정보</h2>
+        <p class="col-sub">공연 정보 출처: 공연예술통합전산망(KOPIS){% if s.kopis_demo %} · 지금은 KOPIS 연동 전 <b>데모 일정</b>입니다{% elif not perf.detail_loaded %} · 목록 정보만 수집된 공연입니다(상세는 KOPIS에서 확인){% endif %}</p>
+        <dl class="facts">
+          <dt>공연장</dt><dd><a href="{{ perf.venue_url }}">{{ perf.venue_name }}</a><span class="sub">{{ venue.address }}</span></dd>
+          <dt>기간</dt><dd>{{ perf.start }} ~ {{ perf.end }}{% if perf.note %}<span class="sub">{{ perf.note }}</span>{% endif %}</dd>
+          <dt>공연시간</dt><dd>{{ perf.times or '예매처에서 확인' }}</dd>
+          <dt>런타임</dt><dd>{% if perf.runtime_min %}{{ perf.runtime_min }}분{% else %}공연시간 안내 참고{% endif %}</dd>
+          <dt>관람연령</dt><dd>{{ perf.age or '예매처에서 확인' }}{% if perf.kids %} <span class="stamp stamp-muted">아이와 함께</span>{% endif %}</dd>
+          <dt>티켓 가격</dt><dd><span class="price">{{ perf.price_text or s.price_label(perf) }}</span></dd>
+          <dt>출연</dt><dd>{{ perf.cast or '—' }}</dd>
+          <dt>제작</dt><dd>{{ perf.crew or '—' }}</dd>
+        </dl>
+
+        {% if perf.story %}<p class="story"><span class="story-label">줄거리</span>{{ perf.story }}</p>{% endif %}
+
+        <div class="cta-row">
+          {% if primary_booking %}
+          <a class="btn btn-primary" href="{{ primary_booking.url }}" target="_blank" rel="noopener">예매처 열기 {{ icon('ticket', 18) }}</a>
+          {% endif %}
+          <a class="btn btn-secondary" href="{{ ics_default }}" download>{{ icon('calendar', 18) }} 캘린더에 저장 (.ics)</a>
+          <button class="btn btn-ghost js-share" type="button" data-url="{{ canonical_show_url }}" data-title="{{ perf.name }} — 이번 주 무대">{{ icon('share', 18) }} 공유</button>
+        </div>
+        <p class="share-status" aria-live="polite"></p>
+        <p class="booking-links">예매처: {% for r in perf.relates %}<a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.name }} ↗</a>{% endfor %}{% if kopis_search_url %}<a href="{{ kopis_search_url }}" target="_blank" rel="noopener">KOPIS에서 검색 ↗</a>{% endif %}</p>
+        {% if s.kopis_demo %}<p class="col-sub">지금 예매처·가격·일정은 데모 값입니다. KOPIS_SERVICE_KEY를 연결해 수집하면 실제 공연 정보와 예매처 URL로 바뀝니다.</p>{% endif %}
+
+        <h3 class="col-title" style="font-size:1.05rem;margin-top:12px">공연장 정보</h3>
+        <dl class="facts">
+          <dt>주소</dt><dd>{{ venue.address }} <a href="https://map.naver.com/p/search/{{ venue.name|urlencode }}" target="_blank" rel="noopener">지도에서 보기 ↗</a></dd>
+          <dt>좌석 수</dt><dd>{{ venue.seats or '확인 필요' }}</dd>
+          <dt>수유실</dt><dd>{{ venue.suyu or '확인 필요' }}</dd>
+          <dt>주차</dt><dd>{{ venue.parking or '확인 필요' }}</dd>
+        </dl>
+      </section>
+
+      <aside class="ai-panel" aria-labelledby="ai-title">
+        <h2 class="col-title" id="ai-title">왜 AI가 이 공연을 불렀나</h2>
+        <p class="col-sub">출처: GenRank.com · {{ s.week }}주 ({{ s.measured_at }} 측정) · 방법론 v{{ s.methodology }}{% if s.genrank_demo %} · 공개 스냅샷{% endif %}</p>
+        {% for eb in entity_blocks %}
+          {% for l in eb.links %}
+          <div class="ai-block">
+            <p class="ai-q-label">{% if loop.first %}이 작품을 부른 질문 · GenRank.com 질문 순위 {{ l.rank }}위{% else %}또 다른 질문 · 질문 순위 {{ l.rank }}위{% endif %}</p>
+            <p class="ai-q"><a href="{{ l.question_url }}">“{{ l.question_text }}”</a></p>
+            <p class="ai-num">AI <span class="hot">{{ l.ai_answered }}곳 중 {{ l.ai_mentioned }}곳</span>이 이번 주 답변에 이름을 올림 · 최근 4주 <b>{{ l.of }}편 중 {{ l.mentions }}편</b></p>
+            {{ model_marks(l) }}
+            {% if l.first_by %}<p class="ai-first">가장 먼저 꼽은 AI: <b>{% for m in l.first_by %}{{ m.name }}{% if not loop.last %}, {% endif %}{% endfor %}</b></p>{% endif %}
+            {% if l.excerpt %}<figure class="excerpt"><figcaption>AI 답변 원문 발췌{% if l.excerpt_model %} · {{ l.excerpt_model }}{% endif %}</figcaption>{{ l.excerpt }}</figure>{% endif %}
+            <p class="ai-num" style="margin-top:8px">GenRank.com에서 보기: <a href="{{ l.genrank_question_url }}" target="_blank" rel="noopener">질문 페이지</a> · <a href="{{ eb.ent.genrank_url }}" target="_blank" rel="noopener">‘{{ eb.ent.name }}’ 엔티티</a></p>
+          </div>
+          {% endfor %}
+        {% endfor %}
+        {% if not entity_blocks %}<p class="ai-empty">이 공연은 이번 주 GenRank.com 질문 {{ s.questions|length }}개 top10에 없습니다. AI가 부르지 않은 무대입니다.</p>{% endif %}
+        <div class="ai-footer">
+          <span>출처: GenRank.com</span><span>·</span><span>{{ s.week }}주 ({{ s.measured_at }} 측정)</span><span>·</span><span>많이 부른 횟수이며 품질 순위가 아닙니다</span>
+        </div>
+      </aside>
+    </div>
+
+    <section aria-labelledby="dates-title" style="margin-top:16px">
+      <h2 class="col-title" id="dates-title" style="font-size:1.1rem">이번 주 이 공연의 날짜</h2>
+      <div class="date-strip">
+        {% for d in show_dates %}
+          {% if d.on %}
+          <a class="ds-cell on {% if d.date == s.today %}today{% endif %}" href="/date/{{ d.date }}/{{ perf.region }}/all/">
+            <span class="d">{{ d.month_day }} {{ d.weekday }}</span>
+            <span class="s">공연중</span>
+          </a>
+          {% else %}
+          <span class="ds-cell {% if d.date == s.today %}today{% endif %}">
+            <span class="d">{{ d.month_day }} {{ d.weekday }}</span>
+            <span class="s" style="font-weight:500;color:var(--ink-3)">{{ d.state_short }}</span>
+          </span>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <p class="ds-legend">KOPIS {{ '데모 ' if s.kopis_demo else '' }}일정 기준 · 공연 중인 날의 .ics 파일:
+        {% for d in show_dates if d.on %}<a href="/ics/{{ perf.id }}-{{ d.date }}.ics" download>{{ d.month_day }} .ics</a>{% if not loop.last %} · {% endif %}{% endfor %}
+      </p>
+    </section>
+
+    {% if same_venue %}
+    <section class="section" style="margin-top:36px" aria-labelledby="venue-more">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">{{ venue.name }}</p>
+          <h2 class="section-title" id="venue-more" style="font-size:1.35rem">같은 공연장의 다른 공연</h2>
+        </div>
+        <a class="qrow-go" href="{{ perf.venue_url }}">공연장 페이지 {{ icon('arrow-right', 14) }}</a>
+      </div>
+      <ul class="plain-list">
+        {% for p in same_venue %}
+        <li class="plain-row">
+          <div>
+            <p class="t"><a href="{{ p.url }}">{{ p.name }}</a></p>
+            <p class="m">{{ p.genre_name }} · {{ p.start }} ~ {{ p.end }} · {{ p.age }} · {{ s.price_label(p) }}</p>
+          </div>
+          <span class="r">{{ state_stamp(p.state_today) }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+</article>
+</div>
+{% endblock %}
+
+{% block after_footer %}
+<div class="page-veil" aria-hidden="true">
+  <div class="pv left"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0h100v100H0z" fill="#181611"/><path d="M9 0v100M20 0v100M32 0v100M45 0v100M57 0v100M69 0v100M81 0v100M92 0v100" stroke="#2E2A22" stroke-width="0.7" vector-effect="non-scaling-stroke"/></svg></div>
+  <div class="pv right"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0h100v100H0z" fill="#181611"/><path d="M8 0v100M20 0v100M31 0v100M43 0v100M55 0v100M68 0v100M80 0v100M91 0v100" stroke="#2E2A22" stroke-width="0.7" vector-effect="non-scaling-stroke"/></svg></div>
+</div>
+{% endblock %}

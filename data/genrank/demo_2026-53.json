@@ -1,0 +1,1757 @@
+{
+  "mode": "demo",
+  "provenance": "GenRank.com 공개 질문·카테고리 페이지(2026-12-28 확인)의 2026-53주(2026-12-27 측정) 표와 AI별 답변 목록을 옮긴 스냅샷. API 키 연결 후 scripts/fetch_data.py가 API v2 응답으로 교체합니다.",
+  "source_url": "https://www.genrank.com/ko-kr",
+  "week": "2026-53",
+  "week_start": "2026-12-27",
+  "measured_at": "2026-12-27",
+  "methodology_version": "v7.3",
+  "fetched_at": "2026-12-28T21:40:00+09:00",
+  "answers_per_entity_max": 24,
+  "models": [
+    {
+      "model_id": "chatgpt",
+      "name": "ChatGPT",
+      "model_name": "GPT-6 Luna",
+      "provider": "OpenAI",
+      "weight": 0.25
+    },
+    {
+      "model_id": "naver_briefing",
+      "name": "네이버 AI 브리핑",
+      "model_name": "",
+      "provider": "NAVER",
+      "weight": 0.23
+    },
+    {
+      "model_id": "claude",
+      "name": "Claude",
+      "model_name": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "weight": 0.19
+    },
+    {
+      "model_id": "gemini",
+      "name": "Gemini",
+      "model_name": "Gemini 3.5 Flash-Lite",
+      "provider": "Google",
+      "weight": 0.16
+    },
+    {
+      "model_id": "google_overview",
+      "name": "구글 AI 개요",
+      "model_name": "",
+      "provider": "Google",
+      "weight": 0.09
+    },
+    {
+      "model_id": "naver_tab",
+      "name": "네이버 AI탭",
+      "model_name": "",
+      "provider": "NAVER",
+      "weight": 0.08
+    }
+  ],
+  "questions": [
+    {
+      "slug": "entertainment-best-general-5",
+      "text": "요즘 볼 만한 뮤지컬 추천해 줘",
+      "category_key": "events-entertainment",
+      "genre_hint": "musical",
+      "summary": "이번 주 2026-53주 · AI 6곳 · 질문 랭킹 점수 100 · 브랜드 60",
+      "top": [
+        {
+          "rank": 1,
+          "slug": "레베카-뮤지컬",
+          "name": "레베카 (뮤지컬)",
+          "mentions": 21,
+          "of": 24,
+          "score": 62.6,
+          "previous_rank": 1,
+          "trend": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "match_terms": [
+            "레베카"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/레베카-뮤지컬"
+        },
+        {
+          "rank": 2,
+          "slug": "시카고-뮤지컬",
+          "name": "시카고 (뮤지컬)",
+          "mentions": 21,
+          "of": 24,
+          "score": 61.7,
+          "previous_rank": 2,
+          "trend": [
+            4,
+            2,
+            2,
+            2
+          ],
+          "match_terms": [
+            "시카고"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/시카고-뮤지컬"
+        },
+        {
+          "rank": 3,
+          "slug": "스위니토드",
+          "name": "스위니토드",
+          "mentions": 17,
+          "of": 24,
+          "score": 51.8,
+          "previous_rank": 4,
+          "trend": [
+            7,
+            4,
+            3,
+            3
+          ],
+          "match_terms": [
+            "스위니"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/스위니토드"
+        },
+        {
+          "rank": 4,
+          "slug": "오페라의-유령-뮤지컬",
+          "name": "오페라의 유령 (뮤지컬)",
+          "mentions": 15,
+          "of": 24,
+          "score": 39.8,
+          "previous_rank": 5,
+          "trend": [
+            3,
+            5,
+            4,
+            4
+          ],
+          "match_terms": [
+            "오페라의 유령"
+          ],
+          "exclude_terms": [
+            "40주년"
+          ],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/오페라의-유령-뮤지컬"
+        },
+        {
+          "rank": 5,
+          "slug": "겨울왕국-뮤지컬-한국-초연",
+          "name": "겨울왕국 (뮤지컬 한국 초연)",
+          "mentions": 15,
+          "of": 24,
+          "score": 34.1,
+          "previous_rank": 3,
+          "trend": [
+            2,
+            3,
+            5,
+            5
+          ],
+          "match_terms": [
+            "겨울왕국"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/겨울왕국-뮤지컬-한국-초연"
+        },
+        {
+          "rank": 6,
+          "slug": "미세스-다웃파이어",
+          "name": "미세스 다웃파이어",
+          "mentions": 12,
+          "of": 24,
+          "score": 27.1,
+          "previous_rank": 6,
+          "trend": [
+            5,
+            6,
+            6,
+            6
+          ],
+          "match_terms": [
+            "다웃파이어"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/미세스-다웃파이어"
+        },
+        {
+          "rank": 7,
+          "slug": "식스-더-뮤지컬-six",
+          "name": "식스 더 뮤지컬 (SIX)",
+          "mentions": 12,
+          "of": 24,
+          "score": 21.5,
+          "previous_rank": 10,
+          "trend": [
+            16,
+            10,
+            8,
+            7
+          ],
+          "match_terms": [
+            "식스"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/식스-더-뮤지컬-six"
+        },
+        {
+          "rank": 8,
+          "slug": "a-christmas-carol-2",
+          "name": "A Christmas Carol",
+          "mentions": 9,
+          "of": 24,
+          "score": 19.6,
+          "previous_rank": 9,
+          "trend": [
+            13,
+            9,
+            7,
+            8
+          ],
+          "match_terms": [
+            "크리스마스 캐럴",
+            "christmas carol"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/a-christmas-carol-2"
+        },
+        {
+          "rank": 9,
+          "slug": "해밀턴-musical",
+          "name": "해밀턴 (동명)",
+          "mentions": 9,
+          "of": 24,
+          "score": 18.2,
+          "previous_rank": 14,
+          "trend": [
+            22,
+            14,
+            12,
+            9
+          ],
+          "match_terms": [
+            "해밀턴"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/해밀턴-musical"
+        },
+        {
+          "rank": 10,
+          "slug": "오페라의-유령-40주년-스페셜-시즌",
+          "name": "오페라의 유령 40주년 스페셜 시즌",
+          "mentions": 4,
+          "of": 24,
+          "score": 13.7,
+          "previous_rank": 32,
+          "trend": [
+            26,
+            32,
+            27,
+            10
+          ],
+          "match_terms": [
+            "40주년"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/오페라의-유령-40주년-스페셜-시즌"
+        }
+      ],
+      "models": [
+        {
+          "model_id": "chatgpt",
+          "status": "ok",
+          "names": [
+            "스위니 토드",
+            "식스",
+            "시카고",
+            "오페라의 유령",
+            "해밀턴"
+          ]
+        },
+        {
+          "model_id": "naver_briefing",
+          "status": "ok",
+          "names": [
+            "레베카",
+            "시카고",
+            "오페라의 유령",
+            "스위니토드",
+            "한글용사 아이야",
+            "점프 뮤지컬",
+            "멤피스",
+            "여보셔",
+            "매디슨 카운티의 다리",
+            "불편한 편의점"
+          ]
+        },
+        {
+          "model_id": "claude",
+          "status": "ok",
+          "names": [
+            "오페라의 유령 40주년 스페셜 시즌",
+            "시카고",
+            "레베카",
+            "미세스 다웃파이어",
+            "겨울왕국",
+            "크리스마스 캐럴",
+            "스위니 토드",
+            "앨런 튜링",
+            "식스 더 뮤지컬",
+            "해밀턴"
+          ]
+        },
+        {
+          "model_id": "gemini",
+          "status": "ok",
+          "names": [
+            "겨울왕국 (한국 초연)",
+            "오페라의 유령 (40주년 스페셜 시즌)",
+            "레베카",
+            "스위니토드 (10주년)",
+            "시카고",
+            "식스 더 뮤지컬"
+          ]
+        },
+        {
+          "model_id": "google_overview",
+          "status": "ok",
+          "names": [
+            "오페라의 유령 (40주년 스페셜 시즌)",
+            "레베카",
+            "시카고 (30주년)",
+            "스위니토드 (10주년)",
+            "겨울왕국 (한국 초연)",
+            "미세스 다웃파이어",
+            "여신님이 보고 계셔",
+            "풍월주"
+          ]
+        },
+        {
+          "model_id": "naver_tab",
+          "status": "ok",
+          "names": [
+            "레베카",
+            "미세스 다웃파이어",
+            "앨런 튜링",
+            "시카고",
+            "스위니토드",
+            "겨울왕국",
+            "오페라의 유령",
+            "렛미플라이",
+            "여신님이 보고 계셔",
+            "닥터 두리틀"
+          ]
+        }
+      ],
+      "genrank_url": "https://www.genrank.com/ko-kr/q/entertainment-best-general-5"
+    },
+    {
+      "slug": "entertainment-best-general-7",
+      "text": "재밌는 연극 추천해 줘",
+      "category_key": "events-entertainment",
+      "genre_hint": "play",
+      "summary": "이번 주 2026-53주 · AI 6곳 · 질문 랭킹 점수 60 · 브랜드 48 · 구글 AI 개요는 답변 없음",
+      "top": [
+        {
+          "rank": 1,
+          "slug": "죽여주는-이야기",
+          "name": "죽여주는 이야기",
+          "mentions": 10,
+          "of": 24,
+          "score": 31.6,
+          "previous_rank": 3,
+          "trend": [
+            4,
+            4,
+            3,
+            1
+          ],
+          "match_terms": [
+            "죽여주는 이야기"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/죽여주는-이야기"
+        },
+        {
+          "rank": 2,
+          "slug": "쉬어매드니스",
+          "name": "쉬어매드니스",
+          "mentions": 8,
+          "of": 24,
+          "score": 25.5,
+          "previous_rank": 1,
+          "trend": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "match_terms": [
+            "쉬어매드니스"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/쉬어매드니스"
+        },
+        {
+          "rank": 3,
+          "slug": "한뼘사이",
+          "name": "한뼘사이",
+          "mentions": 9,
+          "of": 24,
+          "score": 23.4,
+          "previous_rank": 4,
+          "trend": [
+            3,
+            1,
+            4,
+            3
+          ],
+          "match_terms": [
+            "한뼘사이"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/한뼘사이"
+        },
+        {
+          "rank": 4,
+          "slug": "2호선-세입자",
+          "name": "2호선 세입자",
+          "mentions": 8,
+          "of": 24,
+          "score": 21.4,
+          "previous_rank": 2,
+          "trend": [
+            8,
+            5,
+            2,
+            4
+          ],
+          "match_terms": [
+            "2호선 세입자",
+            "2호선세입자"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/2호선-세입자"
+        },
+        {
+          "rank": 5,
+          "slug": "오백에-삼십",
+          "name": "오백에 삼십",
+          "mentions": 8,
+          "of": 24,
+          "score": 17.8,
+          "previous_rank": 5,
+          "trend": [
+            1,
+            3,
+            5,
+            5
+          ],
+          "match_terms": [
+            "오백에 삼십",
+            "오백에삼십"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/오백에-삼십"
+        },
+        {
+          "rank": 6,
+          "slug": "히든퍼즐",
+          "name": "히든퍼즐",
+          "mentions": 4,
+          "of": 24,
+          "score": 16.9,
+          "previous_rank": 6,
+          "trend": [
+            9,
+            10,
+            6,
+            6
+          ],
+          "match_terms": [
+            "히든퍼즐"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/히든퍼즐"
+        },
+        {
+          "rank": 7,
+          "slug": "행오버",
+          "name": "행오버",
+          "mentions": 4,
+          "of": 24,
+          "score": 15.2,
+          "previous_rank": 14,
+          "trend": [
+            5,
+            9,
+            14,
+            7
+          ],
+          "match_terms": [
+            "행오버"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/행오버"
+        },
+        {
+          "rank": 8,
+          "slug": "노맨틱-코미디",
+          "name": "노맨틱 코미디",
+          "mentions": 2,
+          "of": 24,
+          "score": 11.0,
+          "previous_rank": 17,
+          "trend": [
+            null,
+            null,
+            17,
+            8
+          ],
+          "match_terms": [
+            "노맨틱 코미디"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/노맨틱-코미디"
+        },
+        {
+          "rank": 9,
+          "slug": "꽃의-비밀",
+          "name": "꽃의 비밀",
+          "mentions": 5,
+          "of": 24,
+          "score": 10.4,
+          "previous_rank": 11,
+          "trend": [
+            6,
+            6,
+            11,
+            9
+          ],
+          "match_terms": [
+            "꽃의 비밀"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/꽃의-비밀"
+        },
+        {
+          "rank": 10,
+          "slug": "라면-연극",
+          "name": "라면 (연극)",
+          "mentions": 3,
+          "of": 24,
+          "score": 10.3,
+          "previous_rank": 9,
+          "trend": [
+            15,
+            11,
+            9,
+            10
+          ],
+          "match_terms": [
+            "라면"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/라면-연극"
+        }
+      ],
+      "models": [
+        {
+          "model_id": "chatgpt",
+          "status": "ok",
+          "names": [
+            "행오버",
+            "죽여주는 이야기"
+          ]
+        },
+        {
+          "model_id": "naver_briefing",
+          "status": "ok",
+          "names": [
+            "히든퍼즐",
+            "행오버",
+            "한뼘사이",
+            "죽여주는 이야기"
+          ]
+        },
+        {
+          "model_id": "claude",
+          "status": "ok",
+          "names": [
+            "노맨틱 코미디",
+            "공부의 신",
+            "귀여운 올렌카",
+            "돌아온다",
+            "미안해 아빠",
+            "쉿!",
+            "러브레터"
+          ]
+        },
+        {
+          "model_id": "gemini",
+          "status": "ok",
+          "names": [
+            "쉬어매드니스",
+            "죽여주는 이야기",
+            "오백에삼십",
+            "2호선 세입자",
+            "운빨로맨스",
+            "한뼘사이"
+          ]
+        },
+        {
+          "model_id": "google_overview",
+          "status": "empty",
+          "names": []
+        },
+        {
+          "model_id": "naver_tab",
+          "status": "ok",
+          "names": [
+            "행오버",
+            "연모",
+            "오마이갓",
+            "오백에 삼십",
+            "앵콜! 꽃의 비밀",
+            "2호선세입자",
+            "죽여주는 이야기 - 대구"
+          ]
+        }
+      ],
+      "genrank_url": "https://www.genrank.com/ko-kr/q/entertainment-best-general-7"
+    },
+    {
+      "slug": "entertainment-best-general-9",
+      "text": "아이랑 같이 보기 좋은 공연 추천해 줘",
+      "category_key": "events-entertainment",
+      "genre_hint": "family",
+      "summary": "이번 주 2026-53주 · AI 6곳 · 질문 랭킹 점수 40 · 브랜드 86",
+      "top": [
+        {
+          "rank": 1,
+          "slug": "가족뮤지컬-산타와-빈양말",
+          "name": "가족뮤지컬 산타와 빈양말",
+          "mentions": 7,
+          "of": 24,
+          "score": 22.1,
+          "previous_rank": 2,
+          "trend": [
+            2,
+            3,
+            2,
+            1
+          ],
+          "match_terms": [
+            "산타와 빈양말"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/가족뮤지컬-산타와-빈양말"
+        },
+        {
+          "rank": 2,
+          "slug": "겨울왕국-뮤지컬-한국-초연",
+          "name": "겨울왕국 (뮤지컬 한국 초연)",
+          "mentions": 5,
+          "of": 24,
+          "score": 16.8,
+          "previous_rank": 4,
+          "trend": [
+            1,
+            1,
+            4,
+            2
+          ],
+          "match_terms": [
+            "겨울왕국"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/겨울왕국-뮤지컬-한국-초연"
+        },
+        {
+          "rank": 3,
+          "slug": "알사탕-뮤지컬",
+          "name": "알사탕 (뮤지컬)",
+          "mentions": 6,
+          "of": 24,
+          "score": 16.4,
+          "previous_rank": 3,
+          "trend": [
+            3,
+            2,
+            3,
+            3
+          ],
+          "match_terms": [
+            "알사탕"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/알사탕-뮤지컬"
+        },
+        {
+          "rank": 4,
+          "slug": "호두까기-인형-더-비기닝-공연",
+          "name": "호두까기 인형 - 더 비기닝 (공연)",
+          "mentions": 6,
+          "of": 24,
+          "score": 14.5,
+          "previous_rank": 1,
+          "trend": [
+            1,
+            4,
+            1,
+            4
+          ],
+          "match_terms": [
+            "호두까기"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/호두까기-인형-더-비기닝-공연"
+        },
+        {
+          "rank": 5,
+          "slug": "산타클로스와-브레멘음악대",
+          "name": "산타클로스와 브레멘음악대",
+          "mentions": 3,
+          "of": 24,
+          "score": 10.9,
+          "previous_rank": 5,
+          "trend": [
+            5,
+            6,
+            5,
+            5
+          ],
+          "match_terms": [
+            "브레멘음악대"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/산타클로스와-브레멘음악대"
+        },
+        {
+          "rank": 6,
+          "slug": "소맥거핀-찰칵-세계여행",
+          "name": "소맥거핀 : 찰칵! 세계여행",
+          "mentions": 5,
+          "of": 24,
+          "score": 10.8,
+          "previous_rank": 6,
+          "trend": [
+            6,
+            5,
+            6,
+            6
+          ],
+          "match_terms": [
+            "소맥거핀"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/소맥거핀-찰칵-세계여행"
+        },
+        {
+          "rank": 7,
+          "slug": "수박-수영장-뮤지컬",
+          "name": "수박 수영장 (뮤지컬)",
+          "mentions": 3,
+          "of": 24,
+          "score": 10.7,
+          "previous_rank": 8,
+          "trend": [
+            8,
+            8,
+            7,
+            7
+          ],
+          "match_terms": [
+            "수박 수영장"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/수박-수영장-뮤지컬"
+        },
+        {
+          "rank": 8,
+          "slug": "슈퍼거북-슈퍼토끼",
+          "name": "슈퍼거북 슈퍼토끼",
+          "mentions": 3,
+          "of": 24,
+          "score": 10.7,
+          "previous_rank": 7,
+          "trend": [
+            7,
+            7,
+            8,
+            8
+          ],
+          "match_terms": [
+            "슈퍼거북"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/슈퍼거북-슈퍼토끼"
+        },
+        {
+          "rank": 9,
+          "slug": "아주아주-배고픈-애벌레-쇼",
+          "name": "아주아주 배고픈 애벌레 쇼",
+          "mentions": 4,
+          "of": 24,
+          "score": 10.5,
+          "previous_rank": 9,
+          "trend": [
+            9,
+            9,
+            9,
+            9
+          ],
+          "match_terms": [
+            "배고픈 애벌레"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/아주아주-배고픈-애벌레-쇼"
+        },
+        {
+          "rank": 10,
+          "slug": "산타와-루돌프",
+          "name": "산타와 루돌프",
+          "mentions": 4,
+          "of": 24,
+          "score": 10.3,
+          "previous_rank": 10,
+          "trend": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "match_terms": [
+            "산타와 루돌프"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/산타와-루돌프"
+        }
+      ],
+      "models": [
+        {
+          "model_id": "chatgpt",
+          "status": "ok",
+          "names": [
+            "숲속 100층짜리 집",
+            "사랑의 하츄핑: 고래보석의 전설",
+            "넘버블록스 시즌2",
+            "건전지 엄마"
+          ]
+        },
+        {
+          "model_id": "naver_briefing",
+          "status": "ok",
+          "names": [
+            "조선 마법사관 진준",
+            "반짝반짝 빛나는 마술사의 방",
+            "두들팝",
+            "알라딘 공연"
+          ]
+        },
+        {
+          "model_id": "claude",
+          "status": "ok",
+          "names": [
+            "겨울왕국",
+            "미세스 다웃파이어",
+            "산타와 루돌프",
+            "산타클로스와 브레멘음악대",
+            "푸른 사자 와니니",
+            "긴긴밤",
+            "건전지 아빠"
+          ]
+        },
+        {
+          "model_id": "gemini",
+          "status": "ok",
+          "names": [
+            "아주아주 배고픈 애벌레 쇼",
+            "영유아 전용 뮤지컬",
+            "인형극",
+            "클래식·체험형 사운드극",
+            "참여형 공연",
+            "캐치! 티니핑",
+            "브레드이발소",
+            "싱어롱 콘서트",
+            "매직쇼",
+            "푸른사자 와니니"
+          ]
+        },
+        {
+          "model_id": "google_overview",
+          "status": "ok",
+          "names": [
+            "엄마가 유령이 되었어!",
+            "한글용사 아이야 라이브ver. 달라도 친구야!",
+            "숲속 100층짜리 집",
+            "넘버블록스 시즌2 : 자이언트 랜드를 찾아서",
+            "아기상어 쿵짝쿵짝 뮤지컬",
+            "아주아주 배고픈 애벌레 쇼"
+          ]
+        },
+        {
+          "model_id": "naver_tab",
+          "status": "ok",
+          "names": [
+            "알사탕",
+            "넘버블록스 시즌2",
+            "호두까기인형 더비기닝",
+            "한글용사 아이야 라이브ver. 달라도 친구야"
+          ]
+        }
+      ],
+      "genrank_url": "https://www.genrank.com/ko-kr/q/entertainment-best-general-9"
+    },
+    {
+      "slug": "entertainment-best-general-4",
+      "text": "국내 음악 페스티벌 추천해 줘",
+      "category_key": "events-entertainment",
+      "genre_hint": "festival",
+      "summary": "이번 주 2026-53주 · AI 6곳 · 질문 랭킹 점수 20 · 브랜드 45",
+      "top": [
+        {
+          "rank": 1,
+          "slug": "인천-펜타포트-락-페스티벌",
+          "name": "인천 펜타포트 락 페스티벌",
+          "mentions": 19,
+          "of": 24,
+          "score": 68.8,
+          "previous_rank": 1,
+          "trend": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "match_terms": [
+            "펜타포트"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/인천-펜타포트-락-페스티벌"
+        },
+        {
+          "rank": 2,
+          "slug": "서울재즈페스티벌",
+          "name": "서울재즈페스티벌",
+          "mentions": 15,
+          "of": 24,
+          "score": 50.0,
+          "previous_rank": 2,
+          "trend": [
+            8,
+            9,
+            10,
+            2
+          ],
+          "match_terms": [
+            "서울재즈페스티벌"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/서울재즈페스티벌"
+        },
+        {
+          "rank": 3,
+          "slug": "월드-dj-페스티벌-world-dj-festival",
+          "name": "월드 DJ 페스티벌 (World DJ Festival)",
+          "mentions": 13,
+          "of": 24,
+          "score": 40.2,
+          "previous_rank": 3,
+          "trend": [
+            4,
+            5,
+            4,
+            3
+          ],
+          "match_terms": [
+            "월드 디제이",
+            "월드 dj"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/월드-dj-페스티벌-world-dj-festival"
+        },
+        {
+          "rank": 4,
+          "slug": "그랜드-민트-페스티벌",
+          "name": "그랜드 민트 페스티벌",
+          "mentions": 9,
+          "of": 24,
+          "score": 22.2,
+          "previous_rank": 4,
+          "trend": [
+            16,
+            13,
+            16,
+            4
+          ],
+          "match_terms": [
+            "그랜드 민트"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/그랜드-민트-페스티벌"
+        },
+        {
+          "rank": 5,
+          "slug": "랩비트",
+          "name": "랩비트",
+          "mentions": 6,
+          "of": 24,
+          "score": 19.6,
+          "previous_rank": 5,
+          "trend": [
+            5,
+            6,
+            5,
+            5
+          ],
+          "match_terms": [
+            "랩비트"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/랩비트"
+        },
+        {
+          "rank": 6,
+          "slug": "dmz-피스트레인-뮤직-페스티벌",
+          "name": "DMZ 피스트레인 뮤직 페스티벌",
+          "mentions": 5,
+          "of": 24,
+          "score": 17.3,
+          "previous_rank": 6,
+          "trend": [
+            6,
+            7,
+            6,
+            6
+          ],
+          "match_terms": [
+            "피스트레인"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/dmz-피스트레인-뮤직-페스티벌"
+        },
+        {
+          "rank": 7,
+          "slug": "부산국제록페스티벌",
+          "name": "부산국제록페스티벌",
+          "mentions": 6,
+          "of": 24,
+          "score": 16.4,
+          "previous_rank": 7,
+          "trend": [
+            12,
+            25,
+            21,
+            7
+          ],
+          "match_terms": [
+            "부산국제록"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/부산국제록페스티벌"
+        },
+        {
+          "rank": 8,
+          "slug": "rapbeat-2027",
+          "name": "RAPBEAT 2027",
+          "mentions": 5,
+          "of": 24,
+          "score": 16.0,
+          "previous_rank": 8,
+          "trend": [
+            7,
+            8,
+            7,
+            8
+          ],
+          "match_terms": [
+            "rapbeat"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/rapbeat-2027"
+        },
+        {
+          "rank": 9,
+          "slug": "뷰티풀-민트-라이프-beautiful-mint-life",
+          "name": "뷰티풀 민트 라이프 (Beautiful Mint Life)",
+          "mentions": 7,
+          "of": 24,
+          "score": 15.8,
+          "previous_rank": 9,
+          "trend": [
+            9,
+            10,
+            9,
+            9
+          ],
+          "match_terms": [
+            "뷰티풀 민트"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/뷰티풀-민트-라이프-beautiful-mint-life"
+        },
+        {
+          "rank": 10,
+          "slug": "워터밤-waterbomb",
+          "name": "워터밤 (WATERBOMB)",
+          "mentions": 7,
+          "of": 24,
+          "score": 15.0,
+          "previous_rank": 10,
+          "trend": [
+            10,
+            11,
+            10,
+            10
+          ],
+          "match_terms": [
+            "워터밤"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/워터밤-waterbomb"
+        }
+      ],
+      "models": [
+        {
+          "model_id": "chatgpt",
+          "status": "ok",
+          "names": [
+            "서울재즈페스티벌",
+            "RAPBEAT",
+            "월드 디제이 페스티벌",
+            "워터밤 서울",
+            "인천 펜타포트 락 페스티벌"
+          ]
+        },
+        {
+          "model_id": "naver_briefing",
+          "status": "ok",
+          "names": [
+            "인천 펜타포트 락 페스티벌",
+            "서울재즈페스티벌",
+            "월드 DJ 페스티벌",
+            "부산국제록페스티벌"
+          ]
+        },
+        {
+          "model_id": "claude",
+          "status": "ok",
+          "names": [
+            "랩비트 2027",
+            "서울재즈페스티벌",
+            "DMZ 피스트레인 뮤직 페스티벌",
+            "히어로 락 페스티벌",
+            "펜타포트 록 페스티벌",
+            "지산 밸리 록 페스티벌",
+            "클래식부산"
+          ]
+        },
+        {
+          "model_id": "gemini",
+          "status": "ok",
+          "names": [
+            "인천 펜타포트 락 페스티벌",
+            "서울재즈페스티벌",
+            "뷰티풀 민트 라이프",
+            "그랜드 민트 페스티벌",
+            "월드 DJ 페스티벌",
+            "워터밤 서울",
+            "랩비트",
+            "대구 힙합 페스티벌"
+          ]
+        },
+        {
+          "model_id": "google_overview",
+          "status": "ok",
+          "names": [
+            "서울재즈페스티벌",
+            "인천 펜타포트",
+            "그랜드 민트 페스티벌",
+            "월드 디제이 페스티벌"
+          ]
+        },
+        {
+          "model_id": "naver_tab",
+          "status": "ok",
+          "names": [
+            "NOL 페스티벌",
+            "서울뮤직페스티벌",
+            "세종보헤미안뮤직페스티벌"
+          ]
+        }
+      ],
+      "genrank_url": "https://www.genrank.com/ko-kr/q/entertainment-best-general-4"
+    },
+    {
+      "slug": "cultural-best-general-5",
+      "text": "겨울 축제 추천해 줘",
+      "category_key": "events-cultural",
+      "genre_hint": "festival",
+      "summary": "이번 주 2026-53주 · AI 6곳 · 질문 랭킹 점수 33 · 브랜드 55",
+      "top": [
+        {
+          "rank": 1,
+          "slug": "화천-산천어축제",
+          "name": "화천 산천어축제",
+          "mentions": 19,
+          "of": 24,
+          "score": 58.7,
+          "previous_rank": 1,
+          "trend": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "match_terms": [
+            "산천어"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/화천-산천어축제"
+        },
+        {
+          "rank": 2,
+          "slug": "평창-송어축제",
+          "name": "평창 송어축제",
+          "mentions": 19,
+          "of": 24,
+          "score": 52.1,
+          "previous_rank": 2,
+          "trend": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "match_terms": [
+            "평창 송어",
+            "평창송어"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/평창-송어축제"
+        },
+        {
+          "rank": 3,
+          "slug": "서울-빛초롱-축제",
+          "name": "서울 빛초롱 축제",
+          "mentions": 14,
+          "of": 24,
+          "score": 47.0,
+          "previous_rank": 3,
+          "trend": [
+            4,
+            3,
+            3,
+            3
+          ],
+          "match_terms": [
+            "빛초롱"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/서울-빛초롱-축제"
+        },
+        {
+          "rank": 4,
+          "slug": "서울윈터페스티벌",
+          "name": "서울윈터페스티벌",
+          "mentions": 6,
+          "of": 24,
+          "score": 34.0,
+          "previous_rank": 4,
+          "trend": [
+            5,
+            4,
+            4,
+            4
+          ],
+          "match_terms": [
+            "서울윈터페스티벌",
+            "서울윈터페스타"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/서울윈터페스티벌"
+        },
+        {
+          "rank": 5,
+          "slug": "태백산-눈축제",
+          "name": "태백산 눈축제",
+          "mentions": 9,
+          "of": 24,
+          "score": 21.4,
+          "previous_rank": 5,
+          "trend": [
+            6,
+            5,
+            5,
+            5
+          ],
+          "match_terms": [
+            "태백산"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/태백산-눈축제"
+        },
+        {
+          "rank": 6,
+          "slug": "함평-겨울빛축제",
+          "name": "함평 겨울빛축제",
+          "mentions": 7,
+          "of": 24,
+          "score": 21.1,
+          "previous_rank": 6,
+          "trend": [
+            7,
+            7,
+            7,
+            6
+          ],
+          "match_terms": [
+            "함평"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/함평-겨울빛축제"
+        },
+        {
+          "rank": 7,
+          "slug": "가평-아침고요수목원-오색별빛정원전",
+          "name": "가평 아침고요수목원 오색별빛정원전",
+          "mentions": 7,
+          "of": 24,
+          "score": 18.2,
+          "previous_rank": 7,
+          "trend": [
+            8,
+            8,
+            8,
+            7
+          ],
+          "match_terms": [
+            "아침고요"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/가평-아침고요수목원-오색별빛정원전"
+        },
+        {
+          "rank": 8,
+          "slug": "해운대-빛축제",
+          "name": "해운대 빛축제",
+          "mentions": 7,
+          "of": 24,
+          "score": 17.2,
+          "previous_rank": 8,
+          "trend": [
+            9,
+            9,
+            9,
+            8
+          ],
+          "match_terms": [
+            "해운대 빛축제"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/해운대-빛축제"
+        },
+        {
+          "rank": 9,
+          "slug": "양평-빙송어-축제",
+          "name": "양평 빙송어 축제",
+          "mentions": 6,
+          "of": 24,
+          "score": 16.1,
+          "previous_rank": 9,
+          "trend": [
+            10,
+            10,
+            10,
+            9
+          ],
+          "match_terms": [
+            "양평 빙송어"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/양평-빙송어-축제"
+        },
+        {
+          "rank": 10,
+          "slug": "대관령-눈꽃축제",
+          "name": "대관령 눈꽃축제",
+          "mentions": 7,
+          "of": 24,
+          "score": 15.7,
+          "previous_rank": 10,
+          "trend": [
+            11,
+            11,
+            11,
+            10
+          ],
+          "match_terms": [
+            "대관령"
+          ],
+          "exclude_terms": [],
+          "genrank_url": "https://www.genrank.com/ko-kr/e/대관령-눈꽃축제"
+        }
+      ],
+      "models": [
+        {
+          "model_id": "chatgpt",
+          "status": "ok",
+          "names": [
+            "서울윈터페스티벌",
+            "포천 백운계곡 동장군축제",
+            "평창송어축제",
+            "태백산 눈축제",
+            "서울 한강페스티벌"
+          ]
+        },
+        {
+          "model_id": "naver_briefing",
+          "status": "ok",
+          "names": [
+            "화천 산천어축제",
+            "대관령 눈꽃축제",
+            "평창 송어축제",
+            "제천 겨울왕국 페스티벌",
+            "서울빛초롱축제",
+            "아침고요수목원 오색별빛정원전",
+            "청양 칠갑산 얼음분수축제"
+          ]
+        },
+        {
+          "model_id": "claude",
+          "status": "ok",
+          "names": [
+            "서울빛초롱축제",
+            "해운대 빛축제",
+            "광복로 겨울빛 트리축제",
+            "보성차밭빛축제",
+            "함평 겨울빛축제",
+            "화천 산천어축제",
+            "함양고종시곶감축제",
+            "상주곶감축제",
+            "평창송어축제",
+            "인제 빙어축제"
+          ]
+        },
+        {
+          "model_id": "gemini",
+          "status": "ok",
+          "names": [
+            "화천 산천어축제",
+            "평창 송어축제",
+            "홍천강 꽁꽁축제",
+            "태백산 눈축제",
+            "청양 알프스마을 얼음분수축제",
+            "철원 한탄강 얼음트레킹 축제",
+            "서울빛초롱축제",
+            "서울라이트 광화문",
+            "광화문 마켓",
+            "아침고요수목원 오색별빛정원전"
+          ]
+        },
+        {
+          "model_id": "google_overview",
+          "status": "ok",
+          "names": [
+            "서울윈터페스타",
+            "평창 송어축제",
+            "제천빨간오뎅축제",
+            "봉화 한겨울 분천 산타마을",
+            "대관령눈꽃축제",
+            "태백산 눈축제",
+            "화천 산천어축제"
+          ]
+        },
+        {
+          "model_id": "naver_tab",
+          "status": "ok",
+          "names": [
+            "서울빛초롱축제",
+            "함평 겨울빛축제",
+            "대천겨울바다사랑축제",
+            "겨울공주 군밤축제"
+          ]
+        }
+      ],
+      "genrank_url": "https://www.genrank.com/ko-kr/q/cultural-best-general-5"
+    }
+  ],
+  "categories": [
+    {
+      "key": "events-entertainment",
+      "name_ko": "엔터테인먼트 이벤트",
+      "genrank_url": "https://www.genrank.com/ko-kr/c/events-entertainment",
+      "questions_count": 6,
+      "brands_count": 321,
+      "question_slugs": [
+        "entertainment-best-general-5",
+        "entertainment-best-general-7",
+        "entertainment-best-general-9",
+        "entertainment-best-general-4"
+      ],
+      "rankings": [
+        {
+          "rank": 1,
+          "slug": "coachella-2",
+          "name": "Coachella",
+          "score": 72.7,
+          "trend": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "rank": 2,
+          "slug": "tomorrowland-2",
+          "name": "Tomorrowland",
+          "score": 70.9,
+          "trend": [
+            4,
+            4,
+            4,
+            2
+          ]
+        },
+        {
+          "rank": 3,
+          "slug": "인천-펜타포트-락-페스티벌",
+          "name": "인천 펜타포트 락 페스티벌",
+          "score": 68.8,
+          "trend": [
+            2,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "rank": 4,
+          "slug": "glastonbury",
+          "name": "Glastonbury",
+          "score": 66.0,
+          "trend": [
+            3,
+            3,
+            5,
+            4
+          ]
+        },
+        {
+          "rank": 5,
+          "slug": "레베카-뮤지컬",
+          "name": "레베카 (뮤지컬)",
+          "score": 62.6,
+          "trend": [
+            6,
+            5,
+            3,
+            5
+          ]
+        },
+        {
+          "rank": 6,
+          "slug": "시카고-뮤지컬",
+          "name": "시카고 (뮤지컬)",
+          "score": 61.7,
+          "trend": [
+            18,
+            10,
+            7,
+            6
+          ]
+        },
+        {
+          "rank": 7,
+          "slug": "겨울왕국-뮤지컬-한국-초연",
+          "name": "겨울왕국 (뮤지컬 한국 초연)",
+          "score": 61.5,
+          "trend": [
+            5,
+            6,
+            6,
+            7
+          ]
+        },
+        {
+          "rank": 8,
+          "slug": "스위니토드",
+          "name": "스위니토드",
+          "score": 51.8,
+          "trend": [
+            26,
+            12,
+            11,
+            8
+          ]
+        },
+        {
+          "rank": 9,
+          "slug": "서울재즈페스티벌",
+          "name": "서울재즈페스티벌",
+          "score": 50.0,
+          "trend": [
+            8,
+            9,
+            10,
+            9
+          ]
+        },
+        {
+          "rank": 10,
+          "slug": "fuji-rock-2",
+          "name": "Fuji Rock",
+          "score": 48.3,
+          "trend": [
+            9,
+            8,
+            8,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "key": "events-cultural",
+      "name_ko": "문화 이벤트",
+      "genrank_url": "https://www.genrank.com/ko-kr/c/events-cultural",
+      "questions_count": 7,
+      "brands_count": 509,
+      "question_slugs": [
+        "cultural-best-general-5"
+      ],
+      "rankings": [
+        {
+          "rank": 1,
+          "slug": "화천-산천어축제",
+          "name": "화천 산천어축제",
+          "score": 111.7,
+          "trend": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "rank": 2,
+          "slug": "진해군항제",
+          "name": "진해군항제",
+          "score": 92.3,
+          "trend": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "rank": 3,
+          "slug": "부산국제영화제",
+          "name": "부산국제영화제",
+          "score": 91.6,
+          "trend": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "rank": 4,
+          "slug": "서울-빛초롱-축제",
+          "name": "서울 빛초롱 축제",
+          "score": 82.3,
+          "trend": [
+            8,
+            5,
+            5,
+            4
+          ]
+        },
+        {
+          "rank": 5,
+          "slug": "전주국제영화제",
+          "name": "전주국제영화제",
+          "score": 80.5,
+          "trend": [
+            4,
+            4,
+            4,
+            5
+          ]
+        },
+        {
+          "rank": 6,
+          "slug": "평창-송어축제",
+          "name": "평창 송어축제",
+          "score": 79.2,
+          "trend": [
+            9,
+            9,
+            9,
+            6
+          ]
+        },
+        {
+          "rank": 7,
+          "slug": "oktoberfest-in-munich-2",
+          "name": "Oktoberfest in Munich",
+          "score": 67.4,
+          "trend": [
+            7,
+            7,
+            6,
+            7
+          ]
+        },
+        {
+          "rank": 8,
+          "slug": "부천국제판타스틱영화제",
+          "name": "부천국제판타스틱영화제",
+          "score": 65.5,
+          "trend": [
+            5,
+            8,
+            7,
+            8
+          ]
+        },
+        {
+          "rank": 9,
+          "slug": "부산불꽃축제",
+          "name": "부산불꽃축제",
+          "score": 56.5,
+          "trend": [
+            11,
+            10,
+            10,
+            9
+          ]
+        },
+        {
+          "rank": 10,
+          "slug": "해운대-빛축제",
+          "name": "해운대 빛축제",
+          "score": 54.3,
+          "trend": [
+            6,
+            6,
+            8,
+            10
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ page.canonical }}">
+<meta property="og:type" content="{{ page.og_type|default('website') }}">
+<meta property="og:site_name" content="이번 주 무대">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{ page.og_title|default(page.title) }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ page.canonical }}">
+<meta property="og:image" content="{{ page.og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.og_title|default(page.title) }}">
+<meta name="twitter:description" content="{{ page.description }}">
+<meta name="twitter:image" content="{{ page.og_image }}">
+<meta name="theme-color" content="#F4F1E8">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/hahmlet.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/pretendard-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/styles.css">
+{% if page.jsonld %}
+<script type="application/ld+json">{{ page.jsonld|tojson }}</script>
+{% endif %}
+</head>
+<body class="{{ body_class|default('') }}">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="/" aria-label="이번 주 무대 홈">
+      {{ icon('curtain', 30) }}
+      <span><span class="brand-name">이번 주 무대</span><span class="brand-sub">This Week Stage</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/" {% if nav_current == 'today' %}aria-current="page"{% endif %}>오늘의 무대</a>
+      <a href="/#questions" {% if nav_current == 'questions' %}aria-current="page"{% endif %}>질문 {{ s.questions|length }}</a>
+      <a href="/how/" {% if nav_current == 'how' %}aria-current="page"{% endif %}>세는 법</a>
+      <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com {{ icon('external', 12) }}</a>
+    </nav>
+  </div>
+  <div class="wrap edition-bar">
+    <span>측정 주 <b>{{ s.week }}주</b> · {{ s.measured_at }} 측정 · 방법론 v{{ s.methodology }}</span>
+    {% if s.genrank_demo %}
+    <span class="stamp stamp-muted">GenRank.com 공개 스냅샷</span>
+    {% else %}
+    <span class="stamp stamp-ink">GenRank.com API 실측</span>
+    {% endif %}
+    {% if s.kopis_demo %}
+    <span class="stamp stamp-muted">KOPIS 연동 대기 · 일정 데모</span>
+    {% else %}
+    <span class="stamp stamp-ink">KOPIS 실측</span>
+    {% endif %}
+    <a href="/how/">데이터 안내</a>
+  </div>
+</header>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">이번 주 무대</p>
+      <p class="footer-text">AI가 많이 부른 횟수를 보여 주는 것이며 공연의 품질 순위가 아닙니다. GenRank.com이 공연을 추천하거나 보증하는 것이 아닙니다. 공연 일정·가격·예매처는 공연예술통합전산망(KOPIS) 기준이며 변경될 수 있습니다. 예매 전 예매처에서 다시 확인하세요.
+      {% if s.kopis_demo %}<b>지금 화면의 공연 일정·가격·예매처는 KOPIS API 키 연결 전 데모 데이터입니다(실제 공연 정보가 아닙니다).</b>{% endif %}
+      {% if s.genrank_demo %}<b>GenRank.com 수치는 공개 페이지 스냅샷 기준입니다.</b>{% endif %}</p>
+      <p class="footer-src">출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a> · {{ s.week }}주 ({{ s.measured_at }} 측정) · 방법론 v{{ s.methodology }}</p>
+      <p class="footer-src">공연 정보 출처: 공연예술통합전산망(KOPIS){% if s.kopis_demo %} <span class="stamp stamp-muted">데모 일정 · 연동 대기</span>{% endif %}</p>
+    </div>
+    <nav class="footer-links" aria-label="바닥글 링크">
+      <a href="/how/">숫자 세는 법</a>
+      <a href="/#questions">이번 주 질문</a>
+      <a href="/category/events-entertainment/">엔터테인먼트 이벤트 순위</a>
+      <a href="/category/events-cultural/">문화 이벤트 순위</a>
+      <a href="/genre/musical/">뮤지컬</a>
+      <a href="/genre/play/">연극</a>
+      <a href="/genre/festival/">축제</a>
+      <a href="https://www.genrank.com/data/api" target="_blank" rel="noopener">GenRank API 문서 {{ icon('external', 12) }}</a>
+      <a href="https://www.kopis.or.kr" target="_blank" rel="noopener">KOPIS {{ icon('external', 12) }}</a>
+    </nav>
+  </div>
+</footer>
+
+{% if show_curtain %}
+<div id="curtain" aria-hidden="true" role="dialog" aria-modal="true" aria-label="공연 상세">
+  <div class="curtain-sheet">
+    <div class="curtain-bar">
+      <div class="wrap curtain-bar-inner">
+        <span>무대 · PROGRAM</span>
+        <button class="curtain-close" id="curtain-close" type="button">닫기 {{ icon('close', 16) }}</button>
+      </div>
+    </div>
+    <div id="curtain-content" class="curtain-content"></div>
+  </div>
+  <div class="curtain-veil left" aria-hidden="true">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0h100v100H0z" fill="#181611"/><path d="M9 0v100M20 0v100M32 0v100M45 0v100M57 0v100M69 0v100M81 0v100M92 0v100" stroke="#2E2A22" stroke-width="0.7" vector-effect="non-scaling-stroke"/></svg>
+  </div>
+  <div class="curtain-veil right" aria-hidden="true">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0h100v100H0z" fill="#181611"/><path d="M8 0v100M20 0v100M31 0v100M43 0v100M55 0v100M68 0v100M80 0v100M91 0v100" stroke="#2E2A22" stroke-width="0.7" vector-effect="non-scaling-stroke"/></svg>
+  </div>
+</div>
+{% endif %}
+{% block after_footer %}{% endblock %}
+<script src="/static/app.js" defer></script>
+</body>
+</html>

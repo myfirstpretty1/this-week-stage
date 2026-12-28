@@ -1,0 +1,17 @@
+{"at": "2026-12-28T22:04:29+09:00", "source": "genrank", "path": "/runs", "status": 200, "quota_remaining": "988", "month_remaining": "9988"}
+{"at": "2026-12-28T22:04:29+09:00", "source": "genrank", "path": "/categories/events-entertainment/questions", "status": 200, "quota_remaining": "987", "month_remaining": "9987"}
+{"at": "2026-12-28T22:04:30+09:00", "source": "genrank", "path": "/categories/events-cultural/questions", "status": 200, "quota_remaining": "986", "month_remaining": "9986"}
+{"at": "2026-12-28T22:04:30+09:00", "source": "genrank", "path": "/questions/results", "status": 200, "quota_remaining": "980", "month_remaining": "9980"}
+{"at": "2026-12-28T22:04:31+09:00", "source": "genrank", "path": "/questions/entertainment-best-general-5/history", "status": 200, "quota_remaining": "979", "month_remaining": "9979"}
+{"at": "2026-12-28T22:04:31+09:00", "source": "genrank", "path": "/questions/entertainment-best-general-7/history", "status": 200, "quota_remaining": "978", "month_remaining": "9978"}
+{"at": "2026-12-28T22:04:32+09:00", "source": "genrank", "path": "/questions/entertainment-best-general-9/history", "status": 200, "quota_remaining": "977", "month_remaining": "9977"}
+{"at": "2026-12-28T22:04:32+09:00", "source": "genrank", "path": "/questions/entertainment-best-general-4/history", "status": 200, "quota_remaining": "976", "month_remaining": "9976"}
+{"at": "2026-12-28T22:04:32+09:00", "source": "genrank", "path": "/questions/cultural-best-general-5/history", "status": 200, "quota_remaining": "975", "month_remaining": "9975"}
+{"at": "2026-12-28T22:04:33+09:00", "source": "genrank", "path": "/questions/cultural-best-general/history", "status": 200, "quota_remaining": "974", "month_remaining": "9974"}
+{"at": "2026-12-28T22:04:33+09:00", "source": "genrank", "path": "/categories/events-entertainment/rankings", "status": 200, "quota_remaining": "973", "month_remaining": "9973"}
+{"at": "2026-12-28T22:04:34+09:00", "source": "genrank", "path": "/categories/events-entertainment/matrix", "status": 200, "quota_remaining": "972", "month_remaining": "9972"}
+{"at": "2026-12-28T22:04:34+09:00", "source": "genrank", "path": "/categories/events-cultural/rankings", "status": 200, "quota_remaining": "971", "month_remaining": "9971"}
+{"at": "2026-12-28T22:04:35+09:00", "source": "genrank", "path": "/categories/events-cultural/matrix", "status": 200, "quota_remaining": "970", "month_remaining": "9970"}
+{"at": "2026-12-28T22:16:05+09:00", "source": "kopis", "path": "/pblprfr", "status": "ok", "note": "stdate=20261221 eddate=20270211"}
+{"at": "2026-12-28T22:18:33+09:00", "source": "kopis", "path": "/pblprfr", "status": "ok", "note": "stdate=20261221 eddate=20270211"}
+{"at": "2026-12-28T22:31:56+09:00", "source": "kopis", "path": "/pblprfr", "status": "ok", "note": "stdate=20261221 eddate=20270211"}

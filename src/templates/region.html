@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="show-head">
+  <div class="wrap">
+    <nav aria-label="위치">
+      <ol class="breadcrumb">
+        <li><a href="/">이번 주 무대</a></li>
+        <li><span>지역</span></li>
+        <li><span>{{ region.name }}</span></li>
+      </ol>
+    </nav>
+    <div class="show-kicker">
+      <span>지역 · {{ region.name }}</span>
+      <span class="stamp {% if s.kopis_demo %}stamp-muted{% else %}stamp-ink{% endif %}">{% if s.kopis_demo %}KOPIS 데모 일정{% else %}KOPIS 실측{% endif %}</span>
+      <span class="stamp {% if s.genrank_demo %}stamp-muted{% else %}stamp-ink{% endif %}">{% if s.genrank_demo %}GenRank 공개 스냅샷{% else %}GenRank.com API 실측{% endif %}</span>
+    </div>
+    <h1 class="show-title">{{ region.name }} — 이번 주 무대</h1>
+    <p class="show-sub">오늘({{ today_label }}) {{ region.name }}에서 AI가 이름을 올린 공연은 <b>{{ ai_perfs|length }}편</b>, KOPIS {{ '데모 ' if s.kopis_demo else '' }}일정 전체는 {{ ai_perfs|length + other_perfs|length }}편입니다.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <section style="padding-top:24px" aria-label="이번 주 날짜별 편수">
+    <p class="section-kicker">이번 주 날짜별 AI 추천 편수 ({{ region.name }})</p>
+    <div class="date-strip">
+      {% for d in date_counts %}
+      <a class="ds-cell {% if d.count %}on{% endif %} {% if d.date == s.today %}today{% endif %}" href="/date/{{ d.date }}/{{ region.slug }}/all/">
+        <span class="d">{{ d.month_day }} {{ d.weekday }}</span>
+        <span class="s">{{ d.count }}편</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if genre_counts %}
+  <section style="padding-top:26px" aria-labelledby="region-genres">
+    <p class="section-kicker" id="region-genres">오늘 {{ region.name }} 장르별</p>
+    <div class="chips" style="overflow:visible;flex-wrap:wrap;gap:4px 18px">
+      {% for g in genre_counts %}
+      <a class="chip" href="/date/{{ s.today }}/{{ region.slug }}/{{ g.slug }}/">{{ g.name }} <span class="n">{{ g.count }}편</span></a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="section" style="margin-top:30px" aria-labelledby="region-today">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">{{ today_label }} · {{ region.name }}</p>
+        <h2 class="section-title" id="region-today">오늘 {{ region.name }}에서 AI가 부른 무대</h2>
+      </div>
+      <div class="result-meta"><a href="/date/{{ s.today }}/{{ region.slug }}/all/">날짜·장르로 더 고르기 →</a></div>
+    </div>
+    {% if ai_perfs %}
+    <div class="tickets">
+      {% for perf in ai_perfs %}{{ ticket(perf, s, s.today) }}{% endfor %}
+    </div>
+    {% else %}
+    <div class="panel"><p>오늘 {{ region.name }}에는 AI가 이름을 올린 공연이 없습니다. <a href="/date/{{ s.today }}/all/all/">전국 무대 보기 →</a></p></div>
+    {% endif %}
+  </section>
+
+  {% if other_perfs %}
+  <section class="section" aria-labelledby="region-missed">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">KOPIS에는 있지만 AI 답변에는 없는</p>
+        <h2 class="section-title" id="region-missed">AI가 놓친 오늘의 {{ region.name }} <span class="muted" style="font-weight:400">{{ other_perfs|length }}편 중 {{ other_shown }}편</span></h2>
+      </div>
+    </div>
+    <ul class="plain-list">
+      {% for perf in other_perfs[:other_shown] %}{{ plain_row(perf, s, s.today) }}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if venues %}
+  <section class="section" aria-labelledby="region-venues">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">이번 주 {{ region.name }}에서 공연이 있는 공연장</p>
+        <h2 class="section-title" id="region-venues" style="font-size:1.45rem">공연장 {{ venues|length }}곳</h2>
+      </div>
+    </div>
+    <ul class="plain-list">
+      {% for v in venues %}
+      <li class="plain-row">
+        <div>
+          <p class="t"><a href="/venue/{{ v.id }}/">{{ v.name }}</a></p>
+          <p class="m">{{ v.address or region.name }}{% if v.count_ai %} · AI 추천 공연 {{ v.count_ai }}편{% endif %}</p>
+        </div>
+        <span class="r"><a href="/venue/{{ v.id }}/">공연 {{ v.count }}편 →</a></span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

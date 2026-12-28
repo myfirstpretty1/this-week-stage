@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="show-head">
+  <div class="wrap">
+    <nav aria-label="위치">
+      <ol class="breadcrumb">
+        <li><a href="/">이번 주 무대</a></li>
+        <li><span>GenRank.com 카테고리</span></li>
+        <li><span>{{ cat.name_ko }}</span></li>
+      </ol>
+    </nav>
+    <div class="show-kicker">
+      <span>GenRank.com 카테고리 · {{ cat.name_ko }}</span>
+      <span>{{ s.week }}주 ({{ s.measured_at }} 측정) · 방법론 v{{ s.methodology }}</span>
+      <span class="stamp {% if s.genrank_demo %}stamp-muted{% else %}stamp-ink{% endif %}">{% if s.genrank_demo %}공개 스냅샷{% else %}GenRank.com API 실측{% endif %}</span>
+    </div>
+    <h1 class="show-title">{{ cat.name_ko }} <span style="font-size:.5em;font-weight:600;color:var(--ink-2)">이번 주 GenRank.com 순위</span></h1>
+    <p class="show-sub">질문 {{ cat.questions_count }}개 카테고리{% if cat.brands_count %} · 브랜드 {{ cat.brands_count }}개{% endif %} · 점수는 같은 카테고리·같은 주 안에서만 비교합니다(GenRank.com) · <a href="{{ cat.genrank_url }}" target="_blank" rel="noopener">GenRank.com {{ cat.name_ko }} 페이지 {{ icon('external', 13) }}</a></p>
+  </div>
+</header>
+
+<div class="wrap">
+  <section style="padding-top:26px" aria-labelledby="cat-rank">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">출처: GenRank.com · {{ s.week }}주 · {{ cat.week_start or s.week_start }} 에디션</p>
+        <h2 class="section-title" id="cat-rank" style="font-size:1.5rem">카테고리 순위 상위 {{ cat.rankings|length }}</h2>
+      </div>
+    </div>
+    <table class="rank-table">
+      <thead><tr><th>순위</th><th>브랜드</th><th>GenRank.com 점수</th><th>지난 에디션</th></tr></thead>
+      <tbody>
+        {% for r in cat.rankings %}
+        <tr>
+          <td class="c-rank">{{ '%02d'|format(r.rank) }}</td>
+          <td class="c-name">
+            <span class="nm"><a href="https://www.genrank.com/ko-kr/e/{{ r.slug }}" target="_blank" rel="noopener">{{ r.name }} {{ icon('external', 11) }}</a></span>
+          </td>
+          <td class="c-num"><b>{{ '%.1f'|format(r.score) }}</b></td>
+          <td class="c-num">{% if r.previous_rank %}{{ r.previous_rank }}위{% else %}—{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  {% if cat.matrix and cat.matrix.rows %}
+  <section class="section" aria-labelledby="cat-matrix">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">최근 4주({{ cat.matrix.from_week }} ~ {{ cat.matrix.to_week }}) AI별 언급 횟수</p>
+        <h2 class="section-title" id="cat-matrix" style="font-size:1.4rem">어느 AI가 이 이름을 몇 번 불렀나</h2>
+      </div>
+    </div>
+    <p class="section-note">칸의 숫자는 해당 AI 답변에서 이 이름이 나온 횟수입니다(GenRank.com /categories/{{ cat.key }}/matrix). 출처: GenRank.com.</p>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>브랜드</th>
+            {% for sfc in cat.matrix.surfaces %}<th>{{ surface_label.get(sfc.model_id, sfc.name) }}</th>{% endfor %}
+            <th>합계</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in cat.matrix.rows[:12] %}
+          <tr>
+            <td><a href="https://www.genrank.com/ko-kr/e/{{ row.slug }}" target="_blank" rel="noopener">{{ row.name }}</a></td>
+            {% for cell in row.cells %}<td class="{% if not cell.mentions %}zero{% endif %}">{{ cell.mentions }}</td>{% endfor %}
+            <td><b>{{ row.total.mentions }}</b></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="section" aria-labelledby="cat-q">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">이 카테고리에 들어가는 질문</p>
+        <h2 class="section-title" id="cat-q" style="font-size:1.4rem">이번 주 질문</h2>
+      </div>
+    </div>
+    <ul class="qlist">
+      {% for q in cat_questions %}
+      <li class="qrow">
+        <span class="qrow-no">{{ '%02d'|format(loop.index) }}</span>
+        <div>
+          <p class="qrow-title"><a href="{{ q.url }}">{{ q.text }}</a></p>
+          <p class="qrow-meta">{{ q.top[0].name }} · {{ q.top[1].name }} · {{ q.top[2].name }} · AI {{ q.models_ok }}곳 · <a href="{{ q.genrank_url }}" target="_blank" rel="noopener">GenRank.com 질문 페이지</a></p>
+        </div>
+        <a class="qrow-go" href="{{ q.url }}">질문 보기 {{ icon('arrow-right', 14) }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

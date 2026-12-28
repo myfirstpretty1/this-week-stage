@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="show-head">
+  <div class="wrap">
+    <nav aria-label="위치">
+      <ol class="breadcrumb">
+        <li><a href="/">이번 주 무대</a></li>
+        <li><span>장르</span></li>
+        <li><span>{{ genre.name }}</span></li>
+      </ol>
+    </nav>
+    <div class="show-kicker">
+      <span>장르 · {{ genre.name }}</span>
+      <span class="stamp {% if s.kopis_demo %}stamp-muted{% else %}stamp-ink{% endif %}">{% if s.kopis_demo %}KOPIS 데모 일정{% else %}KOPIS 실측{% endif %}</span>
+      <span class="stamp {% if s.genrank_demo %}stamp-muted{% else %}stamp-ink{% endif %}">{% if s.genrank_demo %}GenRank 공개 스냅샷{% else %}GenRank.com API 실측{% endif %}</span>
+    </div>
+    <h1 class="show-title">{{ genre.name }} — 이번 주 무대</h1>
+    <p class="show-sub">오늘({{ today_label }}) 전국에서 AI가 이름을 올린 {{ genre.name }} 공연은 <b>{{ ai_perfs|length }}편</b>, KOPIS 등록 공연은 {{ other_perfs|length + ai_perfs|length }}편입니다.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <section style="padding-top:24px" aria-label="이번 주 날짜별 편수">
+    <p class="section-kicker">이번 주 {{ genre.name }} 날짜별 AI 추천 편수 (전국)</p>
+    <div class="date-strip">
+      {% for d in date_counts %}
+      <a class="ds-cell {% if d.count %}on{% endif %} {% if d.date == s.today %}today{% endif %}" href="/date/{{ d.date }}/all/{{ genre.slug }}/">
+        <span class="d">{{ d.month_day }} {{ d.weekday }}</span>
+        <span class="s">{{ d.count }}편</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section" style="margin-top:34px" aria-labelledby="genre-today">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">{{ today_label }} · 전국 · {{ genre.name }}</p>
+        <h2 class="section-title" id="genre-today">오늘 무대에 올라 있는 {{ genre.name }}</h2>
+      </div>
+      <div class="result-meta">
+        <a href="/date/{{ s.today }}/seoul/{{ genre.slug }}/">서울만 보기 →</a>
+      </div>
+    </div>
+    {% if ai_perfs %}
+    <div class="tickets">
+      {% for perf in ai_perfs %}{{ ticket(perf, s, s.today) }}{% endfor %}
+    </div>
+    {% else %}
+    <div class="panel"><p>오늘 전국 {{ genre.name }} 장르에는 AI가 이름을 올린 공연이 없습니다.</p></div>
+    {% endif %}
+  </section>
+
+  {% if other_perfs %}
+  <section class="section" aria-labelledby="genre-missed">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">KOPIS에는 있지만 AI 답변에는 없는</p>
+        <h2 class="section-title" id="genre-missed">AI가 놓친 오늘의 {{ genre.name }} <span class="muted" style="font-weight:400">{{ other_perfs|length }}편 중 {{ other_shown }}편</span></h2>
+      </div>
+    </div>
+    <ul class="plain-list">
+      {% for perf in other_perfs[:other_shown] %}{{ plain_row(perf, s, s.today) }}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if questions %}
+  <section class="section" aria-labelledby="genre-q">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">이 장르와 이어지는 GenRank.com 질문</p>
+        <h2 class="section-title" id="genre-q" style="font-size:1.45rem">{{ genre.name }}를 묻는 질문</h2>
+      </div>
+    </div>
+    <ul class="qlist">
+      {% for q in questions %}
+      <li class="qrow">
+        <span class="qrow-no">{{ '%02d'|format(loop.index) }}</span>
+        <div>
+          <p class="qrow-title"><a href="{{ q.url }}">{{ q.text }}</a></p>
+          <p class="qrow-meta">{{ q.top[0].name }} · {{ q.top[1].name }} · {{ q.top[2].name }} · GenRank.com {{ s.week }}주</p>
+        </div>
+        <a class="qrow-go" href="{{ q.url }}">질문 보기 {{ icon('arrow-right', 14) }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+
+# 수집 캐시·임시 파일
+.cache/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 빌드 산출물 (Vercel 등에서 buildCommand로 다시 만든다)
+dist/
+node_modules/
+
+# 로컬 도구
+.pw-tmp/
+work-tmp/

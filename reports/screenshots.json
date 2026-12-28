@@ -1,0 +1,151 @@
+{
+  "out": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots",
+  "shots": [
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/01_home_desktop_1280.png",
+      "url": "http://127.0.0.1:4173/",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/02_home_findings_desktop_1280.png",
+      "url": "http://127.0.0.1:4173/",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/03_home_questions_desktop_1280.png",
+      "url": "http://127.0.0.1:4173/",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/04_question_desktop_1280.png",
+      "url": "http://127.0.0.1:4173/q/entertainment-best-general-5/",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/05_question_ranking_desktop_1280.png",
+      "url": "http://127.0.0.1:4173/q/entertainment-best-general-5/",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/06_show_desktop_1280.png",
+      "url": "http://127.0.0.1:4173/show/PF220426/",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/07_show_ai_reason_desktop_1280.png",
+      "url": "http://127.0.0.1:4173/show/PF220426/",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/08_how_desktop_1280.png",
+      "url": "http://127.0.0.1:4173/how/",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/09_curtain_open_desktop_1280.png",
+      "url": "http://127.0.0.1:4173/show/PF220426/",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/10_home_mobile_390.png",
+      "url": "http://127.0.0.1:4173/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/11_home_tickets_mobile_390.png",
+      "url": "http://127.0.0.1:4173/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/12_home_findings_mobile_390.png",
+      "url": "http://127.0.0.1:4173/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/13_show_mobile_390.png",
+      "url": "http://127.0.0.1:4173/show/PF220426/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/14_show_ai_reason_mobile_390.png",
+      "url": "http://127.0.0.1:4173/show/PF220426/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/15_question_mobile_390.png",
+      "url": "http://127.0.0.1:4173/q/entertainment-best-general-5/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/16_question_ranking_mobile_390.png",
+      "url": "http://127.0.0.1:4173/q/entertainment-best-general-5/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/17_empty_state_mobile_390.png",
+      "url": "http://127.0.0.1:4173/date/2026-12-28/jeju/classic/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/18_curtain_open_mobile_390.png",
+      "url": "http://127.0.0.1:4173/show/PF220426/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ],
+  "first_show": "PF220426",
+  "empty_path": "/date/2026-12-28/jeju/classic/"
+}

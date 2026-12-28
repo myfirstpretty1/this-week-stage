@@ -1,0 +1,2805 @@
+{
+  "mode": "demo",
+  "provenance": "KOPIS 공연예술통합전산망 OpenAPI 응답과 같은 모양으로 만든 데모 공연 일정입니다. 실제 공연 일정·가격·예매처가 아닙니다. KOPIS_SERVICE_KEY 연결 후 scripts/fetch_data.py가 실제 응답으로 교체합니다.",
+  "snapshot_at": "2026-12-28T21:40:00+09:00",
+  "today": "2026-12-28",
+  "performances": [
+    {
+      "id": "PF260001",
+      "name": "레베카",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-11-20",
+      "end": "2027-02-28",
+      "venue_id": "V01",
+      "venue_name": "블루스퀘어 신한카드홀",
+      "region": "seoul",
+      "district": "용산구",
+      "age": "만 14세 이상",
+      "runtime_min": 170,
+      "price_from": 60000,
+      "price_text": "VIP석 160,000원 · R석 140,000원 · S석 100,000원 · A석 60,000원",
+      "times": "화~금 19:30 · 토 14:00, 19:00 · 일 14:00 (월 공연 없음)",
+      "cast": "옥주현, 신영숙, 김건하, 이지혜",
+      "crew": "원작 다프네 뒤 모리에 · 작곡 실베스터 르베이 · 연출 김지호",
+      "story": "몬테크리스토 백작의 저택에서 벌어지는 비밀. 막시밀리안과의 약혼을 앞둔 '나'는 죽은 줄 알았던 레베카의 그림자와 마주한다.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EB%A0%88%EB%B2%A0%EC%B9%B4"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EB%A0%88%EB%B2%A0%EC%B9%B4"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EB%A0%88%EB%B2%A0%EC%B9%B4"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260002",
+      "name": "시카고",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-05",
+      "end": "2027-03-01",
+      "venue_id": "V02",
+      "venue_name": "디큐브 링크아트센터",
+      "region": "seoul",
+      "district": "구로구",
+      "age": "만 14세 이상",
+      "runtime_min": 135,
+      "price_from": 70000,
+      "price_text": "R석 140,000원 · S석 110,000원 · A석 70,000원",
+      "times": "화~금 19:30 · 토 15:00, 19:30 · 일 15:00 (월 공연 없음)",
+      "cast": "김연지, 아이비, 정선아, 신성록",
+      "crew": "작곡 존 캔더 · 작사 프레드 엡 · 안무 밥 포시",
+      "story": "재즈 시대의 시카고. 살인죄로 수감된 록시 하트가 변호사 빌리 플린의 손을 잡고 세기의 스타로 거듭나는 이야기.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%8B%9C%EC%B9%B4%EA%B3%A0"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%8B%9C%EC%B9%B4%EA%B3%A0"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%8B%9C%EC%B9%B4%EA%B3%A0"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260003",
+      "name": "스위니토드 10주년",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-11-28",
+      "end": "2027-02-15",
+      "venue_id": "V03",
+      "venue_name": "광림아트센터 BBCH홀",
+      "region": "seoul",
+      "district": "강남구",
+      "age": "만 14세 이상",
+      "runtime_min": 160,
+      "price_from": 80000,
+      "price_text": "VIP석 170,000원 · R석 130,000원 · S석 100,000원 · A석 80,000원",
+      "times": "화~일 19:30 · 수, 토, 일 14:30 (월 공연 없음)",
+      "cast": "조승우, 전미도, 김수하, 이규형",
+      "crew": "작곡·작사 스티븐 손드하임 · 연출 이성열",
+      "story": "런던 플릿 스트리트의 이발사 스위니 토드. 억울하게 잃은 가족을 되찾으려는 복수가 광기로 번져 간다.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%8A%A4%EC%9C%84%EB%8B%88%ED%86%A0%EB%93%9C%2010%EC%A3%BC%EB%85%84"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%8A%A4%EC%9C%84%EB%8B%88%ED%86%A0%EB%93%9C%2010%EC%A3%BC%EB%85%84"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%8A%A4%EC%9C%84%EB%8B%88%ED%86%A0%EB%93%9C%2010%EC%A3%BC%EB%85%84"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260004",
+      "name": "오페라의 유령",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-10",
+      "end": "2027-03-29",
+      "venue_id": "V04",
+      "venue_name": "샤롯데씨어터",
+      "region": "seoul",
+      "district": "송파구",
+      "age": "만 14세 이상",
+      "runtime_min": 150,
+      "price_from": 80000,
+      "price_text": "VIP석 180,000원 · R석 140,000원 · S석 110,000원 · A석 80,000원",
+      "times": "화~금 19:30 · 토, 일 14:30, 19:00 (월 공연 없음)",
+      "cast": "황건하, 손준호, 김영주, 서지수",
+      "crew": "작곡 앤드루 로이드 웨버 · 연출 해럴드 프린스",
+      "story": "파리 오페라 극장의 지하에 숨어 사는 '유령'과 소프라노 크리스틴. 사랑과 집착이 무대 위에서 겹쳐진다.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%98%A4%ED%8E%98%EB%9D%BC%EC%9D%98%20%EC%9C%A0%EB%A0%B9"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%98%A4%ED%8E%98%EB%9D%BC%EC%9D%98%20%EC%9C%A0%EB%A0%B9"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%98%A4%ED%8E%98%EB%9D%BC%EC%9D%98%20%EC%9C%A0%EB%A0%B9"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260005",
+      "name": "겨울왕국",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "venue_id": "V05",
+      "venue_name": "예술의전당 오페라극장",
+      "region": "seoul",
+      "district": "서초구",
+      "age": "만 5세 이상",
+      "runtime_min": 145,
+      "price_from": 70000,
+      "price_text": "VIP석 170,000원 · R석 130,000원 · S석 100,000원 · A석 70,000원",
+      "times": "화~금 19:30 · 토, 일 14:00, 18:30 (월 공연 없음)",
+      "cast": "김소현, 박하나, 정재환, 고은성",
+      "crew": "원작 디즈니 · 작곡 크리스틴 앤더슨-로페즈 · 연출 마이클 그랜디지",
+      "story": "얼음을 다루는 힘을 가진 엘사와 언니를 찾아 나선 안나. 한국 초연 무대에서 두 자매의 여정이 펼쳐진다.",
+      "kids": true,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EA%B2%A8%EC%9A%B8%EC%99%95%EA%B5%AD"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EA%B2%A8%EC%9A%B8%EC%99%95%EA%B5%AD"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EA%B2%A8%EC%9A%B8%EC%99%95%EA%B5%AD"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260006",
+      "name": "미세스 다웃파이어",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-15",
+      "end": "2027-03-08",
+      "venue_id": "V06",
+      "venue_name": "홍익대 대학로 아트센터 대극장",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 12세 이상",
+      "runtime_min": 155,
+      "price_from": 60000,
+      "price_text": "VIP석 150,000원 · R석 120,000원 · S석 90,000원 · A석 60,000원",
+      "times": "화~금 19:30 · 토, 일 15:00, 19:00 (월 공연 없음)",
+      "cast": "이정화, 정상훈, 김하은, 박준휘",
+      "crew": "작곡 헨리 크리거 · 연출 김태형",
+      "story": "이혼남 다니엘의 집에 가사도우미로 들어온 미세스 다웃파이어. 그가 만드는 최고의 변신은 가족을 다시 부른다.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EB%AF%B8%EC%84%B8%EC%8A%A4%20%EB%8B%A4%EC%9B%83%ED%8C%8C%EC%9D%B4%EC%96%B4"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EB%AF%B8%EC%84%B8%EC%8A%A4%20%EB%8B%A4%EC%9B%83%ED%8C%8C%EC%9D%B4%EC%96%B4"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EB%AF%B8%EC%84%B8%EC%8A%A4%20%EB%8B%A4%EC%9B%83%ED%8C%8C%EC%9D%B4%EC%96%B4"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260007",
+      "name": "식스 더 뮤지컬",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-20",
+      "end": "2027-01-04",
+      "venue_id": "V07",
+      "venue_name": "LG아트센터 서울",
+      "region": "seoul",
+      "district": "강서구",
+      "age": "만 12세 이상",
+      "runtime_min": 80,
+      "price_from": 65000,
+      "price_text": "R석 130,000원 · S석 100,000원 · A석 65,000원",
+      "times": "화~금 20:00 · 토, 일 15:00, 19:00 (월 공연 없음)",
+      "cast": "조현영, 설인아, 김지우, 이아진",
+      "crew": "작곡·작사 토비 마런트 루시 모스 · 연출 김도현",
+      "story": "헨리 8세의 여섯 왕비가 콘서트 무대에서 벌이는 80분의 아이돌 쇼. 2027년 1월 4일 폐막.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%8B%9D%EC%8A%A4%20%EB%8D%94%20%EB%AE%A4%EC%A7%80%EC%BB%AC"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%8B%9D%EC%8A%A4%20%EB%8D%94%20%EB%AE%A4%EC%A7%80%EC%BB%AC"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%8B%9D%EC%8A%A4%20%EB%8D%94%20%EB%AE%A4%EC%A7%80%EC%BB%AC"
+        }
+      ],
+      "note": "2027-01-04 폐막",
+      "demo": true
+    },
+    {
+      "id": "PF260008",
+      "name": "A Christmas Carol",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-18",
+      "end": "2026-12-31",
+      "venue_id": "V08",
+      "venue_name": "세종문화회관 대극장",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 7세 이상",
+      "runtime_min": 130,
+      "price_from": 55000,
+      "price_text": "VIP석 140,000원 · R석 110,000원 · S석 80,000원 · A석 55,000원",
+      "times": "화~일 19:30 · 토, 일 14:00 (월 공연 없음)",
+      "cast": "김승대, 이지훈, 최정원, 김태한",
+      "crew": "원작 찰스 디킨스 · 음악 크리스토퍼 나이트 · 연출 김민정",
+      "story": "크리스마스 이브의 런던. 구두쇠 스크루지가 과거·현재·미래의 유령을 만나 하룻밤 사이에 바뀌는 이야기.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=A%20Christmas%20Carol"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=A%20Christmas%20Carol"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=A%20Christmas%20Carol"
+        }
+      ],
+      "note": "2026-12-31 폐막",
+      "demo": true
+    },
+    {
+      "id": "PF260009",
+      "name": "해밀턴",
+      "genre": "musical",
+      "prfstate": "01",
+      "start": "2027-01-01",
+      "end": "2027-04-12",
+      "venue_id": "V09",
+      "venue_name": "충무아트센터 대극장",
+      "region": "seoul",
+      "district": "중구",
+      "age": "만 12세 이상",
+      "runtime_min": 170,
+      "price_from": 90000,
+      "price_text": "VIP석 200,000원 · R석 160,000원 · S석 120,000원 · A석 90,000원",
+      "times": "화~금 19:30 · 토, 일 14:00, 19:00 (월 공연 없음)",
+      "cast": "다니엘, 김도현, 유리아, 이한별",
+      "crew": "작사·작곡·원작 린-마누엘 미란다 · 연출 토마스 카일",
+      "story": "미국 건국의 아버지 알렉산더 해밀턴의 삶을 힙합과 R&B로 그린 뮤지컬. 2027년 1월 1일 개막.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%ED%95%B4%EB%B0%80%ED%84%B4"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%ED%95%B4%EB%B0%80%ED%84%B4"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%ED%95%B4%EB%B0%80%ED%84%B4"
+        }
+      ],
+      "note": "2027-01-01 개막",
+      "demo": true
+    },
+    {
+      "id": "PF260010",
+      "name": "오페라의 유령 40주년 스페셜 시즌",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-23",
+      "end": "2027-01-11",
+      "venue_id": "V10",
+      "venue_name": "예술의전당 CJ 토월극장",
+      "region": "seoul",
+      "district": "서초구",
+      "age": "만 14세 이상",
+      "runtime_min": 150,
+      "price_from": 80000,
+      "price_text": "VIP석 190,000원 · R석 150,000원 · S석 120,000원 · A석 80,000원",
+      "times": "화~금 19:30 · 토, 일 14:00, 18:30 (월 공연 없음)",
+      "cast": "한지상, 윤영석, 이지수, 김주현",
+      "crew": "작곡 앤드루 로이드 웨버 · 40주년 기념 스페셜 프로덕션",
+      "story": "1986년 초연 이후 40년을 이어 온 작품의 기념 시즌. 오리지널 넘버와 오케스트레이션으로 무대에 오른다.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%98%A4%ED%8E%98%EB%9D%BC%EC%9D%98%20%EC%9C%A0%EB%A0%B9%2040%EC%A3%BC%EB%85%84%20%EC%8A%A4%ED%8E%98%EC%85%9C%20%EC%8B%9C%EC%A6%8C"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%98%A4%ED%8E%98%EB%9D%BC%EC%9D%98%20%EC%9C%A0%EB%A0%B9%2040%EC%A3%BC%EB%85%84%20%EC%8A%A4%ED%8E%98%EC%85%9C%20%EC%8B%9C%EC%A6%8C"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%98%A4%ED%8E%98%EB%9D%BC%EC%9D%98%20%EC%9C%A0%EB%A0%B9%2040%EC%A3%BC%EB%85%84%20%EC%8A%A4%ED%8E%98%EC%85%9C%20%EC%8B%9C%EC%A6%8C"
+        }
+      ],
+      "note": "2027-01-11 폐막",
+      "demo": true
+    },
+    {
+      "id": "PF260011",
+      "name": "빨래",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "venue_id": "V24",
+      "venue_name": "대학로 예술마당 1관",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 12세 이상",
+      "runtime_min": 100,
+      "price_from": 45000,
+      "price_text": "R석 90,000원 · S석 70,000원 · A석 45,000원",
+      "times": "화~금 19:30 · 토 15:00, 19:00 · 일 15:00 (월 공연 없음)",
+      "cast": "이은영, 박선희, 김다은, 정민규",
+      "crew": "원작 강풀 · 작곡 민찬홍 · 연출 추정화",
+      "story": "서울 변두리 세탁소를 무대로 서울로 올라온 여자와 그 곁의 사람들이 서로의 삶을 빤 빨래처럼 보듬는 이야기.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EB%B9%A8%EB%9E%98"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EB%B9%A8%EB%9E%98"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EB%B9%A8%EB%9E%98"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260012",
+      "name": "두 도시 이야기",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-05",
+      "end": "2027-01-25",
+      "venue_id": "V51",
+      "venue_name": "예술의전당 자유소극장",
+      "region": "seoul",
+      "district": "서초구",
+      "age": "만 12세 이상",
+      "runtime_min": 140,
+      "price_from": 60000,
+      "price_text": "R석 120,000원 · S석 90,000원 · A석 60,000원",
+      "times": "화~금 19:30 · 토, 일 15:00 (월 공연 없음)",
+      "cast": "윤영석, 김소향, 조휘, 이지혜",
+      "crew": "원작 찰스 디킨스 · 연출 김동연",
+      "story": "혁명 직전의 런던과 파리. 두 도시를 오가는 사랑과 희생, 그리고 다시 일어서는 사람들의 노래.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EB%91%90%20%EB%8F%84%EC%8B%9C%20%EC%9D%B4%EC%95%BC%EA%B8%B0"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EB%91%90%20%EB%8F%84%EC%8B%9C%20%EC%9D%B4%EC%95%BC%EA%B8%B0"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EB%91%90%20%EB%8F%84%EC%8B%9C%20%EC%9D%B4%EC%95%BC%EA%B8%B0"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260013",
+      "name": "렛미플라이",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-01",
+      "end": "2027-02-15",
+      "venue_id": "V52",
+      "venue_name": "대학로 유니플렉스 2관",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 12세 이상",
+      "runtime_min": 110,
+      "price_from": 55000,
+      "price_text": "R석 110,000원 · S석 80,000원 · A석 55,000원",
+      "times": "화~금 20:00 · 토, 일 15:00, 18:00 (월 공연 없음)",
+      "cast": "박한근, 정재희, 김리현, 이준호",
+      "crew": "작곡·작사 이정아 · 연출 박지혜",
+      "story": "매년 같은 언덕에 오르는 친구들. 세상에 지친 마음을 다시 하늘로 날려 보내는 법을 찾는 이야기.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EB%A0%9B%EB%AF%B8%ED%94%8C%EB%9D%BC%EC%9D%B4"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EB%A0%9B%EB%AF%B8%ED%94%8C%EB%9D%BC%EC%9D%B4"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EB%A0%9B%EB%AF%B8%ED%94%8C%EB%9D%BC%EC%9D%B4"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260014",
+      "name": "여신님이 보고 계셔",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-11-01",
+      "end": "2027-02-28",
+      "venue_id": "V53",
+      "venue_name": "대학로 아트원씨어터 1관",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 15세 이상",
+      "runtime_min": 120,
+      "price_from": 60000,
+      "price_text": "VIP석 130,000원 · R석 100,000원 · S석 80,000원 · A석 60,000원",
+      "times": "화~금 19:30 · 토, 일 14:00, 18:30 (월 공연 없음)",
+      "cast": "고은성, 김수연, 강상준, 이하람",
+      "crew": "작곡·작사 권호경 · 연출 신은경",
+      "story": "남과 북의 경계에 있는 마을. 남한 장교와 여신의 망령이 얽히며 벌어지는 따뜻한 코미디.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%97%AC%EC%8B%A0%EB%8B%98%EC%9D%B4%20%EB%B3%B4%EA%B3%A0%20%EA%B3%84%EC%85%94"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%97%AC%EC%8B%A0%EB%8B%98%EC%9D%B4%20%EB%B3%B4%EA%B3%A0%20%EA%B3%84%EC%85%94"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%97%AC%EC%8B%A0%EB%8B%98%EC%9D%B4%20%EB%B3%B4%EA%B3%A0%20%EA%B3%84%EC%85%94"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260015",
+      "name": "넌센스",
+      "genre": "play",
+      "prfstate": "02",
+      "start": "2026-01-01",
+      "end": "2027-12-31",
+      "venue_id": "V54",
+      "venue_name": "대학로 소극장 컬투홀",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 14세 이상",
+      "runtime_min": 90,
+      "price_from": 30000,
+      "price_text": "전석 30,000원",
+      "times": "화~금 19:30 · 토 15:00, 18:00 · 일 15:00 (월 공연 없음)",
+      "cast": "김재혁, 이정민, 박용수, 최다혜",
+      "crew": "연출 전성희",
+      "story": "수녀원에 찾아온 새 수녀와 수도사를 둘러싸고 벌어지는 90분간의 소동극. 장기 공연 중이다.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EB%84%8C%EC%84%BC%EC%8A%A4"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EB%84%8C%EC%84%BC%EC%8A%A4"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EB%84%8C%EC%84%BC%EC%8A%A4"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260016",
+      "name": "죽여주는 이야기",
+      "genre": "play",
+      "prfstate": "02",
+      "start": "2026-10-01",
+      "end": "2027-03-31",
+      "venue_id": "V11",
+      "venue_name": "대학로 동양예술극장 1관",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 14세 이상",
+      "runtime_min": 100,
+      "price_from": 40000,
+      "price_text": "R석 60,000원 · S석 45,000원 · A석 40,000원",
+      "times": "화~금 20:00 · 토 15:00, 18:00 · 일 15:00 (월 공연 없음)",
+      "cast": "정성일, 이승훈, 김도영, 박세진",
+      "crew": "작 김민정 · 연출 이지현",
+      "story": "폐업을 앞둔 작은 식당에 마지막 손님이 찾아온다. 서로가 감추고 싶은 이야기가 저녁상 위에 오르며 시작되는 심리 스릴러.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%A3%BD%EC%97%AC%EC%A3%BC%EB%8A%94%20%EC%9D%B4%EC%95%BC%EA%B8%B0"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%A3%BD%EC%97%AC%EC%A3%BC%EB%8A%94%20%EC%9D%B4%EC%95%BC%EA%B8%B0"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%A3%BD%EC%97%AC%EC%A3%BC%EB%8A%94%20%EC%9D%B4%EC%95%BC%EA%B8%B0"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260017",
+      "name": "죽여주는 이야기 - 대구",
+      "genre": "play",
+      "prfstate": "02",
+      "start": "2026-12-19",
+      "end": "2027-01-03",
+      "venue_id": "V40",
+      "venue_name": "대구문화예술회관 팔공홀",
+      "region": "daegu",
+      "district": "달서구",
+      "age": "만 14세 이상",
+      "runtime_min": 100,
+      "price_from": 35000,
+      "price_text": "R석 50,000원 · S석 35,000원",
+      "times": "수~일 19:30 · 토, 일 15:00 (월, 화 공연 없음)",
+      "cast": "대구 캐스팅",
+      "crew": "작 김민정 · 연출 이지현",
+      "story": "서울 공연으로 이름을 알린 작품의 대구 순회 공연. 2027년 1월 3일까지.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%A3%BD%EC%97%AC%EC%A3%BC%EB%8A%94%20%EC%9D%B4%EC%95%BC%EA%B8%B0%20-%20%EB%8C%80%EA%B5%AC"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%A3%BD%EC%97%AC%EC%A3%BC%EB%8A%94%20%EC%9D%B4%EC%95%BC%EA%B8%B0%20-%20%EB%8C%80%EA%B5%AC"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%A3%BD%EC%97%AC%EC%A3%BC%EB%8A%94%20%EC%9D%B4%EC%95%BC%EA%B8%B0%20-%20%EB%8C%80%EA%B5%AC"
+        }
+      ],
+      "note": "2027-01-03 폐막",
+      "demo": true
+    },
+    {
+      "id": "PF260018",
+      "name": "쉬어매드니스",
+      "genre": "play",
+      "prfstate": "02",
+      "start": "2026-08-01",
+      "end": "2027-04-30",
+      "venue_id": "V12",
+      "venue_name": "대학로 마당세실극장",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 13세 이상",
+      "runtime_min": 100,
+      "price_from": 35000,
+      "price_text": "R석 50,000원 · S석 35,000원",
+      "times": "화~금 19:30 · 토 15:00, 18:00 · 일 15:00 (월 공연 없음)",
+      "cast": "김선빈, 이서준, 한민지, 오세훈",
+      "crew": "작 사무엘 셸던 · 연출 박정민",
+      "story": "상속 재산을 둘러싸고 모인 배우 지망생들과 매니저. 오래된 저택에서 벌어지는 소동과 반전의 코미디.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%89%AC%EC%96%B4%EB%A7%A4%EB%93%9C%EB%8B%88%EC%8A%A4"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%89%AC%EC%96%B4%EB%A7%A4%EB%93%9C%EB%8B%88%EC%8A%A4"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%89%AC%EC%96%B4%EB%A7%A4%EB%93%9C%EB%8B%88%EC%8A%A4"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260019",
+      "name": "한뼘사이",
+      "genre": "play",
+      "prfstate": "02",
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "venue_id": "V13",
+      "venue_name": "대학로 커튼아트홀 2관",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 12세 이상",
+      "runtime_min": 95,
+      "price_from": 40000,
+      "price_text": "R석 55,000원 · S석 40,000원",
+      "times": "화~금 19:30 · 토 15:00, 18:00 · 일 15:00 (월 공연 없음)",
+      "cast": "이지안, 문세윤, 김하늘, 정우진",
+      "crew": "연출 최선호",
+      "story": "한 뼘 거리의 두 집. 벽 너머로 들리는 소리 때문에 엇갈리는 두 사람의 생활 감정 코미디.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%ED%95%9C%EB%BC%98%EC%82%AC%EC%9D%B4"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%ED%95%9C%EB%BC%98%EC%82%AC%EC%9D%B4"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%ED%95%9C%EB%BC%98%EC%82%AC%EC%9D%B4"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260020",
+      "name": "2호선 세입자",
+      "genre": "play",
+      "prfstate": "02",
+      "start": "2026-12-10",
+      "end": "2027-01-15",
+      "venue_id": "V14",
+      "venue_name": "대학로 소극장 혜화당",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 14세 이상",
+      "runtime_min": 90,
+      "price_from": 35000,
+      "price_text": "전석 35,000원",
+      "times": "화~금 20:00 · 토, 일 15:00, 18:00 (월 공연 없음)",
+      "cast": "박재민, 김지원, 오다경, 이재훈",
+      "crew": "연출 김태윤",
+      "story": "지하철 2호선 막차. 같은 칸에 남은 세 사람이 집으로 가는 길을 함께 묻는다.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=2%ED%98%B8%EC%84%A0%20%EC%84%B8%EC%9E%85%EC%9E%90"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=2%ED%98%B8%EC%84%A0%20%EC%84%B8%EC%9E%85%EC%9E%90"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=2%ED%98%B8%EC%84%A0%20%EC%84%B8%EC%9E%85%EC%9E%90"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260021",
+      "name": "오백에 삼십",
+      "genre": "play",
+      "prfstate": "02",
+      "start": "2026-12-18",
+      "end": "2027-01-10",
+      "venue_id": "V15",
+      "venue_name": "대학로 나온씨어터",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 14세 이상",
+      "runtime_min": 100,
+      "price_from": 40000,
+      "price_text": "R석 55,000원 · S석 40,000원",
+      "times": "화~금 19:30 · 토 15:00, 18:00 · 일 15:00 (월 공연 없음)",
+      "cast": "안세호, 김나영, 최진혁, 정민지",
+      "crew": "연출 윤성민",
+      "story": "월급 530만 원을 받고도 530만 원처럼 보이지 않는 도시의 청춘들. 돈과 자존심 사이에서 오가는 코미디.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%98%A4%EB%B0%B1%EC%97%90%20%EC%82%BC%EC%8B%AD"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%98%A4%EB%B0%B1%EC%97%90%20%EC%82%BC%EC%8B%AD"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%98%A4%EB%B0%B1%EC%97%90%20%EC%82%BC%EC%8B%AD"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260022",
+      "name": "히든퍼즐",
+      "genre": "play",
+      "prfstate": "02",
+      "start": "2026-12-22",
+      "end": "2027-01-06",
+      "venue_id": "V16",
+      "venue_name": "대학로 스카이씨어터",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 12세 이상",
+      "runtime_min": 85,
+      "price_from": 35000,
+      "price_text": "전석 35,000원",
+      "times": "화~금 19:30 · 토, 일 15:00 (월 공연 없음)",
+      "cast": "김태리, 이현우, 박소민, 전지혁",
+      "crew": "연출 김도윤",
+      "story": "잠긴 방 안에 남은 퍼즐 조각과 세 사람. 시간 안에 문을 열어야 하는 추리 스릴러.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%ED%9E%88%EB%93%A0%ED%8D%BC%EC%A6%90"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%ED%9E%88%EB%93%A0%ED%8D%BC%EC%A6%90"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%ED%9E%88%EB%93%A0%ED%8D%BC%EC%A6%90"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260023",
+      "name": "행오버",
+      "genre": "play",
+      "prfstate": "02",
+      "start": "2026-12-24",
+      "end": "2027-01-15",
+      "venue_id": "V17",
+      "venue_name": "대학로 컬쳐씨어터",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 15세 이상",
+      "runtime_min": 95,
+      "price_from": 40000,
+      "price_text": "전석 40,000원",
+      "times": "화~금 20:00 · 토, 일 15:00, 18:00 (월 공연 없음)",
+      "cast": "장동혁, 윤채경, 배유빈, 김현성",
+      "crew": "연출 신재원",
+      "story": "결혼식 전날 밤, 눈을 뜨니 호텔 방이 엉망이다. 친구 셋은 잃어버린 기억을 찾기 위해 거리를 뛴다.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%ED%96%89%EC%98%A4%EB%B2%84"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%ED%96%89%EC%98%A4%EB%B2%84"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%ED%96%89%EC%98%A4%EB%B2%84"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260025",
+      "name": "꽃의 비밀",
+      "genre": "play",
+      "prfstate": "02",
+      "start": "2026-12-15",
+      "end": "2027-01-07",
+      "venue_id": "V19",
+      "venue_name": "대학로 아침풍경",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 13세 이상",
+      "runtime_min": 90,
+      "price_from": 38000,
+      "price_text": "R석 50,000원 · S석 38,000원",
+      "times": "화~금 19:30 · 토, 일 15:00 (월 공연 없음)",
+      "cast": "정소민, 김강민, 이하은, 박준형",
+      "crew": "연출 한지우",
+      "story": "매일 아침 꽃 한 송이가 배달되는 집. 꽃에 담긴 쪽지가 가족의 잊힌 비밀을 하나씩 드러낸다.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EA%BD%83%EC%9D%98%20%EB%B9%84%EB%B0%80"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EA%BD%83%EC%9D%98%20%EB%B9%84%EB%B0%80"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EA%BD%83%EC%9D%98%20%EB%B9%84%EB%B0%80"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260026",
+      "name": "라면",
+      "genre": "play",
+      "prfstate": "02",
+      "start": "2026-12-26",
+      "end": "2027-01-11",
+      "venue_id": "V20",
+      "venue_name": "대학로 푸른달빛씨어터",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 12세 이상",
+      "runtime_min": 100,
+      "price_from": 40000,
+      "price_text": "전석 40,000원",
+      "times": "화~금 19:30 · 토, 일 15:00, 18:00 (월 공연 없음)",
+      "cast": "이규한, 최윤영, 김지민, 홍승언",
+      "crew": "연출 오진호",
+      "story": "자취방에서 끓인 라면 한 냄비. 서로 다른 사정을 가진 두 사람이 같은 냄비를 나눠 먹는 밤 이야기.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EB%9D%BC%EB%A9%B4"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EB%9D%BC%EB%A9%B4"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EB%9D%BC%EB%A9%B4"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260027",
+      "name": "라이어",
+      "genre": "play",
+      "prfstate": "02",
+      "start": "2026-12-20",
+      "end": "2027-01-15",
+      "venue_id": "V65",
+      "venue_name": "수원 청년타운 나래 소극장",
+      "region": "gyeonggi",
+      "district": "수원시",
+      "age": "만 15세 이상",
+      "runtime_min": 110,
+      "price_from": 35000,
+      "price_text": "R석 45,000원 · S석 35,000원",
+      "times": "수~일 19:30 · 토, 일 15:00 (월, 화 공연 없음)",
+      "cast": "경기 캐스팅",
+      "crew": "원작 레이 쿠니 · 연출 박성호",
+      "story": "아내와 정부, 그리고 기억상실. 거짓말이 거짓말을 낳는 오래된 코미디의 수원 공연.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EB%9D%BC%EC%9D%B4%EC%96%B4"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EB%9D%BC%EC%9D%B4%EC%96%B4"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EB%9D%BC%EC%9D%B4%EC%96%B4"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260028",
+      "name": "가족뮤지컬 산타와 빈양말",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-12",
+      "end": "2026-12-31",
+      "venue_id": "V21",
+      "venue_name": "KT&G 상상아트홀",
+      "region": "seoul",
+      "district": "마포구",
+      "age": "만 24개월 이상",
+      "runtime_min": 65,
+      "price_from": 40000,
+      "price_text": "R석 60,000원 · S석 45,000원 · A석 40,000원",
+      "times": "화~일 11:00, 14:00 (월 공연 없음)",
+      "cast": "가족 캐스팅",
+      "crew": "연출 김소영 · 작곡 이하나",
+      "story": "산타가 선물을 비워 둔 빈양말 하나. 양말 속에 숨겨진 소원을 찾아 떠나는 겨울 가족 뮤지컬.",
+      "kids": true,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EA%B0%80%EC%A1%B1%EB%AE%A4%EC%A7%80%EC%BB%AC%20%EC%82%B0%ED%83%80%EC%99%80%20%EB%B9%88%EC%96%91%EB%A7%90"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EA%B0%80%EC%A1%B1%EB%AE%A4%EC%A7%80%EC%BB%AC%20%EC%82%B0%ED%83%80%EC%99%80%20%EB%B9%88%EC%96%91%EB%A7%90"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EA%B0%80%EC%A1%B1%EB%AE%A4%EC%A7%80%EC%BB%AC%20%EC%82%B0%ED%83%80%EC%99%80%20%EB%B9%88%EC%96%91%EB%A7%90"
+        }
+      ],
+      "note": "2026-12-31 폐막",
+      "demo": true
+    },
+    {
+      "id": "PF260029",
+      "name": "알사탕",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-05",
+      "end": "2027-01-18",
+      "venue_id": "V22",
+      "venue_name": "대학로 SH아트홀",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 4세 이상",
+      "runtime_min": 60,
+      "price_from": 40000,
+      "price_text": "R석 55,000원 · S석 40,000원",
+      "times": "화~일 11:00, 14:00, 16:30 (월 공연 없음)",
+      "cast": "가족 캐스팅",
+      "crew": "원작 백희나 · 연출 정은지",
+      "story": "동그란 알사탕을 먹으면 마음속 이야기가 들린다. 왕따 소년이 알사탕을 통해 친구의 마음을 듣게 되는 그림책 원작 뮤지컬.",
+      "kids": true,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%95%8C%EC%82%AC%ED%83%95"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%95%8C%EC%82%AC%ED%83%95"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%95%8C%EC%82%AC%ED%83%95"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260030",
+      "name": "호두까기 인형 - 더 비기닝",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-20",
+      "end": "2027-01-10",
+      "venue_id": "V56",
+      "venue_name": "유니버설아트센터",
+      "region": "seoul",
+      "district": "광진구",
+      "age": "만 5세 이상",
+      "runtime_min": 70,
+      "price_from": 45000,
+      "price_text": "VIP석 80,000원 · R석 60,000원 · S석 45,000원",
+      "times": "화~일 11:00, 14:00, 17:00 (월 공연 없음)",
+      "cast": "가족 캐스팅",
+      "crew": "원작 E.T.A. 호프만 · 연출 박다은",
+      "story": "크리스마스 이브, 마리 앞에 나타난 호두까기 인형. 그가 들려주는 시작의 이야기가 펼쳐진다.",
+      "kids": true,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%ED%98%B8%EB%91%90%EA%B9%8C%EA%B8%B0%20%EC%9D%B8%ED%98%95%20-%20%EB%8D%94%20%EB%B9%84%EA%B8%B0%EB%8B%9D"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%ED%98%B8%EB%91%90%EA%B9%8C%EA%B8%B0%20%EC%9D%B8%ED%98%95%20-%20%EB%8D%94%20%EB%B9%84%EA%B8%B0%EB%8B%9D"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%ED%98%B8%EB%91%90%EA%B9%8C%EA%B8%B0%20%EC%9D%B8%ED%98%95%20-%20%EB%8D%94%20%EB%B9%84%EA%B8%B0%EB%8B%9D"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260031",
+      "name": "산타클로스와 브레멘음악대",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-10",
+      "end": "2026-12-30",
+      "venue_id": "V57",
+      "venue_name": "대학로 예그린씨어터",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 3세 이상",
+      "runtime_min": 55,
+      "price_from": 35000,
+      "price_text": "R석 50,000원 · S석 35,000원",
+      "times": "화~일 10:40, 14:00 (월 공연 없음)",
+      "cast": "가족 캐스팅",
+      "crew": "연출 이한별",
+      "story": "동물들의 오케스트라 브레멘음악대가 산타클로스의 크리스마스를 찾아 나선다.",
+      "kids": true,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%82%B0%ED%83%80%ED%81%B4%EB%A1%9C%EC%8A%A4%EC%99%80%20%EB%B8%8C%EB%A0%88%EB%A9%98%EC%9D%8C%EC%95%85%EB%8C%80"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%82%B0%ED%83%80%ED%81%B4%EB%A1%9C%EC%8A%A4%EC%99%80%20%EB%B8%8C%EB%A0%88%EB%A9%98%EC%9D%8C%EC%95%85%EB%8C%80"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%82%B0%ED%83%80%ED%81%B4%EB%A1%9C%EC%8A%A4%EC%99%80%20%EB%B8%8C%EB%A0%88%EB%A9%98%EC%9D%8C%EC%95%85%EB%8C%80"
+        }
+      ],
+      "note": "2026-12-30 폐막",
+      "demo": true
+    },
+    {
+      "id": "PF260032",
+      "name": "소맥거핀 : 찰칵! 세계여행",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-19",
+      "end": "2027-01-03",
+      "venue_id": "V23",
+      "venue_name": "건국대학교 새천년관 대공연장",
+      "region": "seoul",
+      "district": "광진구",
+      "age": "전체 관람가",
+      "runtime_min": 70,
+      "price_from": 45000,
+      "price_text": "R석 65,000원 · S석 45,000원",
+      "times": "화~일 11:00, 15:00 (월 공연 없음)",
+      "cast": "가족 캐스팅",
+      "crew": "연출 김도연",
+      "story": "카메라 한 대를 든 캐릭터들이 세계를 돌며 순간을 찰칵 담는 키즈 뮤지컬.",
+      "kids": true,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%86%8C%EB%A7%A5%EA%B1%B0%ED%95%80%20%3A%20%EC%B0%B0%EC%B9%B5%21%20%EC%84%B8%EA%B3%84%EC%97%AC%ED%96%89"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%86%8C%EB%A7%A5%EA%B1%B0%ED%95%80%20%3A%20%EC%B0%B0%EC%B9%B5%21%20%EC%84%B8%EA%B3%84%EC%97%AC%ED%96%89"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%86%8C%EB%A7%A5%EA%B1%B0%ED%95%80%20%3A%20%EC%B0%B0%EC%B9%B5%21%20%EC%84%B8%EA%B3%84%EC%97%AC%ED%96%89"
+        }
+      ],
+      "note": "2027-01-03 폐막",
+      "demo": true
+    },
+    {
+      "id": "PF260033",
+      "name": "수박 수영장",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-15",
+      "end": "2027-01-31",
+      "venue_id": "V58",
+      "venue_name": "대학로 아트포레스트 1관",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 4세 이상",
+      "runtime_min": 55,
+      "price_from": 38000,
+      "price_text": "R석 50,000원 · S석 38,000원",
+      "times": "화~일 11:00, 14:30 (월 공연 없음)",
+      "cast": "가족 캐스팅",
+      "crew": "원작 안녕달 · 연출 이주민",
+      "story": "여름 한낮의 수박 한 통이 시원한 수영장으로 변신한다. 그림책 원작의 여름 한정 무대를 겨울방학 시즌에 다시 연다.",
+      "kids": true,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%88%98%EB%B0%95%20%EC%88%98%EC%98%81%EC%9E%A5"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%88%98%EB%B0%95%20%EC%88%98%EC%98%81%EC%9E%A5"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%88%98%EB%B0%95%20%EC%88%98%EC%98%81%EC%9E%A5"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260034",
+      "name": "슈퍼거북 슈퍼토끼",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-20",
+      "end": "2027-01-05",
+      "venue_id": "V34",
+      "venue_name": "성남아트센터 오페라하우스",
+      "region": "gyeonggi",
+      "district": "성남시",
+      "age": "만 4세 이상",
+      "runtime_min": 60,
+      "price_from": 35000,
+      "price_text": "R석 50,000원 · S석 35,000원",
+      "times": "화~일 11:00, 14:00 (월 공연 없음)",
+      "cast": "가족 캐스팅",
+      "crew": "원작 유설화 · 연출 박하나",
+      "story": "달리기만 빠른 토끼와 꾸준한 거북이의 다시 쓰는 경주. 아이들의 자신감을 묻는 가족 뮤지컬.",
+      "kids": true,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%8A%88%ED%8D%BC%EA%B1%B0%EB%B6%81%20%EC%8A%88%ED%8D%BC%ED%86%A0%EB%81%BC"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%8A%88%ED%8D%BC%EA%B1%B0%EB%B6%81%20%EC%8A%88%ED%8D%BC%ED%86%A0%EB%81%BC"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%8A%88%ED%8D%BC%EA%B1%B0%EB%B6%81%20%EC%8A%88%ED%8D%BC%ED%86%A0%EB%81%BC"
+        }
+      ],
+      "note": "2027-01-05 폐막",
+      "demo": true
+    },
+    {
+      "id": "PF260035",
+      "name": "아주아주 배고픈 애벌레 쇼",
+      "genre": "musical",
+      "prfstate": "02",
+      "start": "2026-12-18",
+      "end": "2027-01-17",
+      "venue_id": "V57",
+      "venue_name": "대학로 예그린씨어터",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 3세 이상",
+      "runtime_min": 50,
+      "price_from": 40000,
+      "price_text": "R석 55,000원 · S석 40,000원",
+      "times": "화~일 10:30, 14:00 (월 공연 없음)",
+      "cast": "가족 캐스팅",
+      "crew": "원작 에릭 칼 · 연출 김소정",
+      "story": "배고픈 애벌레가 과일을 먹고 나비가 되기까지. 원작 그림책을 빛과 그림자로 옮긴 어린이 공연.",
+      "kids": true,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%95%84%EC%A3%BC%EC%95%84%EC%A3%BC%20%EB%B0%B0%EA%B3%A0%ED%94%88%20%EC%95%A0%EB%B2%8C%EB%A0%88%20%EC%87%BC"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%95%84%EC%A3%BC%EC%95%84%EC%A3%BC%20%EB%B0%B0%EA%B3%A0%ED%94%88%20%EC%95%A0%EB%B2%8C%EB%A0%88%20%EC%87%BC"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%95%84%EC%A3%BC%EC%95%84%EC%A3%BC%20%EB%B0%B0%EA%B3%A0%ED%94%88%20%EC%95%A0%EB%B2%8C%EB%A0%88%20%EC%87%BC"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260036",
+      "name": "산타와 루돌프",
+      "genre": "musical",
+      "prfstate": "03",
+      "start": "2026-12-05",
+      "end": "2026-12-27",
+      "venue_id": "V54",
+      "venue_name": "대학로 소극장 컬투홀",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "만 3세 이상",
+      "runtime_min": 50,
+      "price_from": 35000,
+      "price_text": "R석 45,000원 · S석 35,000원",
+      "times": "화~일 11:00, 14:00 (월 공연 없음)",
+      "cast": "가족 캐스팅",
+      "crew": "연출 정하늘",
+      "story": "코가 빨간 루돌프와 산타가 크리스마스를 지키기 위해 떠나는 모험.",
+      "kids": true,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%82%B0%ED%83%80%EC%99%80%20%EB%A3%A8%EB%8F%8C%ED%94%84"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%82%B0%ED%83%80%EC%99%80%20%EB%A3%A8%EB%8F%8C%ED%94%84"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%82%B0%ED%83%80%EC%99%80%20%EB%A3%A8%EB%8F%8C%ED%94%84"
+        }
+      ],
+      "note": "2026-12-27 폐막",
+      "demo": true
+    },
+    {
+      "id": "PF260037",
+      "name": "인천 펜타포트 락 페스티벌",
+      "genre": "festival",
+      "prfstate": "01",
+      "start": "2027-07-30",
+      "end": "2027-08-01",
+      "venue_id": "V31",
+      "venue_name": "송도달빛축제공원",
+      "region": "incheon",
+      "district": "연수구",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 165000,
+      "price_text": "1일권 165,000원 · 3일권 275,000원",
+      "times": "금 16:00~24:00 · 토, 일 12:00~24:00",
+      "cast": "라인업 미정 (2027년 3월 발표)",
+      "crew": "주최 인천광역시 · 주관 경기일보",
+      "story": "송도달빛축제공원에서 열리는 국내 대표 록 페스티벌. 2027년 여름 개최 예정.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%9D%B8%EC%B2%9C%20%ED%8E%9C%ED%83%80%ED%8F%AC%ED%8A%B8%20%EB%9D%BD%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%9D%B8%EC%B2%9C%20%ED%8E%9C%ED%83%80%ED%8F%AC%ED%8A%B8%20%EB%9D%BD%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        },
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%EC%9D%B8%EC%B2%9C%20%ED%8E%9C%ED%83%80%ED%8F%AC%ED%8A%B8%20%EB%9D%BD%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260038",
+      "name": "서울재즈페스티벌",
+      "genre": "festival",
+      "prfstate": "01",
+      "start": "2027-05-21",
+      "end": "2027-05-24",
+      "venue_id": "V28",
+      "venue_name": "올림픽공원 88잔디마당",
+      "region": "seoul",
+      "district": "송파구",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 220000,
+      "price_text": "1일권 220,000원 · 4일권 640,000원",
+      "times": "금~월 12:00~22:00",
+      "cast": "라인업 미정 (2027년 2월 발표)",
+      "crew": "주최 자라섬 인터내셔널",
+      "story": "올림픽공원 88잔디마당에서 열리는 봄의 재즈 페스티벌.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%84%9C%EC%9A%B8%EC%9E%AC%EC%A6%88%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%84%9C%EC%9A%B8%EC%9E%AC%EC%A6%88%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%84%9C%EC%9A%B8%EC%9E%AC%EC%A6%88%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260039",
+      "name": "월드 DJ 페스티벌",
+      "genre": "festival",
+      "prfstate": "01",
+      "start": "2027-06-05",
+      "end": "2027-06-06",
+      "venue_id": "V60",
+      "venue_name": "과천 서울랜드 일대",
+      "region": "gyeonggi",
+      "district": "과천시",
+      "age": "만 19세 이상",
+      "runtime_min": 0,
+      "price_from": 150000,
+      "price_text": "1일권 150,000원 · 2일권 250,000원",
+      "times": "토, 일 14:00~24:00",
+      "cast": "라인업 미정",
+      "crew": "주최 월드디제이페스티벌 조직위",
+      "story": "과천 서울랜드 일대에서 열리는 EDM 페스티벌.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%9B%94%EB%93%9C%20DJ%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%9B%94%EB%93%9C%20DJ%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        },
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%EC%9B%94%EB%93%9C%20DJ%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260040",
+      "name": "그랜드 민트 페스티벌",
+      "genre": "festival",
+      "prfstate": "01",
+      "start": "2027-10-16",
+      "end": "2027-10-18",
+      "venue_id": "V28",
+      "venue_name": "올림픽공원 88잔디마당",
+      "region": "seoul",
+      "district": "송파구",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 200000,
+      "price_text": "1일권 200,000원 · 3일권 550,000원",
+      "times": "토~월 12:00~22:00",
+      "cast": "라인업 미정",
+      "crew": "주최 민트페이퍼",
+      "story": "가을 올림픽공원에서 열리는 밴드 중심 야외 음악 축제.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EA%B7%B8%EB%9E%9C%EB%93%9C%20%EB%AF%BC%ED%8A%B8%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EA%B7%B8%EB%9E%9C%EB%93%9C%20%EB%AF%BC%ED%8A%B8%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EA%B7%B8%EB%9E%9C%EB%93%9C%20%EB%AF%BC%ED%8A%B8%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260041",
+      "name": "랩비트 2027",
+      "genre": "festival",
+      "prfstate": "01",
+      "start": "2027-05-01",
+      "end": "2027-05-02",
+      "venue_id": "V29",
+      "venue_name": "난지한강공원",
+      "region": "seoul",
+      "district": "마포구",
+      "age": "만 19세 이상",
+      "runtime_min": 0,
+      "price_from": 198000,
+      "price_text": "1일권 198,000원 · 2일권 352,000원",
+      "times": "토, 일 12:00~23:00",
+      "cast": "라인업 미정 (1차 라인업 2026-12 공개)",
+      "crew": "주최 무브먼트",
+      "story": "난지한강공원에서 열리는 힙합 페스티벌. 2027년 5월 개막 예정.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EB%9E%A9%EB%B9%84%ED%8A%B8%202027"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EB%9E%A9%EB%B9%84%ED%8A%B8%202027"
+        },
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%EB%9E%A9%EB%B9%84%ED%8A%B8%202027"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260042",
+      "name": "DMZ 피스트레인 뮤직 페스티벌",
+      "genre": "festival",
+      "prfstate": "01",
+      "start": "2027-06-12",
+      "end": "2027-06-13",
+      "venue_id": "V48",
+      "venue_name": "철원 고석정 일대",
+      "region": "gangwon",
+      "district": "철원군",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 165000,
+      "price_text": "1일권 165,000원 · 2일권 290,000원",
+      "times": "토, 일 12:00~23:00",
+      "cast": "라인업 미정",
+      "crew": "주최 DMZ 피스트레인",
+      "story": "철원 고석정 일대에서 열리는 국내 대표 록 축제.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=DMZ%20%ED%94%BC%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EB%AE%A4%EC%A7%81%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=DMZ%20%ED%94%BC%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EB%AE%A4%EC%A7%81%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        },
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=DMZ%20%ED%94%BC%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EB%AE%A4%EC%A7%81%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260043",
+      "name": "부산국제록페스티벌",
+      "genre": "festival",
+      "prfstate": "01",
+      "start": "2027-10-02",
+      "end": "2027-10-04",
+      "venue_id": "V67",
+      "venue_name": "삼락생태공원",
+      "region": "busan",
+      "district": "사상구",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 180000,
+      "price_text": "1일권 180,000원 · 3일권 330,000원",
+      "times": "토~월 12:00~23:00",
+      "cast": "라인업 미정",
+      "crew": "주최 부산광역시 · 사상구",
+      "story": "삼락생태공원에서 열리는 국내 최장수 록 페스티벌.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EB%B6%80%EC%82%B0%EA%B5%AD%EC%A0%9C%EB%A1%9D%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EB%B6%80%EC%82%B0%EA%B5%AD%EC%A0%9C%EB%A1%9D%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EB%B6%80%EC%82%B0%EA%B5%AD%EC%A0%9C%EB%A1%9D%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260044",
+      "name": "뷰티풀 민트 라이프",
+      "genre": "festival",
+      "prfstate": "01",
+      "start": "2027-05-08",
+      "end": "2027-05-10",
+      "venue_id": "V28",
+      "venue_name": "올림픽공원 88잔디마당",
+      "region": "seoul",
+      "district": "송파구",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 187000,
+      "price_text": "1일권 187,000원 · 3일권 495,000원",
+      "times": "토~월 12:00~22:00",
+      "cast": "라인업 미정",
+      "crew": "주최 민트페이퍼",
+      "story": "올림픽공원에서 열리는 5월의 야외 음악 축제.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EB%B7%B0%ED%8B%B0%ED%92%80%20%EB%AF%BC%ED%8A%B8%20%EB%9D%BC%EC%9D%B4%ED%94%84"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EB%B7%B0%ED%8B%B0%ED%92%80%20%EB%AF%BC%ED%8A%B8%20%EB%9D%BC%EC%9D%B4%ED%94%84"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EB%B7%B0%ED%8B%B0%ED%92%80%20%EB%AF%BC%ED%8A%B8%20%EB%9D%BC%EC%9D%B4%ED%94%84"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260045",
+      "name": "워터밤 서울",
+      "genre": "festival",
+      "prfstate": "01",
+      "start": "2027-07-24",
+      "end": "2027-07-26",
+      "venue_id": "V30",
+      "venue_name": "잠실종합운동장 주경기장",
+      "region": "seoul",
+      "district": "송파구",
+      "age": "만 19세 이상",
+      "runtime_min": 0,
+      "price_from": 165000,
+      "price_text": "1일권 165,000원 · 2일권 300,000원",
+      "times": "토~월 13:00~22:00",
+      "cast": "라인업 미정",
+      "crew": "주최 워터밤",
+      "story": "잠실종합운동장 주경기장에서 열리는 여름 물총 페스티벌.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%9B%8C%ED%84%B0%EB%B0%A4%20%EC%84%9C%EC%9A%B8"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%9B%8C%ED%84%B0%EB%B0%A4%20%EC%84%9C%EC%9A%B8"
+        },
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%EC%9B%8C%ED%84%B0%EB%B0%A4%20%EC%84%9C%EC%9A%B8"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260046",
+      "name": "화천 산천어축제",
+      "genre": "festival",
+      "prfstate": "01",
+      "start": "2027-01-09",
+      "end": "2027-02-07",
+      "venue_id": "V44",
+      "venue_name": "화천천 일대",
+      "region": "gangwon",
+      "district": "화천군",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 10000,
+      "price_text": "입장 무료 · 체험 프로그램 유료",
+      "times": "매일 09:00~18:00 (행사 일정에 따라 다름)",
+      "cast": "주최 화천군",
+      "crew": "주최 (사)나라얼",
+      "story": "얼음으로 덮인 화천천에서 산천어 낚시와 얼음 체험을 즐기는 겨울 대표 축제.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%ED%99%94%EC%B2%9C%20%EC%82%B0%EC%B2%9C%EC%96%B4%EC%B6%95%EC%A0%9C"
+        },
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%ED%99%94%EC%B2%9C%20%EC%82%B0%EC%B2%9C%EC%96%B4%EC%B6%95%EC%A0%9C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260047",
+      "name": "평창 송어축제",
+      "genre": "festival",
+      "prfstate": "02",
+      "start": "2026-12-18",
+      "end": "2027-02-07",
+      "venue_id": "V45",
+      "venue_name": "평창 오대천 일대",
+      "region": "gangwon",
+      "district": "평창군",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 10000,
+      "price_text": "입장 10,000원 · 체험권 별도",
+      "times": "매일 09:00~17:00",
+      "cast": "주최 평창군",
+      "crew": "주최 평창송어축제 연합",
+      "story": "평창 오대천에서 송어 얼음 낚시와 겨울 놀이를 즐기는 축제.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%ED%8F%89%EC%B0%BD%20%EC%86%A1%EC%96%B4%EC%B6%95%EC%A0%9C"
+        },
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%ED%8F%89%EC%B0%BD%20%EC%86%A1%EC%96%B4%EC%B6%95%EC%A0%9C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260048",
+      "name": "서울 빛초롱 축제",
+      "genre": "festival",
+      "prfstate": "02",
+      "start": "2026-12-11",
+      "end": "2027-01-03",
+      "venue_id": "V61",
+      "venue_name": "광화문광장·청계천 일대",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 0,
+      "price_text": "무료",
+      "times": "매일 17:30~22:00",
+      "cast": "조명 작가진",
+      "crew": "주최 서울특별시 · 서울관광재단",
+      "story": "광화문광장과 청계천 일대를 수놓는 겨울 빛 조명 축제. 2027년 1월 3일까지.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%EC%84%9C%EC%9A%B8%20%EB%B9%9B%EC%B4%88%EB%A1%B1%20%EC%B6%95%EC%A0%9C"
+        }
+      ],
+      "note": "2027-01-03 폐막",
+      "demo": true
+    },
+    {
+      "id": "PF260049",
+      "name": "서울윈터페스티벌",
+      "genre": "festival",
+      "prfstate": "02",
+      "start": "2026-12-11",
+      "end": "2027-01-31",
+      "venue_id": "V61",
+      "venue_name": "광화문광장·청계천 일대",
+      "region": "seoul",
+      "district": "종로구",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 0,
+      "price_text": "무료 · 프로그램별 유료",
+      "times": "매일 11:00~22:00",
+      "cast": "서울시",
+      "crew": "주최 서울특별시",
+      "story": "광화문·청계천·DDP 일대에서 펼쳐지는 서울 겨울 축제. 스케이트장과 미디어아트가 함께한다.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%EC%84%9C%EC%9A%B8%EC%9C%88%ED%84%B0%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260050",
+      "name": "태백산 눈축제",
+      "genre": "festival",
+      "prfstate": "01",
+      "start": "2027-01-22",
+      "end": "2027-01-31",
+      "venue_id": "V46",
+      "venue_name": "태백 고원체육관 일대",
+      "region": "gangwon",
+      "district": "태백시",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 0,
+      "price_text": "무료",
+      "times": "매일 09:00~18:00",
+      "cast": "주최 태백시",
+      "crew": "주최 태백시",
+      "story": "태백산 고원 일대에서 열리는 눈 조각과 겨울 산행 축제.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%ED%83%9C%EB%B0%B1%EC%82%B0%20%EB%88%88%EC%B6%95%EC%A0%9C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260051",
+      "name": "함평 겨울빛축제",
+      "genre": "festival",
+      "prfstate": "02",
+      "start": "2026-12-01",
+      "end": "2027-01-15",
+      "venue_id": "V49",
+      "venue_name": "함평 엑스포공원",
+      "region": "honam",
+      "district": "함평군",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 0,
+      "price_text": "무료",
+      "times": "매일 17:00~22:00",
+      "cast": "주최 함평군",
+      "crew": "주최 함평군",
+      "story": "함평 엑스포공원을 빛 조명으로 채우는 겨울 축제.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%ED%95%A8%ED%8F%89%20%EA%B2%A8%EC%9A%B8%EB%B9%9B%EC%B6%95%EC%A0%9C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260052",
+      "name": "가평 아침고요수목원 오색별빛정원전",
+      "genre": "festival",
+      "prfstate": "02",
+      "start": "2026-12-01",
+      "end": "2027-03-01",
+      "venue_id": "V35",
+      "venue_name": "아침고요수목원",
+      "region": "gyeonggi",
+      "district": "가평군",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 11000,
+      "price_text": "입장권 11,000원",
+      "times": "매일 17:00~21:00",
+      "cast": "주최 아침고요수목원",
+      "crew": "주최 아침고요수목원",
+      "story": "수목원 정원에 오색 조명을 밝히는 겨울 야간 조명 축제.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EA%B0%80%ED%8F%89%20%EC%95%84%EC%B9%A8%EA%B3%A0%EC%9A%94%EC%88%98%EB%AA%A9%EC%9B%90%20%EC%98%A4%EC%83%89%EB%B3%84%EB%B9%9B%EC%A0%95%EC%9B%90%EC%A0%84"
+        },
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%EA%B0%80%ED%8F%89%20%EC%95%84%EC%B9%A8%EA%B3%A0%EC%9A%94%EC%88%98%EB%AA%A9%EC%9B%90%20%EC%98%A4%EC%83%89%EB%B3%84%EB%B9%9B%EC%A0%95%EC%9B%90%EC%A0%84"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260053",
+      "name": "해운대 빛축제",
+      "genre": "festival",
+      "prfstate": "02",
+      "start": "2026-12-05",
+      "end": "2027-01-25",
+      "venue_id": "V66",
+      "venue_name": "해운대 해수욕장 일대",
+      "region": "busan",
+      "district": "해운대구",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 0,
+      "price_text": "무료",
+      "times": "매일 17:30~23:00",
+      "cast": "주최 해운대구",
+      "crew": "주최 해운대구",
+      "story": "해운대 해수욕장 백사장과 광안리 일대를 빛으로 채우는 부산의 겨울 축제.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%ED%95%B4%EC%9A%B4%EB%8C%80%20%EB%B9%9B%EC%B6%95%EC%A0%9C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260054",
+      "name": "양평 빙송어 축제",
+      "genre": "festival",
+      "prfstate": "02",
+      "start": "2026-12-20",
+      "end": "2027-02-15",
+      "venue_id": "V36",
+      "venue_name": "양평 들꽃수목원",
+      "region": "gyeonggi",
+      "district": "양평군",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 25000,
+      "price_text": "체험권 25,000원",
+      "times": "매일 09:30~17:00",
+      "cast": "주최 양평군",
+      "crew": "주최 양평 들꽃수목원",
+      "story": "양평에서 송어 얼음 낚시와 눈썰매를 즐기는 가족 겨울 축제.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%96%91%ED%8F%89%20%EB%B9%99%EC%86%A1%EC%96%B4%20%EC%B6%95%EC%A0%9C"
+        },
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%EC%96%91%ED%8F%89%20%EB%B9%99%EC%86%A1%EC%96%B4%20%EC%B6%95%EC%A0%9C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260055",
+      "name": "대관령 눈꽃축제",
+      "genre": "festival",
+      "prfstate": "01",
+      "start": "2027-01-15",
+      "end": "2027-02-07",
+      "venue_id": "V47",
+      "venue_name": "대관령 하슬라아트월드",
+      "region": "gangwon",
+      "district": "평창군",
+      "age": "전체 관람가",
+      "runtime_min": 0,
+      "price_from": 5000,
+      "price_text": "입장권 5,000원",
+      "times": "매일 09:00~17:30",
+      "cast": "주최 평창군",
+      "crew": "주최 대관령눈꽃축제위원회",
+      "story": "대관령 일대에서 눈꽃과 눈 조각을 주제로 열리는 겨울 축제.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%EB%8C%80%EA%B4%80%EB%A0%B9%20%EB%88%88%EA%BD%83%EC%B6%95%EC%A0%9C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260056",
+      "name": "성시경 연말 콘서트 '축가'",
+      "genre": "concert",
+      "prfstate": "01",
+      "start": "2026-12-29",
+      "end": "2026-12-31",
+      "venue_id": "V27",
+      "venue_name": "세종대학교 대양홀",
+      "region": "seoul",
+      "district": "광진구",
+      "age": "만 7세 이상",
+      "runtime_min": 120,
+      "price_from": 99000,
+      "price_text": "R석 143,000원 · S석 121,000원 · A석 99,000원",
+      "times": "화~목 19:30",
+      "cast": "성시경",
+      "crew": "주최 주식회사 에스엔터테인먼트",
+      "story": "한 해의 끝에 부르는 발라드. 성시경이 직접 고른 연말 밴드 세트리스트로 꾸미는 콘서트.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%84%B1%EC%8B%9C%EA%B2%BD%20%EC%97%B0%EB%A7%90%20%EC%BD%98%EC%84%9C%ED%8A%B8%20%27%EC%B6%95%EA%B0%80%27"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%84%B1%EC%8B%9C%EA%B2%BD%20%EC%97%B0%EB%A7%90%20%EC%BD%98%EC%84%9C%ED%8A%B8%20%27%EC%B6%95%EA%B0%80%27"
+        },
+        {
+          "name": "NOL 티켓",
+          "url": "https://nol.yanolja.com/ticket/search?keyword=%EC%84%B1%EC%8B%9C%EA%B2%BD%20%EC%97%B0%EB%A7%90%20%EC%BD%98%EC%84%9C%ED%8A%B8%20%27%EC%B6%95%EA%B0%80%27"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260057",
+      "name": "서울시향 송년음악회",
+      "genre": "classic",
+      "prfstate": "01",
+      "start": "2026-12-30",
+      "end": "2026-12-31",
+      "venue_id": "V26",
+      "venue_name": "예술의전당 콘서트홀",
+      "region": "seoul",
+      "district": "서초구",
+      "age": "만 7세 이상",
+      "runtime_min": 110,
+      "price_from": 30000,
+      "price_text": "R석 100,000원 · S석 60,000원 · A석 30,000원",
+      "times": "수, 목 20:00",
+      "cast": "서울시립교향악단",
+      "crew": "지휘 마티아스 핀처",
+      "story": "한 해를 닫는 서울시향의 송년 무대. 왈츠와 오페라 아리아로 채운 저녁.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EC%84%9C%EC%9A%B8%EC%8B%9C%ED%96%A5%20%EC%86%A1%EB%85%84%EC%9D%8C%EC%95%85%ED%9A%8C"
+        },
+        {
+          "name": "YES24 티켓",
+          "url": "https://ticket.yes24.com/Search?domain=1&query=%EC%84%9C%EC%9A%B8%EC%8B%9C%ED%96%A5%20%EC%86%A1%EB%85%84%EC%9D%8C%EC%95%85%ED%9A%8C"
+        },
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%EC%84%9C%EC%9A%B8%EC%8B%9C%ED%96%A5%20%EC%86%A1%EB%85%84%EC%9D%8C%EC%95%85%ED%9A%8C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260058",
+      "name": "인천시립합창단 송년음악회",
+      "genre": "classic",
+      "prfstate": "01",
+      "start": "2026-12-29",
+      "end": "2026-12-29",
+      "venue_id": "V32",
+      "venue_name": "인천문화예술회관 대공연장",
+      "region": "incheon",
+      "district": "남동구",
+      "age": "만 7세 이상",
+      "runtime_min": 100,
+      "price_from": 10000,
+      "price_text": "R석 20,000원 · S석 10,000원",
+      "times": "화 19:30",
+      "cast": "인천시립합창단",
+      "crew": "지휘 김현아",
+      "story": "인천시립합창단이 전하는 한 해의 마지막 합창.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%EC%9D%B8%EC%B2%9C%EC%8B%9C%EB%A6%BD%ED%95%A9%EC%B0%BD%EB%8B%A8%20%EC%86%A1%EB%85%84%EC%9D%8C%EC%95%85%ED%9A%8C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260059",
+      "name": "대전시향 송년음악회",
+      "genre": "classic",
+      "prfstate": "01",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "venue_id": "V42",
+      "venue_name": "대전예술의전당 아트홀",
+      "region": "daejeon",
+      "district": "서구",
+      "age": "만 7세 이상",
+      "runtime_min": 100,
+      "price_from": 10000,
+      "price_text": "R석 20,000원 · S석 10,000원",
+      "times": "목 19:30",
+      "cast": "대전시립교향악단",
+      "crew": "지휘 이승원",
+      "story": "대전시향과 함께하는 송년의 밤.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%EB%8C%80%EC%A0%84%EC%8B%9C%ED%96%A5%20%EC%86%A1%EB%85%84%EC%9D%8C%EC%95%85%ED%9A%8C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260060",
+      "name": "광주시향 송년음악회",
+      "genre": "classic",
+      "prfstate": "01",
+      "start": "2026-12-30",
+      "end": "2026-12-30",
+      "venue_id": "V43",
+      "venue_name": "광주문화예술회관 대극장",
+      "region": "honam",
+      "district": "북구",
+      "age": "만 7세 이상",
+      "runtime_min": 100,
+      "price_from": 10000,
+      "price_text": "R석 20,000원 · S석 10,000원",
+      "times": "수 19:30",
+      "cast": "광주시립교향악단",
+      "crew": "지휘 박한나",
+      "story": "광주시향이 들려주는 송년 음악회.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%EA%B4%91%EC%A3%BC%EC%8B%9C%ED%96%A5%20%EC%86%A1%EB%85%84%EC%9D%8C%EC%95%85%ED%9A%8C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260061",
+      "name": "대구시향 송년음악회",
+      "genre": "classic",
+      "prfstate": "01",
+      "start": "2026-12-29",
+      "end": "2026-12-29",
+      "venue_id": "V62",
+      "venue_name": "대구콘서트하우스 그랜드홀",
+      "region": "daegu",
+      "district": "중구",
+      "age": "만 7세 이상",
+      "runtime_min": 100,
+      "price_from": 10000,
+      "price_text": "R석 20,000원 · S석 10,000원",
+      "times": "화 19:30",
+      "cast": "대구시립교향악단",
+      "crew": "지휘 최민호",
+      "story": "대구콘서트하우스에서 열리는 송년 음악회.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%EB%8C%80%EA%B5%AC%EC%8B%9C%ED%96%A5%20%EC%86%A1%EB%85%84%EC%9D%8C%EC%95%85%ED%9A%8C"
+        }
+      ],
+      "note": "",
+      "demo": true
+    },
+    {
+      "id": "PF260062",
+      "name": "부산 연말 재즈 콘서트",
+      "genre": "concert",
+      "prfstate": "01",
+      "start": "2026-12-30",
+      "end": "2026-12-30",
+      "venue_id": "V63",
+      "venue_name": "영화의전당 하늘연극장",
+      "region": "busan",
+      "district": "해운대구",
+      "age": "만 8세 이상",
+      "runtime_min": 90,
+      "price_from": 30000,
+      "price_text": "R석 50,000원 · S석 30,000원",
+      "times": "수 19:30",
+      "cast": "부산 재즈 오케스트라",
+      "crew": "음악감독 김도현",
+      "story": "영화의전당 하늘연극장에서 열리는 연말 재즈 무대.",
+      "kids": false,
+      "relates": [
+        {
+          "name": "인터파크 티켓",
+          "url": "https://tickets.interpark.com/search?keyword=%EB%B6%80%EC%82%B0%20%EC%97%B0%EB%A7%90%20%EC%9E%AC%EC%A6%88%20%EC%BD%98%EC%84%9C%ED%8A%B8"
+        },
+        {
+          "name": "KOPIS 공연 검색",
+          "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprdrList.do?searchKeyword=%EB%B6%80%EC%82%B0%20%EC%97%B0%EB%A7%90%20%EC%9E%AC%EC%A6%88%20%EC%BD%98%EC%84%9C%ED%8A%B8"
+        }
+      ],
+      "note": "",
+      "demo": true
+    }
+  ],
+  "venues": [
+    {
+      "id": "V01",
+      "name": "블루스퀘어 신한카드홀",
+      "region": "seoul",
+      "district": "용산구",
+      "address": "서울 용산구 한강대로 294",
+      "seats": "1,761석",
+      "suyu": "있음(2층)",
+      "parking": "주차 가능(유료)",
+      "demo": true
+    },
+    {
+      "id": "V02",
+      "name": "디큐브 링크아트센터",
+      "region": "seoul",
+      "district": "구로구",
+      "address": "서울 구로구 경인로 662",
+      "seats": "1,518석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V03",
+      "name": "광림아트센터 BBCH홀",
+      "region": "seoul",
+      "district": "강남구",
+      "address": "서울 강남구 자곡로 201",
+      "seats": "1,042석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V04",
+      "name": "샤롯데씨어터",
+      "region": "seoul",
+      "district": "송파구",
+      "address": "서울 송파구 올림픽로 240",
+      "seats": "1,241석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V05",
+      "name": "예술의전당 오페라극장",
+      "region": "seoul",
+      "district": "서초구",
+      "address": "서울 서초구 남부순환로 2406",
+      "seats": "2,340석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V06",
+      "name": "홍익대 대학로 아트센터 대극장",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 대학로 57",
+      "seats": "438석",
+      "suyu": "있음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V07",
+      "name": "LG아트센터 서울",
+      "region": "seoul",
+      "district": "강서구",
+      "address": "서울 강서구 마곡중앙로 136",
+      "seats": "1,335석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V08",
+      "name": "세종문화회관 대극장",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 세종대로 175",
+      "seats": "3,022석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V09",
+      "name": "충무아트센터 대극장",
+      "region": "seoul",
+      "district": "중구",
+      "address": "서울 중구 퇴계로 387",
+      "seats": "1,246석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V10",
+      "name": "예술의전당 CJ 토월극장",
+      "region": "seoul",
+      "district": "서초구",
+      "address": "서울 서초구 남부순환로 2406",
+      "seats": "1,004석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V11",
+      "name": "대학로 동양예술극장 1관",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 동숭길 122",
+      "seats": "120석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V12",
+      "name": "대학로 마당세실극장",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 동숭길 46",
+      "seats": "150석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V13",
+      "name": "대학로 커튼아트홀 2관",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 대학로8길 39",
+      "seats": "100석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V14",
+      "name": "대학로 소극장 혜화당",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 동숭길 3",
+      "seats": "80석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V15",
+      "name": "대학로 나온씨어터",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 동숭길 88",
+      "seats": "110석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V16",
+      "name": "대학로 스카이씨어터",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 대학로12길 24",
+      "seats": "90석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V17",
+      "name": "대학로 컬쳐씨어터",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 대학로8길 10",
+      "seats": "100석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V18",
+      "name": "대학로 뮤스페이스",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 동숭길 60",
+      "seats": "70석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V19",
+      "name": "대학로 아침풍경",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 대학로9길 15",
+      "seats": "85석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V20",
+      "name": "대학로 푸른달빛씨어터",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 대학로12길 8",
+      "seats": "75석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V21",
+      "name": "KT&G 상상아트홀",
+      "region": "seoul",
+      "district": "마포구",
+      "address": "서울 마포구 어울마당로 65",
+      "seats": "300석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V22",
+      "name": "대학로 SH아트홀",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 대학로8길 22",
+      "seats": "200석",
+      "suyu": "있음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V23",
+      "name": "건국대학교 새천년관 대공연장",
+      "region": "seoul",
+      "district": "광진구",
+      "address": "서울 광진구 능동로 120",
+      "seats": "500석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V24",
+      "name": "대학로 예술마당 1관",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 대학로9길 33",
+      "seats": "260석",
+      "suyu": "있음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V26",
+      "name": "예술의전당 콘서트홀",
+      "region": "seoul",
+      "district": "서초구",
+      "address": "서울 서초구 남부순환로 2406",
+      "seats": "2,523석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V27",
+      "name": "세종대학교 대양홀",
+      "region": "seoul",
+      "district": "광진구",
+      "address": "서울 광진구 능동로 209",
+      "seats": "1,400석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V28",
+      "name": "올림픽공원 88잔디마당",
+      "region": "seoul",
+      "district": "송파구",
+      "address": "서울 송파구 올림픽로 424",
+      "seats": "야외",
+      "suyu": "있음(행사 운영)",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V29",
+      "name": "난지한강공원",
+      "region": "seoul",
+      "district": "마포구",
+      "address": "서울 마포구 한강난지로 162",
+      "seats": "야외",
+      "suyu": "있음(행사 운영)",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V30",
+      "name": "잠실종합운동장 주경기장",
+      "region": "seoul",
+      "district": "송파구",
+      "address": "서울 송파구 올림픽로 25",
+      "seats": "야외",
+      "suyu": "있음(행사 운영)",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V31",
+      "name": "송도달빛축제공원",
+      "region": "incheon",
+      "district": "연수구",
+      "address": "인천 연수구 컨벤시아대로 123",
+      "seats": "야외",
+      "suyu": "있음(행사 운영)",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V32",
+      "name": "인천문화예술회관 대공연장",
+      "region": "incheon",
+      "district": "남동구",
+      "address": "인천 남동구 예술로 218",
+      "seats": "1,400석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V34",
+      "name": "성남아트센터 오페라하우스",
+      "region": "gyeonggi",
+      "district": "성남시",
+      "address": "경기 성남시 분당구 성남대로 808",
+      "seats": "1,014석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V35",
+      "name": "아침고요수목원",
+      "region": "gyeonggi",
+      "district": "가평군",
+      "address": "경기 가평군 상면 수목원로 432",
+      "seats": "야외",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V36",
+      "name": "양평 들꽃수목원",
+      "region": "gyeonggi",
+      "district": "양평군",
+      "address": "경기 양평군 용문면 용문로 413",
+      "seats": "야외",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V40",
+      "name": "대구문화예술회관 팔공홀",
+      "region": "daegu",
+      "district": "달서구",
+      "address": "대구 달서구 성당로 50",
+      "seats": "1,100석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V42",
+      "name": "대전예술의전당 아트홀",
+      "region": "daejeon",
+      "district": "서구",
+      "address": "대전 서구 둔산대로 135",
+      "seats": "1,500석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V43",
+      "name": "광주문화예술회관 대극장",
+      "region": "honam",
+      "district": "북구",
+      "address": "광주 북구 북문대로 60",
+      "seats": "1,300석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V44",
+      "name": "화천천 일대",
+      "region": "gangwon",
+      "district": "화천군",
+      "address": "강원 화천군 화천읍 화천천 일대",
+      "seats": "야외",
+      "suyu": "있음(행사 운영)",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V45",
+      "name": "평창 오대천 일대",
+      "region": "gangwon",
+      "district": "평창군",
+      "address": "강원 평창군 진부면 오대천 일대",
+      "seats": "야외",
+      "suyu": "있음(행사 운영)",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V46",
+      "name": "태백 고원체육관 일대",
+      "region": "gangwon",
+      "district": "태백시",
+      "address": "강원 태백시 문곡동 일대",
+      "seats": "야외",
+      "suyu": "있음(행사 운영)",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V47",
+      "name": "대관령 하슬라아트월드",
+      "region": "gangwon",
+      "district": "평창군",
+      "address": "강원 평창군 대관령면 대관령로 144",
+      "seats": "야외",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V48",
+      "name": "철원 고석정 일대",
+      "region": "gangwon",
+      "district": "철원군",
+      "address": "강원 철원군 동송읍 태봉로 1825",
+      "seats": "야외",
+      "suyu": "있음(행사 운영)",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V49",
+      "name": "함평 엑스포공원",
+      "region": "honam",
+      "district": "함평군",
+      "address": "전남 함평군 함평읍 곤재로 346",
+      "seats": "야외",
+      "suyu": "있음(행사 운영)",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V51",
+      "name": "예술의전당 자유소극장",
+      "region": "seoul",
+      "district": "서초구",
+      "address": "서울 서초구 남부순환로 2406",
+      "seats": "300석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V52",
+      "name": "대학로 유니플렉스 2관",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 대학로12길 15",
+      "seats": "140석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V53",
+      "name": "대학로 아트원씨어터 1관",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 대학로12길 22",
+      "seats": "160석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V54",
+      "name": "대학로 소극장 컬투홀",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 동숭길 36",
+      "seats": "90석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V56",
+      "name": "유니버설아트센터",
+      "region": "seoul",
+      "district": "광진구",
+      "address": "서울 광진구 능동로 76",
+      "seats": "700석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V57",
+      "name": "대학로 예그린씨어터",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 대학로10길 17",
+      "seats": "150석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V58",
+      "name": "대학로 아트포레스트 1관",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 대학로12길 21",
+      "seats": "120석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V60",
+      "name": "과천 서울랜드 일대",
+      "region": "gyeonggi",
+      "district": "과천시",
+      "address": "경기 과천시 광명로 181",
+      "seats": "야외",
+      "suyu": "있음(행사 운영)",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V61",
+      "name": "광화문광장·청계천 일대",
+      "region": "seoul",
+      "district": "종로구",
+      "address": "서울 종로구 세종대로 172 일대",
+      "seats": "야외",
+      "suyu": "있음(행사 운영)",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V62",
+      "name": "대구콘서트하우스 그랜드홀",
+      "region": "daegu",
+      "district": "중구",
+      "address": "대구 중구 태평로 141",
+      "seats": "1,600석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V63",
+      "name": "영화의전당 하늘연극장",
+      "region": "busan",
+      "district": "해운대구",
+      "address": "부산 해운대구 수영강변대로 120",
+      "seats": "841석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V64",
+      "name": "부산시민회관 소극장",
+      "region": "busan",
+      "district": "동구",
+      "address": "부산 동구 범일로 206",
+      "seats": "500석",
+      "suyu": "있음",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V65",
+      "name": "수원 청년타운 나래 소극장",
+      "region": "gyeonggi",
+      "district": "수원시",
+      "address": "경기 수원시 팔달구 향교로 21",
+      "seats": "120석",
+      "suyu": "없음",
+      "parking": "주차 불가",
+      "demo": true
+    },
+    {
+      "id": "V66",
+      "name": "해운대 해수욕장 일대",
+      "region": "busan",
+      "district": "해운대구",
+      "address": "부산 해운대구 해운대해변로 264",
+      "seats": "야외",
+      "suyu": "있음(행사 운영)",
+      "parking": "주차 가능",
+      "demo": true
+    },
+    {
+      "id": "V67",
+      "name": "삼락생태공원",
+      "region": "busan",
+      "district": "사상구",
+      "address": "부산 사상구 낙동대로 1213",
+      "seats": "야외",
+      "suyu": "있음(행사 운영)",
+      "parking": "주차 가능",
+      "demo": true
+    }
+  ]
+}

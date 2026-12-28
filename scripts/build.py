@@ -775,7 +775,7 @@ def main() -> None:
     all_pages = list(DIST.rglob("*.html"))
     noindex_pages = [
         "/" + str(p.relative_to(DIST)).replace("index.html", "")
-        for p in all_pages if 'content="noindex,follow"' in p.read_text(encoding="utf-8")
+        for p in all_pages if '<meta name="robots" content="noindex,follow">' in p.read_text(encoding="utf-8")
     ]
     report = {
         "built_at": __import__("datetime").datetime.now().isoformat(timespec="seconds"),

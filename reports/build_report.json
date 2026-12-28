@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-29T04:40:20",
+  "built_at": "2026-12-29T05:05:16",
   "base_url": "https://this-week-stage.vercel.app",
   "today": "2026-12-29",
   "today_clamped": false,
@@ -9,7 +9,7 @@
     "kopis": "live"
   },
   "pages": 1826,
-  "noindex_pages": 807,
+  "noindex_pages": 806,
   "sitemap_urls": 1019,
   "ics_files": 1517,
   "og_images": 958,

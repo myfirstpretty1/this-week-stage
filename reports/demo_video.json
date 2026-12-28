@@ -1,0 +1,112 @@
+{
+  "raw": "/workspace/work-tmp/demo-video/video/page@50386a766505a87b9410989283d2ad13.webm",
+  "raw_duration": 60.64,
+  "out": "/workspace/downloads/GenRank-개발트랙/이번주무대_v2_시연영상_60초.mp4",
+  "captions": [
+    {
+      "key": "intro",
+      "start": 0.4,
+      "end": 5.38,
+      "text": "GenRank.com AI 6곳이 추천한 공연 — 그 날 진짜 무대에 올라 있나?",
+      "png": "/workspace/work-tmp/demo-video/captions/cap_01.png"
+    },
+    {
+      "key": "scorecard",
+      "start": 5.88,
+      "end": 14.11,
+      "text": "「AI 헛추천 성적표」 — AI 6곳을 관람 가능·휴연·일정 미확인으로 채점, 합계 88.5점",
+      "png": "/workspace/work-tmp/demo-video/captions/cap_02.png"
+    },
+    {
+      "key": "holiday",
+      "start": 14.61,
+      "end": 22.63,
+      "text": "날짜를 바꾸면 목록이 바뀝니다 — 1월 1일 공휴일은 KOPIS HOL(...) 회차 적용",
+      "png": "/workspace/work-tmp/demo-video/captions/cap_03.png"
+    },
+    {
+      "key": "weekend",
+      "start": 23.13,
+      "end": 27.06,
+      "text": "주말(1월 2일 토) — 이번 주 AI가 부른 서울 공연 16편, 회차 시간까지 한눈에",
+      "png": "/workspace/work-tmp/demo-video/captions/cap_04.png"
+    },
+    {
+      "key": "curtain",
+      "start": 27.56,
+      "end": 31.54,
+      "text": "티켓을 누르면 커튼이 열리며 — 실제 공연 정보·가격·예매처·캘린더 저장(.ics)",
+      "png": "/workspace/work-tmp/demo-video/captions/cap_05.png"
+    },
+    {
+      "key": "ai_panel",
+      "start": 32.04,
+      "end": 39.74,
+      "text": "왜 AI가 이 공연을 불렀나 — GenRank.com 이번 주 AI 답변·원문 발췌·질문 순위",
+      "png": "/workspace/work-tmp/demo-video/captions/cap_06.png"
+    },
+    {
+      "key": "booking",
+      "start": 40.24,
+      "end": 52.04,
+      "text": "예매처 열기 — 실제 공연 예매 페이지(LG아트센터)로 이동",
+      "png": "/workspace/work-tmp/demo-video/captions/cap_07.png"
+    },
+    {
+      "key": "outro",
+      "start": 52.54,
+      "end": 57.85,
+      "text": "이번 주 무대 · this-week-stage.vercel.app — AI 추천 × KOPIS 교차검증 (60초 시연)",
+      "png": "/workspace/work-tmp/demo-video/captions/cap_08.png"
+    }
+  ],
+  "events": [
+    [
+      "intro_start",
+      3.0
+    ],
+    [
+      "scorecard",
+      5.63
+    ],
+    [
+      "to_holiday",
+      14.36
+    ],
+    [
+      "holiday_1_1",
+      17.59
+    ],
+    [
+      "weekend_1_2",
+      22.88
+    ],
+    [
+      "curtain",
+      27.31
+    ],
+    [
+      "ai_panel",
+      31.79
+    ],
+    [
+      "booking",
+      39.99
+    ],
+    [
+      "booking_page",
+      47.57
+    ],
+    [
+      "outro",
+      52.29
+    ],
+    [
+      "end",
+      55.69
+    ]
+  ],
+  "duration": 58.9,
+  "size_mb": 2.81,
+  "contact_sheet": "/workspace/downloads/GenRank-개발트랙/이번주무대_v2_시연영상_60초_콘택트시트.png"
+}

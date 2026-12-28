@@ -134,6 +134,7 @@ Meta Muse 제안(검수 리포트 ③)을 첫 화면 히어로 바로 아래에 
 | 레이아웃 | 폭 320·360·390·430·1280 × 8개 대표 페이지(홈·날짜·질문·방법·**성적표**·지역·장르·카테고리) **가로 넘침 0건** · 터치 44px 미달 0 | `reports/layout_report.json` |
 | 정적 SEO | title/description/canonical/og:image 누락 0 · 내부 링크 깨짐 0 · **noindex 예상 밖 0 · noindex가 sitemap에 들어간 경우 0** · 비밀값 패턴 0 | `reports/site_check.json` |
 | 스크린샷 | 로컬 26장 + **라이브 6장** `docs/screenshots/` (홈 데스크톱·성적표·커튼·모바일 홈·모바일 성적표·모바일 커튼) | `reports/screenshots.json` |
+| 시연 영상 | **58.9초** · 1280×720 · H.264 yuv420p 30fps · 2.81MB · `+faststart` · 한국어 자막 8단계 · 콘택트시트 12프레임 | `downloads/GenRank-개발트랙/이번주무대_v2_시연영상_60초.mp4` · `reports/demo_video.json` · `scripts/demo_video.py` |
 
 ### 테스트가 강제하는 것 (요약)
 - `test_today_is_kst_auto`: `SITE_TODAY` 없이 빌드 시점 KST 오늘 자동 계산 · 주간 창 밖 보정
@@ -179,6 +180,7 @@ this-week-stage/
 │   ├── screenshot.py         # Playwright 스크린샷 (--base 라이브 · --tag live)
 │   ├── verify.py             # 320~1280 넘침·터치 44px·SEO/noindex/sitemap·비밀값 점검
 │   ├── accuracy_report.py    # docs/accuracy.md 재생성
+│   ├── demo_video.py         # 60초 시연 영상 — 라이브 실제 조작 녹화 + 자막 + MP4(+faststart) + 콘택트시트
 │   └── seed_demo_data.py     # 키 없이 미리보기용 데모 픽스처 (라이브 있으면 안 씀)
 ├── src/
 │   ├── lib/data.py           # 스냅샷 로더 · 매칭 · 이번 주/4주 분리 · HOL · 시간표 미확인 · 필터

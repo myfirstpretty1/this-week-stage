@@ -1,210 +1,210 @@
 {
-  "base": "http://127.0.0.1:4173",
+  "base": "https://this-week-stage.vercel.app",
   "out": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots",
   "shots": [
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/01_home_desktop_1280.png",
-      "url": "http://127.0.0.1:4173/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/01_home_desktop_1280_live.png",
+      "url": "https://this-week-stage.vercel.app/",
       "viewport": {
         "width": 1280,
         "height": 900
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/02_scorecard_desktop_1280.png",
-      "url": "http://127.0.0.1:4173/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/02_scorecard_desktop_1280_live.png",
+      "url": "https://this-week-stage.vercel.app/",
       "viewport": {
         "width": 1280,
         "height": 900
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/02b_cumulative_desktop_1280.png",
-      "url": "http://127.0.0.1:4173/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/02b_cumulative_desktop_1280_live.png",
+      "url": "https://this-week-stage.vercel.app/",
       "viewport": {
         "width": 1280,
         "height": 900
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/02c_unmatched_desktop_1280.png",
-      "url": "http://127.0.0.1:4173/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/02c_unmatched_desktop_1280_live.png",
+      "url": "https://this-week-stage.vercel.app/",
       "viewport": {
         "width": 1280,
         "height": 900
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/02d_home_findings_desktop_1280.png",
-      "url": "http://127.0.0.1:4173/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/02d_home_findings_desktop_1280_live.png",
+      "url": "https://this-week-stage.vercel.app/",
       "viewport": {
         "width": 1280,
         "height": 900
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/03_home_questions_desktop_1280.png",
-      "url": "http://127.0.0.1:4173/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/03_home_questions_desktop_1280_live.png",
+      "url": "https://this-week-stage.vercel.app/",
       "viewport": {
         "width": 1280,
         "height": 900
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/04_question_desktop_1280.png",
-      "url": "http://127.0.0.1:4173/q/entertainment-best-general-5/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/04_question_desktop_1280_live.png",
+      "url": "https://this-week-stage.vercel.app/q/entertainment-best-general-5/",
       "viewport": {
         "width": 1280,
         "height": 900
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/05_question_ranking_desktop_1280.png",
-      "url": "http://127.0.0.1:4173/q/entertainment-best-general-5/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/05_question_ranking_desktop_1280_live.png",
+      "url": "https://this-week-stage.vercel.app/q/entertainment-best-general-5/",
       "viewport": {
         "width": 1280,
         "height": 900
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/05b_scorecard_page_desktop_1280.png",
-      "url": "http://127.0.0.1:4173/scorecard/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/05b_scorecard_page_desktop_1280_live.png",
+      "url": "https://this-week-stage.vercel.app/scorecard/",
       "viewport": {
         "width": 1280,
         "height": 900
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/05c_scorecard_matrix_desktop_1280.png",
-      "url": "http://127.0.0.1:4173/scorecard/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/05c_scorecard_matrix_desktop_1280_live.png",
+      "url": "https://this-week-stage.vercel.app/scorecard/",
       "viewport": {
         "width": 1280,
         "height": 900
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/06_show_desktop_1280.png",
-      "url": "http://127.0.0.1:4173/show/PF302516/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/06_show_desktop_1280_live.png",
+      "url": "https://this-week-stage.vercel.app/show/PF302516/",
       "viewport": {
         "width": 1280,
         "height": 900
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/07_show_ai_reason_desktop_1280.png",
-      "url": "http://127.0.0.1:4173/show/PF302516/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/07_show_ai_reason_desktop_1280_live.png",
+      "url": "https://this-week-stage.vercel.app/show/PF302516/",
       "viewport": {
         "width": 1280,
         "height": 900
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/08_holiday_2027-01-01_desktop_1280.png",
-      "url": "http://127.0.0.1:4173/date/2027-01-01/all/all/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/08_holiday_2027-01-01_desktop_1280_live.png",
+      "url": "https://this-week-stage.vercel.app/date/2027-01-01/all/all/",
       "viewport": {
         "width": 1280,
         "height": 900
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/08_how_desktop_1280.png",
-      "url": "http://127.0.0.1:4173/how/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/08_how_desktop_1280_live.png",
+      "url": "https://this-week-stage.vercel.app/how/",
       "viewport": {
         "width": 1280,
         "height": 900
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/03_curtain_desktop_1280.png",
-      "url": "http://127.0.0.1:4173/show/PF302516/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/03_curtain_desktop_1280_live.png",
+      "url": "https://this-week-stage.vercel.app/show/PF302516/",
       "viewport": {
         "width": 1280,
         "height": 900
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/10_home_mobile_390.png",
-      "url": "http://127.0.0.1:4173/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/10_home_mobile_390_live.png",
+      "url": "https://this-week-stage.vercel.app/",
       "viewport": {
         "width": 390,
         "height": 844
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/11_scorecard_mobile_390.png",
-      "url": "http://127.0.0.1:4173/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/11_scorecard_mobile_390_live.png",
+      "url": "https://this-week-stage.vercel.app/",
       "viewport": {
         "width": 390,
         "height": 844
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/11b_home_tickets_mobile_390.png",
-      "url": "http://127.0.0.1:4173/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/11b_home_tickets_mobile_390_live.png",
+      "url": "https://this-week-stage.vercel.app/",
       "viewport": {
         "width": 390,
         "height": 844
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/12_home_findings_mobile_390.png",
-      "url": "http://127.0.0.1:4173/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/12_home_findings_mobile_390_live.png",
+      "url": "https://this-week-stage.vercel.app/",
       "viewport": {
         "width": 390,
         "height": 844
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/13b_scorecard_page_mobile_390.png",
-      "url": "http://127.0.0.1:4173/scorecard/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/13b_scorecard_page_mobile_390_live.png",
+      "url": "https://this-week-stage.vercel.app/scorecard/",
       "viewport": {
         "width": 390,
         "height": 844
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/13_show_mobile_390.png",
-      "url": "http://127.0.0.1:4173/show/PF302516/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/13_show_mobile_390_live.png",
+      "url": "https://this-week-stage.vercel.app/show/PF302516/",
       "viewport": {
         "width": 390,
         "height": 844
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/14_show_ai_reason_mobile_390.png",
-      "url": "http://127.0.0.1:4173/show/PF302516/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/14_show_ai_reason_mobile_390_live.png",
+      "url": "https://this-week-stage.vercel.app/show/PF302516/",
       "viewport": {
         "width": 390,
         "height": 844
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/15_question_mobile_390.png",
-      "url": "http://127.0.0.1:4173/q/entertainment-best-general-5/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/15_question_mobile_390_live.png",
+      "url": "https://this-week-stage.vercel.app/q/entertainment-best-general-5/",
       "viewport": {
         "width": 390,
         "height": 844
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/16_question_ranking_mobile_390.png",
-      "url": "http://127.0.0.1:4173/q/entertainment-best-general-5/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/16_question_ranking_mobile_390_live.png",
+      "url": "https://this-week-stage.vercel.app/q/entertainment-best-general-5/",
       "viewport": {
         "width": 390,
         "height": 844
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/17_empty_state_mobile_390.png",
-      "url": "http://127.0.0.1:4173/date/2026-12-29/jeju/classic/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/17_empty_state_mobile_390_live.png",
+      "url": "https://this-week-stage.vercel.app/date/2026-12-29/jeju/classic/",
       "viewport": {
         "width": 390,
         "height": 844
       }
     },
     {
-      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/12_curtain_mobile_390.png",
-      "url": "http://127.0.0.1:4173/show/PF302516/",
+      "file": "/workspace/downloads/GenRank-개발트랙/mvp_screenshots/12_curtain_mobile_390_live.png",
+      "url": "https://this-week-stage.vercel.app/show/PF302516/",
       "viewport": {
         "width": 390,
         "height": 844
@@ -213,12 +213,5 @@
   ],
   "first_show": "PF302516",
   "empty_path": "/date/2026-12-29/jeju/classic/",
-  "repo_shots": [
-    "/workspace/projects/this-week-stage/docs/screenshots/home-desktop-1280.png",
-    "/workspace/projects/this-week-stage/docs/screenshots/scorecard-desktop-1280.png",
-    "/workspace/projects/this-week-stage/docs/screenshots/curtain-desktop-1280.png",
-    "/workspace/projects/this-week-stage/docs/screenshots/home-mobile-390.png",
-    "/workspace/projects/this-week-stage/docs/screenshots/scorecard-mobile-390.png",
-    "/workspace/projects/this-week-stage/docs/screenshots/curtain-mobile-390.png"
-  ]
+  "repo_shots": []
 }

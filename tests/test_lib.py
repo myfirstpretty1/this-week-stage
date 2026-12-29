@@ -429,5 +429,53 @@ class BuildOutputTest(unittest.TestCase):
             self.assertNotIn("GENRANK_API_KEY=", t)
 
 
+class GenRankClientTest(unittest.TestCase):
+    """src/lib/genrank.py — GenRank.com API v2 클라이언트가 6개 경로를 정확히 부르는지(네트워크 없이)."""
+
+    def _client(self):
+        from lib.genrank import GenRankClient
+        import tempfile
+        c = GenRankClient("test-key", cache_dir=Path(tempfile.mkdtemp()))
+        calls = []
+
+        def fake(url, headers):
+            calls.append((url, headers))
+            return 200, {"runs": [], "questions": [], "results": [], "entities": [], "points": [],
+                         "rankings": [], "surfaces": [], "rows": [], "models": []}, {}
+
+        c._http_get_json = fake
+        return c, calls
+
+    def test_six_routes_and_auth_language(self):
+        c, calls = self._client()
+        c.runs(weeks=3)
+        c.category_questions("events-entertainment", limit=200)
+        c.question_results(["a-slug", "b-slug"])
+        c.question_history("a-slug", weeks=4)
+        c.category_rankings("events-entertainment", limit=10)
+        c.category_matrix("events-entertainment", limit=15)
+        urls = [u for u, _ in calls]
+        self.assertTrue(urls[0].startswith("https://www.genrank.com/api/v2/runs?"))
+        self.assertTrue(urls[1].startswith("https://www.genrank.com/api/v2/categories/events-entertainment/questions?"))
+        self.assertTrue(urls[2].startswith("https://www.genrank.com/api/v2/questions/results?"))
+        self.assertIn("slugs=a-slug%2Cb-slug", urls[2])
+        self.assertTrue(urls[3].startswith("https://www.genrank.com/api/v2/questions/a-slug/history?"))
+        self.assertTrue(urls[4].startswith("https://www.genrank.com/api/v2/categories/events-entertainment/rankings?"))
+        self.assertTrue(urls[5].startswith("https://www.genrank.com/api/v2/categories/events-entertainment/matrix?"))
+        for u, h in calls:
+            self.assertIn("language=ko", u)
+            self.assertEqual(h.get("Authorization"), "Bearer test-key")
+
+    def test_latest_completed_week_skips_running(self):
+        c, _ = self._client()
+        c._http_get_json = lambda url, headers: (200, {"runs": [
+            {"week_start": "2026-12-20", "scope": "national", "status": "completed"},
+            {"week_start": "2026-12-27", "scope": "national", "status": "completed"},
+            {"week_start": "2027-01-03", "scope": "national", "status": "running"},
+            {"week_start": "2026-12-27", "scope": "regional", "status": "completed"},
+        ]}, {})
+        self.assertEqual(c.latest_completed_week()["week_start"], "2026-12-27")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -46,7 +46,7 @@
   <p>각 AI가 이번 주 질문 top10 중 답변에 이름을 올린 작품(질문 간 중복 제거)을 모아, 그 날 KOPIS 일정으로 <b>관람 가능 / 휴연(헛추천) / 공연 예정 / 종료 / KOPIS 일정 미확인</b>을 셉니다. <strong>총점(정확도) = 관람 가능 ÷ (관람 가능 + 휴연 + 예정 + 종료) × 100</strong>이며, KOPIS 일정 미확인은 관람 불가로 계산하지 않고 분모에서 뺍니다. 날짜를 바꾸면 그 날의 회차·공휴일(<code>HOL</code>) 기준으로 다시 계산합니다. 오늘({{ f.scorecard.date_label }}) 기준: 합계 관람 가능 {{ f.scorecard.totals.ok }} / 일정 확인 {{ f.scorecard.totals.verified }} = {{ '%.1f'|format(f.scorecard.totals.score) }}점, 1위 {{ f.scorecard.rows[0].name }}({{ f.scorecard.rows[0].score }}점). 간추린 순위는 홈 상단, 질문별 성적표는 <a href="/scorecard/">/scorecard/</a>에 있습니다.</p>
   <h3>⑨ 기준일 자동 계산 · 빈 조합 페이지 정리</h3>
   <p>기준일은 고정 날짜가 아니라 <strong>빌드 순간의 KST 오늘</strong>을 자동 계산해 정합니다(환경변수 <code>SITE_TODAY</code>로만 덮어쓸 수 있음. 스냅샷 주간을 벗어나면 주간 창 안의 날짜로 보정하고 화면에 표시). 날짜·지역·장르 조합({{ s.date_window|length }}일 × 18지역 × 7장르 = 882) 중 이번 주 AI 추천이 0편인 페이지는 <code>&lt;meta name="robots" content="noindex,follow"&gt;</code>를 넣고 <code>sitemap.xml</code>에서 제외합니다. 필터 칩에는 실제 편수(N편)를 표시하고 0편 칩은 비활성화합니다.</p>
-  <p style="font-family:var(--mono);font-size:12px;color:var(--ink-2)">계산 코드: <code>src/lib/findings.py</code> · 매칭 규칙: <code>src/lib/naming.py</code> · 스냅샷: <code>data/genrank/live.json</code>, <code>data/kopis/live.json</code> · 수집: <code>scripts/fetch_data.py</code></p>
+  <p style="font-family:var(--mono);font-size:12px;color:var(--ink-2)">계산 코드: <code>src/lib/findings.py</code> · 매칭 규칙: <code>src/lib/naming.py</code> · 스냅샷: <code>data/genrank/live.json</code>, <code>data/kopis/live.json</code> · GenRank API 클라이언트: <code>src/lib/genrank.py</code> · 수집: <code>scripts/fetch_data.py</code></p>
 
   <h2>3. 이름 잇기 규칙</h2>
   <ul>
@@ -72,7 +72,7 @@
   <ul>
     <li><b>빈 결과</b>: 그 날짜·지역·장르에 이번 주 AI 추천이 0편이면 이유와 함께 가장 가까운 날짜의 편수를 제안합니다(예: 다른 날짜 3곳). 이런 0편 조합 페이지는 <code>noindex,follow</code> + sitemap 제외이며, 필터 칩의 0편 칸은 비활성화해 빈 화면으로 들어가지 않게 합니다.</li>
     <li><b>느린 응답</b>: 정적 생성이라 첫 화면은 즉시 뜨고, 상세는 같은 페이지 안에서 불러옵니다. 불러오지 못하면 <code>/show/{id}/</code>로 그대로 이동합니다.</li>
-    <li><b>GenRank 오류·쿼터</b>: 수집 실패 시 <code>reports/fetch_log.jsonl</code>에 사유를 남기고, 직전 스냅샷을 유지합니다(화면은 그 스냅샷의 측정 주를 표시).</li>
+    <li><b>GenRank 오류·쿼터</b>: <code>src/lib/genrank.py</code>가 ETag(304면 재사용)·429/503 <code>Retry-After</code> 재시도·직전 응답 캐시 폴백을 처리합니다. 수집 실패 시 <code>reports/fetch_log.jsonl</code>에 사유를 남기고, 직전 스냅샷을 유지합니다(화면은 그 스냅샷의 측정 주를 표시).</li>
     <li><b>KOPIS 오류</b>: 수집에 실패하면 직전 <code>data/kopis/live.json</code>을 유지하고, 성공한 적이 없으면 데모 일정으로 남되 화면 상단에 ‘KOPIS 연동 대기 · 일정 데모’ 도장을 띄웁니다.</li>
     <li><b>이름 미확인</b>: 같은 이름의 공연이 KOPIS 수집 범위에서 확인되지 않으면 ‘KOPIS 일정 미확인’으로 표시하고 KOPIS·네이버 공식 검색 링크와 사유 태그(지역 축제·행사 / 공연명 불일치·수집 범위 밖)를 붙입니다.</li>
   </ul>

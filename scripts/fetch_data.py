@@ -34,15 +34,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from lib.textclean import clean_excerpt  # noqa: E402
+from lib.genrank import GenRankClient  # noqa: E402
 
 DATA = ROOT / "data"
 CACHE = ROOT / ".cache"
-CACHE_HTTP = CACHE / "http"
 CACHE_KOPIS = CACHE / "kopis"
 REPORTS = ROOT / "reports"
 KST = timezone(timedelta(hours=9))
 
-GENRANK_BASE = "https://www.genrank.com/api/v2"
 KOPIS_BASE = "http://www.kopis.or.kr/openApi/restful"
 
 # 추적할 GenRank 질문(카테고리 key, 장르 힌트).
@@ -115,66 +114,10 @@ def now_kst() -> str:
     return datetime.now(KST).isoformat(timespec="seconds")
 
 
-# --------------------------------------------------------------------------- HTTP + ETag
-def _cache_paths(url: str) -> tuple[Path, Path]:
-    CACHE_HTTP.mkdir(parents=True, exist_ok=True)
-    h = hashlib.sha1(url.encode()).hexdigest()
-    return CACHE_HTTP / f"{h}.json", CACHE_HTTP / f"{h}.etag"
-
-
-def http_get_json(url: str, headers: dict | None = None, *, use_etag: bool = True,
-                  fallback_cache: Path | None = None, max_retry: int = 1) -> tuple[int, dict, dict]:
-    """JSON GET with ETag/If-None-Match + Retry-After handling. Returns (status, body, resp_headers)."""
-    headers = dict(headers or {})
-    body_path, etag_path = _cache_paths(url) if use_etag else (Path("/dev/null"), Path("/dev/null"))
-    if use_etag and etag_path.exists():
-        headers["If-None-Match"] = etag_path.read_text(encoding="utf-8").strip()
-    headers.setdefault("Accept", "application/json")
-    headers.setdefault("User-Agent", "this-week-stage/1.0 (+data collector)")
-    attempt = 0
-    while True:
-        req = urllib.request.Request(url, headers=headers)
-        try:
-            with urllib.request.urlopen(req, timeout=45) as r:
-                status = r.status
-                rh = {k.lower(): v for k, v in r.headers.items()}
-                raw = r.read()
-                if status == 304:
-                    body = json.loads(body_path.read_text(encoding="utf-8"))
-                    return 304, body, rh
-                body = json.loads(raw.decode("utf-8"))
-                if use_etag:
-                    body_path.write_text(raw.decode("utf-8"), encoding="utf-8")
-                    if rh.get("etag"):
-                        etag_path.write_text(rh["etag"], encoding="utf-8")
-                return status, body, rh
-        except urllib.error.HTTPError as e:
-            rh = {k.lower(): v for k, v in (e.headers or {}).items()}
-            if e.code == 304:
-                body = json.loads(body_path.read_text(encoding="utf-8"))
-                return 304, body, rh
-            raw = e.read().decode("utf-8", errors="replace")
-            try:
-                body = json.loads(raw)
-            except Exception:
-                body = {"error": raw[:300]}
-            if e.code in (429, 503) and attempt < max_retry:
-                wait = 1.0
-                try:
-                    wait = float(rh.get("retry-after") or body.get("retry_after_seconds") or 2)
-                except Exception:
-                    wait = 2.0
-                wait = max(1.0, min(wait, 30.0))
-                log_entry({"source": "genrank", "url": url, "status": e.code, "wait": wait,
-                           "code": body.get("code"), "note": "Retry-After 대기 후 1회 재시도"})
-                time.sleep(wait + 0.5)
-                attempt += 1
-                continue
-            if fallback_cache and fallback_cache.exists():
-                log_entry({"source": "genrank", "url": url, "status": e.code,
-                           "code": body.get("code"), "note": "실패 → 캐시된 응답 사용"})
-                return e.code, json.loads(fallback_cache.read_text(encoding="utf-8")), rh
-            raise
+# --------------------------------------------------------------------------- GenRank
+# GenRank.com API v2 호출(6개 경로)·ETag/If-None-Match 캐시·429/503 Retry-After 재시도·
+# 실패 시 직전 응답 스냅샷 폴백은 src/lib/genrank.py의 GenRankClient 하나에 모여 있습니다.
+# 이 스크립트는 클라이언트가 돌려준 응답을 정규화해 data/genrank/live.json으로 저장합니다.
 
 
 def extract_excerpt(text: str, names: list[str], max_len: int = 140) -> str:
@@ -209,32 +152,19 @@ def extract_excerpt(text: str, names: list[str], max_len: int = 140) -> str:
 
 # --------------------------------------------------------------------------- GenRank
 def fetch_genrank(api_key: str, *, force: bool = False) -> dict:
-    auth = {"Authorization": f"Bearer {api_key}"}
+    """GenRank.com API v2 6개 경로를 GenRankClient(src/lib/genrank.py)로 읽어 스냅샷으로 정규화한다."""
+    client = GenRankClient(api_key, force=force, log=log_entry)
 
-    def get(path: str, **params) -> tuple[int, dict, dict]:
-        params.setdefault("language", "ko")
-        url = f"{GENRANK_BASE}{path}?{urllib.parse.urlencode(params)}"
-        status, body, rh = http_get_json(url, auth, use_etag=not force)
-        quota = rh.get("x-quota-remaining")
-        if quota is not None:
-            log_entry({"source": "genrank", "path": path, "status": status,
-                       "quota_remaining": quota,
-                       "month_remaining": rh.get("x-quota-month-remaining")})
-        return status, body, rh
-
-    # 1) 완료된 최신 측정 주 확인
-    _, runs_body, _ = get("/runs", weeks=3)
-    runs = runs_body.get("runs", [])
-    completed = [r for r in runs if r.get("status") == "completed" and r.get("scope") == "national"]
-    latest = max(completed, key=lambda r: r["week_start"]) if completed else None
-    week_start = latest["week_start"] if latest else None
-    if not week_start:
-        raise RuntimeError("완료된 national run을 찾지 못했습니다")
+    # 1) 완료된 최신 측정 주 확인 — GET /runs?weeks=3
+    #    새 주가 completed가 되면 여기서 그 주가 최신이 되어, 다시 수집→빌드 때 화면 전체가 새 주 스냅샷으로 갱신된다.
+    runs = client.runs(weeks=3).get("runs", [])
+    latest = client.latest_completed_week()
+    week_start = latest["week_start"]
 
     # 2) 카테고리별 질문 목록
     q_lists: dict[str, list[dict]] = {}
     for key in ("events-entertainment", "events-cultural"):
-        _, body, _ = get(f"/categories/{key}/questions", limit=200)
+        body = client.category_questions(key, limit=200)   # GET /categories/{key}/questions
         q_lists[key] = body.get("questions", [])
     all_questions = {q["slug"]: {**q, "_category": cat} for cat, qs in q_lists.items() for q in qs}
 
@@ -256,21 +186,20 @@ def fetch_genrank(api_key: str, *, force: bool = False) -> dict:
     results_by_slug: dict[str, dict] = {}
     for i in range(0, len(tracked), 40):
         chunk = tracked[i:i + 40]
-        _, body, _ = get("/questions/results", slugs=",".join(t[0] for t in chunk))
+        body = client.question_results([t[0] for t in chunk])   # GET /questions/results?slugs=…
         for res in body.get("results", []):
             results_by_slug[res["question"]["slug"]] = res
 
     # 4) 질문별 history (top10 + 4주 언급 추이)
     histories: dict[str, dict] = {}
     for slug, *_ in tracked:
-        _, body, _ = get(f"/questions/{slug}/history", weeks=4)
-        histories[slug] = body
+        histories[slug] = client.question_history(slug, weeks=4)   # GET /questions/{slug}/history
 
     # 5) 카테고리 순위·매트릭스
     categories = []
     for key in ("events-entertainment", "events-cultural"):
-        _, rank_body, _ = get(f"/categories/{key}/rankings", limit=10)
-        _, matrix_body, _ = get(f"/categories/{key}/matrix", limit=15)
+        rank_body = client.category_rankings(key, limit=10)   # GET /categories/{key}/rankings
+        matrix_body = client.category_matrix(key, limit=15)   # GET /categories/{key}/matrix
         q_meta = next((c for c in [rank_body.get("category")] if c), {}) or {}
         categories.append({
             "key": key,

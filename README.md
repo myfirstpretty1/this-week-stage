@@ -8,7 +8,8 @@
 - **기준일**: **2026-12-29(화) KST** — 고정 날짜가 아니라 **빌드 순간의 KST 오늘을 자동 계산**합니다.
 - **스택**: Python 3.12 + Jinja2 정적 사이트 생성기(SSG) → `dist/` 완성 HTML **1,826쪽** (Node 없이 빌드)
 - **데이터**: GenRank.com API v2 실측(`2026-53주`, 2026-12-27 측정, 방법론 v7.3) + KOPIS OpenAPI 실측(공연 534편 · 공연장 369곳)
-- **시연 영상(60초)**: `downloads/GenRank-개발트랙/이번주무대_v2_시연영상_60초.mp4` (YouTube 업로드 URL 확보 후 GenRank 최종 제출)
+- **시연 영상(60초)**: https://youtu.be/TtR5lS1Cqtc — `downloads/GenRank-개발트랙/이번주무대_v2_시연영상_60초.mp4`(58.9초 · 1280×720 · +faststart) YouTube 공개 업로드
+- **제출 증거 한 장 정리**: [`EVIDENCE.md`](EVIDENCE.md) — **GenRank.com API v2 호출 코드는 `src/lib/genrank.py`(클래스 `GenRankClient`)**, 수집 스크립트 `scripts/fetch_data.py`가 이 클라이언트로 6개 경로를 호출합니다. 심사 항목별 코드·화면·검증 위치를 EVIDENCE.md에 모아 두었습니다.
 
 | 데스크톱 홈 + AI 헛추천 성적표 | AI 헛추천 성적표 (스크롤) |
 |---|---|
@@ -34,7 +35,7 @@
 | C2 | **KOPIS 미연결 28편(51.9%) ‘미등록’ 방치** | 문구를 **`KOPIS 일정 미확인`**으로 전면 교체하고, 홈에 28편 목록 + **공식 검색 링크**(KOPIS `pblprfr.do?searchKeyword=…` · 네이버 검색) + 사유 태그(페스티벌·지역행사 / 공연명 불일치·수집 범위 밖) + 질문 순위·최근 4주·이번 주 AI 수 표기. 질문 표의 미연결 행에도 검색 링크 | 미연결 28편(이번 주 AI 언급 24 + 0/6 4) 전부 링크·태그 부여. ‘미등록’ 단어 화면 0건 |
 | C5 | **빈 조합 882쪽 색인 낭비** | 이번 주 AI 추천 **0편 날짜 조합 페이지 806쪽**에 `<meta name="robots" content="noindex,follow">` + `sitemap.xml` 제외. 필터 칩(날짜 7·지역 18·장르 7)마다 **실제 편수(`N편`)** 표시, 0편 칩은 비활성(`aria-disabled`, `.chip-zero`)으로 빈 화면 진입 차단 | 페이지 1,826(0편 806 noindex) · **sitemap 1,818 → 1,019 URL** (결과 있는 날짜 조합 76쪽만 색인) |
 | C6 | **첫 화면 결론·차별점 부재** | 히어로에 결론 수치(“이번 주 AI가 이름을 올린 46편(54편 중 0/6 8편 제외) · 오늘 서울 실제 회차 16편”), 히어로 바로 아래 **「AI 헛추천 성적표」** | 아래 §2 |
-| C8·C10·Muse | **AI별 정확도·킬러 피처 부재 · 수동 날짜 고정** | **「AI 헛추천 성적표」** 신규 (`/scorecard/`, `/scorecard/{날짜}/` 7일치 재계산) + 기준일 자동 계산 + 테스트 31개 | 아래 §2 · §6 |
+| C8·C10·Muse | **AI별 정확도·킬러 피처 부재 · 수동 날짜 고정** | **「AI 헛추천 성적표」** 신규 (`/scorecard/`, `/scorecard/{날짜}/` 7일치 재계산) + 기준일 자동 계산 + 테스트 33개 | 아래 §2 · §6 |
 | C3 | **README 깨진 로컬 경로·“배포 안 함” · 스크린샷 0** | 이 README 전면 정비, 라이브 스크린샷 `docs/screenshots/` 커밋·임베드, 저장소 Description·Homepage 설정 | §7 |
 
 ### 실제 집계 수치 (2026-12-29 KST 빌드 · GenRank 2026-53주 × KOPIS 2026-12-28 스냅샷)
@@ -100,16 +101,19 @@ Meta Muse 제안(검수 리포트 ③)을 첫 화면 히어로 바로 아래에 
 
 ## 4. 쓰는 GenRank.com API v2 경로 (실측)
 
-| 경로 | 쓰는 곳 | 화면에서 |
-|---|---|---|
-| `GET /runs?weeks=3` | 완료된 최신 측정 주·방법론 버전 확인 | `2026-53주 (2026-12-27 측정) · 방법론 v7.3` |
-| `GET /categories/{key}/questions` | 추적 질문 목록(6개) | 질문 페이지 6개 |
-| `GET /questions/results?slugs=…` | 이번 주 AI별 응답(답변 상태·엔티티·`mentioned_by_ids`·발췌) | **이번 주 AI 추천(0/6 분리)** · AI별 언급·첫 선택 · **성적표** · 발췌 인용 |
-| `GET /questions/{slug}/history?weeks=4` | 최근 4주 언급 편수(cells)·추이 | `최근 4주 24편 중 21편`, 스파크라인 |
-| `GET /categories/{key}/rankings?limit=10` | 카테고리 순위(점수·이전 순위) | `/category/{key}/` |
-| `GET /categories/{key}/matrix?limit=15` | 최근 4주 AI 모델별 언급 횟수 | `/category/{key}/` 히트맵 표 |
+**호출 코드는 `src/lib/genrank.py`의 `GenRankClient`에 모여 있습니다.** `scripts/fetch_data.py` `fetch_genrank()`가 아래 6개 메서드를 호출합니다.
 
-- 응답은 `ETag` → `If-None-Match` 캐시(`.cache/http`), 304면 기존 본문 재사용. `429/503`은 `Retry-After`만큼 대기 후 1회 재시도. 호출 기록은 `reports/fetch_log.jsonl`(남은 호출 헤더 포함).
+| 경로 | `src/lib/genrank.py` 메서드 | 쓰는 곳 | 화면에서 |
+|---|---|---|---|
+| `GET /runs?weeks=3` | `runs()` · `latest_completed_week()` | 완료된 최신 측정 주·방법론 버전 확인 (새 주 completed → 다음 수집·빌드가 새 주로 갱신) | `2026-53주 (2026-12-27 측정) · 방법론 v7.3` |
+| `GET /categories/{key}/questions` | `category_questions(key)` | 추적 질문 목록(6개) | 질문 페이지 6개 |
+| `GET /questions/results?slugs=…` | `question_results(slugs)` | 이번 주 AI별 응답(답변 상태·엔티티·`mentioned_by_ids`·발췌) | **이번 주 AI 추천(0/6 분리)** · AI별 언급·첫 선택 · **성적표** · 발췌 인용 |
+| `GET /questions/{slug}/history?weeks=4` | `question_history(slug)` | 최근 4주 언급 편수(cells)·추이 | `최근 4주 24편 중 21편`, 스파크라인 |
+| `GET /categories/{key}/rankings?limit=10` | `category_rankings(key)` | 카테고리 순위(점수·이전 순위) | `/category/{key}/` |
+| `GET /categories/{key}/matrix?limit=15` | `category_matrix(key)` | 최근 4주 AI 모델별 언급 횟수 | `/category/{key}/` 히트맵 표 |
+
+- 클라이언트(`src/lib/genrank.py`): `Authorization: Bearer $GENRANK_API_KEY`(환경변수만), `language=ko`, `ETag` → `If-None-Match` 캐시(`.cache/http`, 304면 기존 본문 재사용), `429/503`은 `Retry-After`만큼 대기 후 1회 재시도, 실패 시 직전 캐시 응답 스냅샷 폴백. 호출 기록은 `reports/fetch_log.jsonl`(남은 호출 헤더 포함).
+- 호출 경로·헤더·`latest_completed_week()`는 단위 테스트 `GenRankClientTest`가 검증합니다.
 - 원문 링크: 질문 `https://www.genrank.com/ko-kr/q/{slug}`, 엔티티 `https://www.genrank.com/ko-kr/e/{slug}`, 카테고리 `https://www.genrank.com/ko-kr/c/{key}`.
 
 ## 5. 쓰는 KOPIS OpenAPI 경로 (실측)
@@ -129,7 +133,7 @@ Meta Muse 제안(검수 리포트 ③)을 첫 화면 히어로 바로 아래에 
 
 | 점검 | 결과 | 기록 |
 |---|---|---|
-| 단위 테스트 | **31개 전부 통과** — 날짜 KST 자동·HOL 파싱·시간표 미확인·0/6 미혼입(전 날짜·전 공연)·성적표 합계·빈 조합 noindex·비밀키 0건 | `tests/test_lib.py` · `python3 -m unittest discover -s tests -v` |
+| 단위 테스트 | **33개 전부 통과** — 날짜 KST 자동·HOL 파싱·시간표 미확인·0/6 미혼입(전 날짜·전 공연)·성적표 합계·빈 조합 noindex·비밀키 0건 | `tests/test_lib.py` · `python3 -m unittest discover -s tests -v` |
 | 빌드 | 성공 · HTML **1,826쪽** · **noindex 806쪽**(0편 날짜 조합) · sitemap **1,019** · OG 958 · .ics 1,517 | `reports/build_report.json` |
 | 레이아웃 | 폭 320·360·390·430·1280 × 8개 대표 페이지(홈·날짜·질문·방법·**성적표**·지역·장르·카테고리) **가로 넘침 0건** · 터치 44px 미달 0 | `reports/layout_report.json` |
 | 정적 SEO | title/description/canonical/og:image 누락 0 · 내부 링크 깨짐 0 · **noindex 예상 밖 0 · noindex가 sitemap에 들어간 경우 0** · 비밀값 패턴 0 | `reports/site_check.json` |
@@ -183,6 +187,7 @@ this-week-stage/
 │   ├── demo_video.py         # 60초 시연 영상 — 라이브 실제 조작 녹화 + 자막 + MP4(+faststart) + 콘택트시트
 │   └── seed_demo_data.py     # 키 없이 미리보기용 데모 픽스처 (라이브 있으면 안 씀)
 ├── src/
+│   ├── lib/genrank.py        # ★ GenRank.com API v2 클라이언트 — 6개 경로 호출·ETag/재시도/스냅샷 폴백·키는 env만
 │   ├── lib/data.py           # 스냅샷 로더 · 매칭 · 이번 주/4주 분리 · HOL · 시간표 미확인 · 필터
 │   ├── lib/kst.py            # KST 오늘 자동 계산 · 대한민국 공휴일 표
 │   ├── lib/findings.py       # 발견 수치 + compute_scorecard(성적표)
@@ -201,7 +206,8 @@ this-week-stage/
 │   ├── accuracy.md           # 매칭 26/54 · 0/6 8편 · 일정 미확인 28편 · 성적표 (검수 기록)
 │   └── screenshots/          # 라이브 스크린샷 6장 (README 임베드)
 ├── reports/                  # build_report · layout_report · site_check · screenshots · fetch_log
-├── tests/test_lib.py         # unittest 31개
+├── tests/test_lib.py         # unittest 33개 (GenRankClientTest 포함)
+├── EVIDENCE.md               # ★ 제출 증거 — 심사 항목별 코드·화면·검증 위치
 ├── vercel.json               # buildCommand=python3 scripts/build.py · outputDirectory=dist
 └── LICENSE (MIT)
 ```
@@ -245,7 +251,7 @@ this-week-stage/
 | **공식 출처 규정** | 모든 데이터 블록에 `출처: GenRank.com` + `2026-53주 (2026-12-27 측정)` + `/ko-kr/q|e|c/…` 직접 링크. KOPIS 공연 정보 옆 `공연예술통합전산망(KOPIS)` |
 | **공식 감점 요소 0%** | §8 |
 | **SEO·안정성** | §6~7 · SSG 1,826쪽 · 빈 조합 806쪽 noindex+sitemap 제외 · 페이지별 title/desc/og:image/JSON-LD · KST 자동 기준일 · 환경변수 키 · ETag/304 · 429/503 재시도 |
-| **README·증빙** | 이 문서 + `docs/accuracy.md` + `docs/screenshots/` + `reports/*.json` + `tests/test_lib.py` |
+| **README·증빙** | [`EVIDENCE.md`](EVIDENCE.md) + 이 문서 + `src/lib/genrank.py`(API 호출 코드) + `docs/accuracy.md` + `docs/screenshots/` + `reports/*.json` + `tests/test_lib.py` |
 
 ## 10. 출처·라이선스
 
